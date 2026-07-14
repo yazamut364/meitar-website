@@ -92,3 +92,16 @@ Pages to rebuild, mirroring the current site's structure:
 - New projects/markets and additional content to add once the user has that
   material ready.
 - Domain purchase/connection once the user has a domain.
+- **10 pages found on the old site's full `sitemap.xml` that are out of
+  scope for this round**, per the user (2026-07-14) — build the original
+  11-page site map first, add these later:
+  - A whole missing top-level page: `/residential-real-estate/` ("מגורים")
+  - `/markets/cyprus/limassol/` (3 named projects: Owl Residence, DNA Villa,
+    Mockingbird Residence)
+  - `/markets/cyprus/larnaca/`
+  - `/markets/greece/chalkidiki/`
+  - `/markets/greece/athens/gazi-athens/` (second Athens project, alongside
+    Vision Museum)
+  - 3 standalone ad-campaign landing pages (separate from the main nav):
+    `/costad-del-sol-01/`, `/paphos/` (Luxury Apartment, Paphos),
+    `/elementor-landing-page-4260/` (Cleveland Ohio)

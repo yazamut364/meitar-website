@@ -174,30 +174,30 @@ git commit -m "Task 1: confirm WP access, capture brand assets"
   type scale, and logo — every later page task uses these global styles
   instead of hardcoding one-off colors/fonts.
 
-- [ ] **Step 1: Sample the brand color from the old site**
+- [x] **Step 1: Sample the brand color from the old site — done**
 
-On the old-site tab, use `javascript_tool`:
-
-```javascript
-getComputedStyle(document.querySelector('header, .site-header, nav')).backgroundColor
-```
-
-If that returns transparent/white, zoom into the logo mark and header text
-with `mcp__claude-in-chrome__computer` `zoom` action to read the navy blue
-hex value by eye (it reads as approximately `#1B2A5B`–`#1E3A6E` navy —
-confirm visually against the zoomed screenshot rather than assuming).
+Sampled via `getComputedStyle` on nav links and CTA buttons on
+`https://meitargroup.co.il/` (not from any syponkkj.elementor.cloud page,
+per Global Constraints). Confirmed values:
+- Nav text / primary brand navy: `rgb(2, 42, 113)` = `#022A71`
+- CTA button blue (e.g. "שליחת הפרטים" submit, "חדש!" badge): `rgb(0, 84, 233)`
+  = `#0054E9`
+- Secondary button blue (smaller icon buttons): `rgb(7, 128, 195)` =
+  `#0780C3`
+- Light neutral button background (e.g. "לפרטים נוספים"): `rgb(238, 238, 238)`
+  = `#EEEEEE`
 
 - [ ] **Step 2: Open Elementor Site Settings**
 
 In WP admin: Templates → Theme Builder is optional; for global styles go to
 any page → Edit with Elementor → the hamburger menu (☰) top-left → Site
 Settings → Global Colors. Set:
-- `Primary` = the sampled navy blue
-- `Secondary` = white (`#FFFFFF`)
+- `Primary` = `#022A71` (navy)
+- `Secondary` = `#0054E9` (CTA blue)
 - `Text` = a dark neutral gray (`#2B2B2B`) for body copy readability
-- Add an `Accent` color (a warm gold or light blue tint) to use sparingly
-  for CTA buttons/highlights, giving the "light modern refresh" called for
-  in the spec.
+- `Accent` = `#0780C3` (secondary blue), used sparingly for highlights —
+  giving the "light modern refresh" called for in the spec while staying
+  within the confirmed brand palette.
 
 - [ ] **Step 3: Set Global Fonts**
 
@@ -731,6 +731,20 @@ git commit -m "Task 10: build Spain market page"
 
 **Source:** `https://meitargroup.co.il/markets/greece/` and
 `https://meitargroup.co.il/markets/greece/athens/vision-museum/`
+
+> **Scope note (2026-07-14):** Pulling the old site's full `sitemap.xml`
+> during execution surfaced 10 more pages beyond this plan's original 11 —
+> including a second Athens project ("Gazi, Athens",
+> `/markets/greece/athens/gazi-athens/`), a full `/markets/cyprus/limassol/`
+> page with 3 named projects, `/markets/cyprus/larnaca/`,
+> `/markets/greece/chalkidiki/`, a whole missing top-level "מגורים"
+> (Residential) page (`/residential-real-estate/`), and 3 standalone ad
+> landing pages (Costa del Sol, Paphos, Cleveland Ohio). Per the user,
+> **this round stays scoped to the original 11 pages** — all of that extra
+> content is deferred to a later round. Full research (page titles, URLs,
+> and for Gazi, the complete content breakdown) is preserved in git history
+> on this plan file (see the commit that added Gazi to this task, then
+> reverted it) so it doesn't need to be re-scraped later.
 
 - [ ] **Step 1: Create the Greece hub page**
 
