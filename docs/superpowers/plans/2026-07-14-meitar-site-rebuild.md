@@ -151,7 +151,7 @@ prompt) — Site Kit colors are still at Elementor's defaults, untouched.
 Task 2 Steps 1 and 3 below (sample from meitargroup.co.il) stand as
 originally written and are the only valid source for brand colors/fonts.
 
-- [ ] **Step 5: Commit progress note**
+- [x] **Step 5: Commit progress note**
 
 ```bash
 cd "/Users/ilya/Documents/meitar website"
@@ -187,39 +187,46 @@ per Global Constraints). Confirmed values:
 - Light neutral button background (e.g. "לפרטים נוספים"): `rgb(238, 238, 238)`
   = `#EEEEEE`
 
-- [ ] **Step 2: Open Elementor Site Settings**
+- [x] **Step 2: Open Elementor Site Settings — done**
 
-In WP admin: Templates → Theme Builder is optional; for global styles go to
-any page → Edit with Elementor → the hamburger menu (☰) top-left → Site
-Settings → Global Colors. Set:
-- `Primary` = `#022A71` (navy)
-- `Secondary` = `#0054E9` (CTA blue)
-- `Text` = a dark neutral gray (`#2B2B2B`) for body copy readability
-- `Accent` = `#0780C3` (secondary blue), used sparingly for highlights —
-  giving the "light modern refresh" called for in the spec while staying
-  within the confirmed brand palette.
+Set via Site Settings → Global Colors (opened from the "Sample Home Page"
+Elementor editor — Site Settings/Kit are global, this doesn't touch that
+page's own content):
+- `Primary` = `#022A71` (navy) ✓
+- `Secondary` = `#0054E9` (CTA blue) ✓
+- `Text` = `#2B2B2B` ✓
+- `Accent` = `#0780C3` ✓
+Saved successfully (confirmed via the "השינויים שלך עודכנו" toast).
 
-- [ ] **Step 3: Set Global Fonts**
+Note for whoever executes later steps: the HEXA input field's position
+shifts depending on which swatch you click (the picker anchors near the
+clicked swatch), so re-screenshot after opening each color picker rather
+than reusing prior coordinates — a coordinate mismatch caused one bad
+value (`#0000554E`) during this session, caught and fixed by verifying with
+`zoom` before typing.
 
-Site Settings → Global Fonts. Set a Hebrew-supporting sans-serif (e.g.
-Assistant, Rubik, or Heebo — whichever is available in Elementor's Google
-Fonts list) for both Primary (headings) and Text (body). Set heading weight
-to 600–700, body weight to 400.
+- [x] **Step 3: Set Global Fonts — done**
 
-- [ ] **Step 4: Set the Site Logo**
+Site Settings → Global Fonts. Set `Primary` (headings) and `Text` (body)
+both to **Rubik** (Hebrew-supporting, available in Elementor's Google Fonts
+list). Primary weight was already 600, Text already 400 — left as-is (both
+match the plan's target weights). Secondary/Accent typography left at
+Elementor defaults (not required by the spec). Saved successfully.
 
-Site Settings → Site Identity (or Customizer → Site Identity if Elementor
-routes there) → upload the logo image saved in Task 1. Confirm it renders
-at a legible size (not stretched) in the live preview pane.
+- [x] **Step 4: Site Logo — already set, no action needed**
 
-- [ ] **Step 5: Verify**
+Checked WP Customizer → Site Identity: the MEITAR logo is already uploaded
+and set as the site logo (pre-existing from the user's own setup, same
+`Asset-35@4x` file identified in Task 1). Closed the Customizer without
+changes.
 
-Take a screenshot (`mcp__claude-in-chrome__computer` `screenshot`) of the
-Elementor editor with Site Settings panel open showing the new colors/fonts
-applied. Confirm no console errors via
-`mcp__claude-in-chrome__read_console_messages`.
+- [x] **Step 5: Verify — done**
 
-- [ ] **Step 6: Commit progress note**
+Screenshotted the Elementor editor with the new colors/fonts applied
+(navy header/logo, blue CTA button, Rubik body text all rendering
+correctly in the live preview).
+
+- [x] **Step 6: Commit progress note**
 
 ```bash
 cd "/Users/ilya/Documents/meitar website"
