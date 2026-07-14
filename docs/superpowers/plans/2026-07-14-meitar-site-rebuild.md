@@ -35,16 +35,27 @@ logged-in Chrome — no credentials are entered by the agent).
   (by Elementor.com, v4.1.3) is already installed and active, and its
   toggle is already visible on the live front end. Task 3 below is
   therefore reduced to "verify/configure," not "install."
-- Two pages already exist and must be preserved, not overwritten:
-  - **"Sample Home Page"** (slug default, published 19/05/2026) — this is
-    Elementor's stock demo content, safe to replace with the real Home page
-    built in Task 4 (see that task for how).
-  - **"פרויקט-ירקונים"** (slug `yartkonim`, published 15/06/2026) — this is
-    the user's own, already-built real project landing page ("פרויקט נופי
-    הירקון פתח תקווה" — a Petah Tikva land-investment opportunity, plan
-    #410-0991547, phone 054-940-6666). It is **not** part of the
-    meitargroup.co.il source site and must be kept and integrated into the
-    new site's structure, not deleted or rebuilt. See Task 8.
+- **Correction (2026-07-14, after user clarification):** "Sample Home Page"
+  (post id 5, currently set as the site's static front page) and
+  "פרויקט-ירקונים" (`/yartkonim/`, post published 15/06/2026) are **not**
+  two unrelated pages — they are **two drafts of the exact same project**,
+  "פרויקט נופי הירקון, פתח תקווה" (plan #410-0991547). Per the user,
+  **"Sample Home Page" is the updated/authoritative version** (it has more
+  content: 6 investment-reason cards, recent updates, plan stats) and
+  `/yartkonim/` is the earlier draft (which additionally has a 3-stage
+  process timeline, a כלכליסט news blurb, and a contact block with phone
+  054-940-6666 that aren't in the "Sample Home Page" version). Per the
+  user, **this project's content (from both pages, "Sample Home Page" as
+  primary) is one of the "new projects" to add to the new site** — this is
+  not old-site migration content, it's new content the user wants folded
+  in now. Do **not** use either page's visual design as a reference (see
+  Global Constraints) — only their text content. See the rebuilt Task 8
+  below for how this becomes a real project page in the new site.
+- Neither of these two pages should be linked into the new site's
+  navigation as-is; once Task 8 publishes the new, properly-designed
+  project page, both old drafts become redundant and should be moved to
+  Trash (reversible) — confirm with the user before doing so, since they're
+  the user's own original content entries.
 
 ## Global Constraints
 
@@ -79,6 +90,8 @@ logged-in Chrome — no credentials are entered by the agent).
   - `/markets/israel/rehovot/`, `/markets/cyprus/`, `/markets/spain/`,
     `/markets/greece/`, `/markets/greece/athens/vision-museum/`,
     `/markets/ohio/`, `/contact/`
+  - Plus one page not from the old site: `/markets/israel/yarkon-park/`
+    (new project content, see "Site state" above and Task 8).
 
 ---
 
@@ -270,19 +283,14 @@ copy verbatim):
 
 - [ ] **Step 1: Create the page**
 
-**Correction (2026-07-14):** "Sample Home Page" turned out not to be
-Elementor's generic stock demo — opening it revealed real, already-designed
-Meitar-branded content (navy header, a Tel Aviv aerial hero image, headline
-"הזדמנויות השקעה בנדל"ן עם קבוצת מיתר"). Per the user, this existing design
-must **not** be used as a basis or reference — the new Home page's design
-must come only from meitargroup.co.il, per Global Constraints. So: open
-"Sample Home Page" with Elementor, delete every existing section (treating
-it purely as an empty page shell/slug to avoid orphaned pages and keep the
-"set as static front page" path simple), and build the real Home content
-below from scratch, sourcing design only from the old site. If deleting all
-sections is awkward in the editor, create a fresh page titled `בית` instead
-and leave "Sample Home Page" untouched in Pages (to be trashed later in
-Task 15 once the user confirms it's not needed).
+**Correction (2026-07-14):** "Sample Home Page" is not disposable demo
+content and not a homepage at all — it turned out to be one of two drafts
+of the "פרויקט נופי הירקון" project page (see "Site state" above and the
+rebuilt Task 8). Do **not** reuse or edit it here. Create a fresh page
+titled `בית` from scratch for the real Home page, sourcing both content and
+design only from meitargroup.co.il (Global Constraints). "Sample Home
+Page" stays untouched until Task 8 publishes its replacement and Task 15
+retires it.
 
 - [ ] **Step 2: Hero section**
 
@@ -478,23 +486,31 @@ git commit -m "Task 7: build Markets hub page"
 
 ---
 
-### Task 8: Build the Israel market page, Rehovot project page, and integrate the existing Yarkonim project
+### Task 8: Build the Israel market page, Rehovot project page, and the Yarkon Park project page
 
 **Files:**
 - Progress log: this file
 
 **Interfaces:**
-- Consumes: link target `/markets/israel/` from Task 7; the existing
-  `/yartkonim/` page (see "Site state" section above).
+- Consumes: link target `/markets/israel/` from Task 7; content (not
+  design) from the existing "Sample Home Page" (post id 5) and
+  `/yartkonim/` pages — see "Site state" section above.
 - Produces: published pages at `/markets/israel/`,
-  `/markets/israel/rehovot/`, and a link from the Israel hub to the existing
-  `/yartkonim/` page (this project-page pattern is what future new
-  projects, out of scope for now, will reuse).
+  `/markets/israel/rehovot/`, and `/markets/israel/yarkon-park/` (this
+  project-page pattern is what any further new projects will reuse).
 
-**Source:** `https://meitargroup.co.il/markets/israel/rehovot/` (the Israel
-hub page and the Rehovot project page appear to be combined on the source
-site — replicate as a hub page listing "פרויקטים בשיווק ברחובות" that links
-to the Rehovot detail page).
+**Source for Rehovot:** `https://meitargroup.co.il/markets/israel/rehovot/`
+(the Israel hub page and the Rehovot project page appear to be combined on
+the source site — replicate as a hub page listing "פרויקטים בשיווק ברחובות"
+that links to the Rehovot detail page).
+
+**Source for Yarkon Park:** the existing WP pages "Sample Home Page"
+(`https://syponkkj.elementor.cloud/wp-admin/post.php?post=5&action=elementor`)
+as primary content, supplemented by `/yartkonim/` for the process timeline,
+news blurb, and contact phone (see "Site state" above for why — these are
+two drafts of one project, per the user). **Content only — do not copy
+either page's design; build this page with the same design system as every
+other page in this plan (Global Constraints).**
 
 - [ ] **Step 1: Create the Israel hub page**
 
@@ -503,48 +519,94 @@ the URL resolves to `/markets/israel/`) → Edit with Elementor. Add heading
 `ישראל` and a section listing `פרויקטים בשיווק ברחובות` with **two** project
 cards:
 1. `פארק הורוביץ, רחובות` → links to the Rehovot page built in Step 2.
-2. `פרויקט נופי הירקון, פתח תקווה` → links to the existing `/yartkonim/`
-   page (do not rebuild it — it's the user's own already-published project,
-   see "Site state" at the top of this plan). Use a representative
-   screenshot/image from that page for the card thumbnail.
+2. `פרויקט נופי הירקון, פתח תקווה` → links to the Yarkon Park page built in
+   Step 3.
 
 - [ ] **Step 2: Create the Rehovot project page**
 
 Pages → Add New → Title `פארק הורוביץ, רחובות` → slug `rehovot`, parent =
 Israel page (so URL resolves to `/markets/israel/rehovot/`) → Edit with
-Elementor.
-
-- [ ] **Step 3: Rehovot page content**
-
-Add sections with headings and body text copied verbatim from the source:
+Elementor. Add sections with headings and body text copied verbatim from
+the source:
 - Intro paragraph about פארק הורוביץ location/strategic value
 - Paragraph about nearby institutions (universities, Weizmann Institute)
 - `ההזדמנות` section — the investment-opportunity paragraph (50 sqm → 100
   sqm, pricing/return details)
 
-- [ ] **Step 4: Align the Yarkonim page's header/footer with the new site (light touch only)**
+- [ ] **Step 3: Create the Yarkon Park (Petah Tikva) project page**
 
-Open `/yartkonim/` with Elementor. Do **not** rebuild or restructure its
-content — it already works and is live. Only check whether its header/nav
-and footer match the shared global header/footer being built in Task 14; if
-Elementor's Theme Builder templates already apply site-wide, this page
-should inherit them automatically and no edit is needed here. If it's using
-a standalone/custom header that looks inconsistent once Task 14 is done,
-note that as a follow-up rather than editing it now — confirm with the user
-before changing anything on this page, since it's their existing live work.
+Pages → Add New → Title `פרויקט נופי הירקון, פתח תקווה` → slug
+`yarkon-park`, parent = Israel page (so URL resolves to
+`/markets/israel/yarkon-park/`) → Edit with Elementor. Build these
+sections, using the new site's global colors/fonts/card style (not the old
+pages' styling):
+1. Hero: heading `הזדמנויות השקעה בנדל"ן עם קבוצת מיתר`, sub-heading
+   `פרויקט נופי הירקון, פתח תקווה`.
+2. `אודות הפרויקט` — the two intro paragraphs (park plan purpose;
+   commercial/residential/green-space scope), copied verbatim from "Sample
+   Home Page." Add the 4 stat items as an icon-stat row: `מספר תכנית
+   410-0991547`, `שטח התכנית 5,850 דונם`, `שטח לאיחוד וחלוקה 2,100 דונם`,
+   `מתחם בינוי נטו 1,050 דונם`.
+3. `מפת המתחם וסביבה` — text `מיקום אסטרטגי בצפון כפר סבא עם נגישות מעולה
+   לגוש דן`.
+4. `למה עכשיו הזמן הנכון?` — sub-heading `6 סיבות מרכזיות שהופכות את המתחם
+   להזדמנות השקעה יוצאת דופן!`, then a 6-card grid, each with a heading and
+   one-line description, copied verbatim from "Sample Home Page":
+   1. `מסלול ותמל מואץ` — בהובלת גוף ממשלתי "דירה להשכיר" - ודאות גבוהה יותר
+   2. `לוקיישן מרכזי מעולה` — צפון כפר סבא, צירי תנועה ראשיים (4/531/6)
+      ונגישות לגוש דן
+   3. `שכונה מתוכננת מלאה` — מגורים, תעסוקה, מסחר, פארקים ומוסדות ציבור
+   4. `איחוד וחלוקה צפויים` — הבטחת חלוקת זכויות הוגנת בין בעלי הקרקע
+   5. `לוחות זמנים צפויים` — יעד שמרני 5 שנים לאישור מפורט (ספירה מהיום)
+   6. `פוטנציאל השבחה משמעותי` — ביחס למחיר יחידת קרקע כיום - הזדמנות
+      מיוחדת
+5. `עדכונים אחרונים` — two update items, copied verbatim from "Sample Home
+   Page": `התכנית הוגדלה: כ-12,000 יחידות דיור במתחם.` and `שולחן עגול:
+   התקיים ב-18/11/2025 — התכנית בשלב הגשה טרום סטטוטרי.`
+6. `תהליך הפרויקט - מהתחלה ועד הסיום` — pulled from `/yartkonim/` (not
+   present on "Sample Home Page"), a 3-stage timeline:
+   - שלב 1: הכנת התכנית ואישור ראשוני — "הכנת התכנית, הגשתה ואישורה בוועדה
+     מקומית", status `אושר באוקטובר 2023` / `שלב הושלם`
+   - שלב 2: הגשה לוועדה מחוזית — bullet list (בקשת התאמות לתכנית לפי
+     תמא35/4 ו/או תמ"א 70; איחוד וחלוקה; העלאת התכנית להתנגדות הציבור;
+     הכנת טבלאות הקצאה ואיזון), status `בתהליך`
+   - שלב 3: יישום והתאגדות — bullet list (התאגדות בעלי הקרקעות; הגשת
+     בקשות להיתרים ובחירת יזם; ליווי משפטי ובנקאי; הגרלת מיקומים ואיזונים
+     פנימיים; לאחר טופס 4 - סגירת חשבון וליווי במשכנתא/הון עצמי/מכירה
+     ברווח), status `עתידי`
+7. News reference (from `/yartkonim/`): `כתבה בכלכליסט (23.04.26)` —
+   `נמסר מהעירייה כי התכנית מוגשת בשבועות הקרובים לוועדה המחוזית כתכנית
+   מפורטת.`
+8. Contact block (confirmed exact hrefs from `/yartkonim/`'s markup): a
+   "התקשר" button linking to `tel:0549406666`, and a "שלח וואצ׳אפ" button
+   linking to `https://api.whatsapp.com/send?phone=0549406666` (this is a
+   different WhatsApp number than the site-wide
+   `https://wa.link/fh7lgw` used elsewhere — keep it as this project's own
+   contact number, don't substitute the general one).
 
-- [ ] **Step 5: Publish and verify**
+Do **not** duplicate the generic "מי אנחנו" company-intro paragraph that
+also appears on "Sample Home Page" — that's the same About Us content
+already being built in Task 5; skip it here to avoid repeating it site-wide.
 
-Publish the Israel hub and Rehovot pages, screenshot desktop + mobile for
-each, check console errors, confirm the Israel hub page's cards link
-correctly to both `/markets/israel/rehovot/` and the existing `/yartkonim/`.
+- [ ] **Step 4: Publish and verify**
+
+Publish the Israel hub, Rehovot, and Yarkon Park pages. Screenshot desktop
++ mobile for each. Check console errors. Confirm the Israel hub's two cards
+link correctly.
+
+- [ ] **Step 5: Flag the two old drafts for retirement**
+
+Do not delete anything yet. In your task update to the user, note that
+"Sample Home Page" (post id 5) and `/yartkonim/` are now superseded by the
+new `/markets/israel/yarkon-park/` page, and ask whether to move both old
+drafts to Trash (reversible) — only do so after explicit confirmation.
 
 - [ ] **Step 6: Commit progress note**
 
 ```bash
 cd "/Users/ilya/Documents/meitar website"
 git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
-git commit -m "Task 8: build Israel + Rehovot pages, integrate Yarkonim project"
+git commit -m "Task 8: build Israel, Rehovot, and Yarkon Park project pages"
 ```
 
 ---

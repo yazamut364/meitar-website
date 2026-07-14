@@ -30,12 +30,16 @@ connected; that step and new project/content additions come in a later phase.
 ## Site map
 
 > **Update (2026-07-14, during execution):** The target WordPress install
-> already has a real, user-built project page at `/yartkonim/` ("פרויקט נופי
-> הירקון, פתח תקווה") that predates this migration and isn't part of the
-> meitargroup.co.il source site. Per the user, it should be kept and linked
-> into the new site's Israel market section alongside Rehovot, not
-> discarded or rebuilt. See the implementation plan's "Site state" section
-> for details.
+> already has two draft pages ("Sample Home Page" and `/yartkonim/`) that
+> turned out to be two versions of the same new project, "פרויקט נופי
+> הירקון, פתח תקווה" — not part of the meitargroup.co.il source site, and
+> not disposable demo content. Per the user, this project's **content**
+> (not its existing design) is one of the "new projects" to fold into the
+> new site now, as a third project page under Israel alongside Rehovot, at
+> `/markets/israel/yarkon-park/`. Its design must still come only from
+> meitargroup.co.il, matching every other page (see Global Constraints in
+> the implementation plan). See the plan's "Site state" section and Task 8
+> for the full breakdown.
 
 Pages to rebuild, mirroring the current site's structure:
 
