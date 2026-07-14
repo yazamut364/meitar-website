@@ -48,6 +48,14 @@ logged-in Chrome — no credentials are entered by the agent).
 
 ## Global Constraints
 
+- **Design source of truth is https://meitargroup.co.il/ only.** Even
+  though this WordPress install already contains other Elementor-built
+  pages ("Sample Home Page", `/yartkonim/`), their colors, fonts, and
+  layout choices must never be copied or sampled — confirmed explicitly by
+  the user after an early misstep in this build (see Task 1 Step 3b).
+  Those existing pages are reused/kept only for their *content*
+  (`/yartkonim/`) or as an empty container (`Sample Home Page`, see
+  Task 4) — never as a visual reference.
 - Work only inside the user's already-authenticated Chrome session. Never
   enter a username or password anywhere during this build.
 - Content text (paragraphs, stats, prices, addresses) must be copied
@@ -95,34 +103,40 @@ login form). Two Chrome browsers were connected to the account; user
 selected the correct one via `switch_browser`. See "Site state" section
 above for what was found on the dashboard/pages list.
 
-- [ ] **Step 3: Extract brand/logo assets from the old site**
+- [x] **Step 3/4: Brand/logo assets — already present, no download needed**
 
-Open a second tab with `mcp__claude-in-chrome__tabs_create_mcp`, navigate to
-`https://meitargroup.co.il/`. Run this in
-`mcp__claude-in-chrome__javascript_tool`:
+Checked the WP media library via
+`GET /wp-json/wp/v2/media?per_page=100` (authenticated fetch from the
+browser console) instead of re-downloading from the old site: the logo is
+already uploaded, as media id 14, `Asset-35@4x`:
+`https://syponkkj.elementor.cloud/wp-content/uploads/2026/05/Asset-35@4x-scaled.webp`
+— reuse this URL directly in Task 2 and anywhere else the logo is needed.
+For other page-specific images (hero photos, team photos, etc.), still use
+the extraction technique below when building each page in Tasks 4–13:
 
 ```javascript
 Array.from(document.querySelectorAll('img')).map(img => img.src).filter(Boolean)
-```
-
-This returns the logo (`Asset-35@4x.png`, the navy "M" mark) and other
-inline images. For images used as CSS backgrounds (most hero/section photos
-on this site), run:
-
-```javascript
+// and, for CSS background images:
 Array.from(document.querySelectorAll('*')).map(el => getComputedStyle(el).backgroundImage)
   .filter(bg => bg && bg !== 'none')
 ```
 
-Collect the resulting URLs into a plain list (keep this list in your working
-notes — it's reused in every page task below to find that page's images).
+run on the corresponding `https://meitargroup.co.il/...` source page in a
+second tab, then download and upload to Media as needed per page.
 
-- [ ] **Step 4: Download and re-upload key brand assets to WP media library**
+- [x] **Step 3b: (Reverted) Do NOT source design from existing Elementor pages**
 
-For the logo (`.../Asset-35@4x.png`) and the white/reversed logo
-(`.../White.svg`): download each via the browser (right-click → Save Image,
-or fetch the URL directly), then in the WP admin go to Media → Add New and
-upload both. Note the resulting WP media URLs — Task 2 needs them.
+Initially sampled colors from the buttons on `/yartkonim/` as a shortcut,
+but the user explicitly corrected this: **design must come from the
+original meitargroup.co.il source site, per the spec — not from
+`/yartkonim/` or "Sample Home Page,"** even though those already happen to
+be built in this WordPress. Those two pages are kept only as *content*
+(see "Site state" above and Task 8/Task 4), never as a design reference.
+The color-sampling change made in the Elementor editor during this
+exploration was discarded (clicked "ביטול"/Cancel on the unsaved-changes
+prompt) — Site Kit colors are still at Elementor's defaults, untouched.
+Task 2 Steps 1 and 3 below (sample from meitargroup.co.il) stand as
+originally written and are the only valid source for brand colors/fonts.
 
 - [ ] **Step 5: Commit progress note**
 
@@ -256,14 +270,19 @@ copy verbatim):
 
 - [ ] **Step 1: Create the page**
 
-Reuse the existing **"Sample Home Page"** (Elementor's stock demo content,
-already published at slug `sample-home-page` per the Task 1 site-state
-check) instead of creating a new page: open it with Elementor, delete all
-of its demo sections, and build the real Home content below in its place.
-Reusing it avoids leaving orphaned demo content in Pages, and it's already
-set as a candidate for Settings → Reading → static front page. If for any
-reason it can't be reused (e.g. locked template), create a fresh page
-titled `בית` instead.
+**Correction (2026-07-14):** "Sample Home Page" turned out not to be
+Elementor's generic stock demo — opening it revealed real, already-designed
+Meitar-branded content (navy header, a Tel Aviv aerial hero image, headline
+"הזדמנויות השקעה בנדל"ן עם קבוצת מיתר"). Per the user, this existing design
+must **not** be used as a basis or reference — the new Home page's design
+must come only from meitargroup.co.il, per Global Constraints. So: open
+"Sample Home Page" with Elementor, delete every existing section (treating
+it purely as an empty page shell/slug to avoid orphaned pages and keep the
+"set as static front page" path simple), and build the real Home content
+below from scratch, sourcing design only from the old site. If deleting all
+sections is awkward in the editor, create a fresh page titled `בית` instead
+and leave "Sample Home Page" untouched in Pages (to be trashed later in
+Task 15 once the user confirms it's not needed).
 
 - [ ] **Step 2: Hero section**
 
