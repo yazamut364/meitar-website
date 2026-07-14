@@ -1,0 +1,898 @@
+# Meitar Group Website Rebuild Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+>
+> **Note on this plan's shape:** This is not a code project — there is no
+> local codebase to edit. The deliverable is a set of WordPress pages built
+> live in the user's WP admin (Elementor) via the `mcp__claude-in-chrome__*`
+> browser tools, using their already-authenticated Chrome session. "Files"
+> below refer to this planning repo (progress log only); the real artifacts
+> are the published WordPress pages. Each task's "commit" step commits the
+> checked-off progress in this repo, not site code.
+
+**Goal:** Rebuild https://meitargroup.co.il/ from scratch on the user's new
+WordPress + Elementor install, migrating all existing content and giving the
+layout a light modern refresh, so the site is ready to go live once a domain
+is connected.
+
+**Architecture:** One WordPress page per current site page/sub-page, built
+with Elementor, sharing a common Site Kit (global colors/fonts/logo) and a
+shared header/footer template. Content is migrated verbatim from the live
+source site (https://meitargroup.co.il/) via a second browser tab opened
+alongside the WP admin tab.
+
+**Tech Stack:** WordPress admin (wp-admin), Elementor page builder, browser
+automation via `mcp__claude-in-chrome__*` tools (the user's real, already
+logged-in Chrome — no credentials are entered by the agent).
+
+## Global Constraints
+
+- Work only inside the user's already-authenticated Chrome session. Never
+  enter a username or password anywhere during this build.
+- Content text (paragraphs, stats, prices, addresses) must be copied
+  **verbatim** from the corresponding page on https://meitargroup.co.il/ —
+  never paraphrased, summarized, or retyped from memory. Open the source
+  page in a second tab, select/copy the exact text, paste it into the
+  Elementor widget.
+- Design refresh = spacing, type scale, card layout, subtle animation only.
+  Do not change the logo, the navy-blue/white brand palette, or the RTL
+  Hebrew reading direction.
+- Do not install any paid plugin or theme, connect a domain, or change any
+  account/security setting without asking the user first (see spec
+  Non-goals). Free plugins needed to reach parity (e.g. a forms plugin, an
+  accessibility widget) may be installed — name the plugin to the user in
+  your task update.
+- Every published page must be checked in both desktop and mobile preview
+  (Elementor's responsive preview toggle) before being marked done.
+- Source site map for reference (do not re-fetch repeatedly — this list is
+  the full set of pages in scope):
+  - `/` (Home), `/about/`, `/investments/`, `/markets/`
+  - `/markets/israel/rehovot/`, `/markets/cyprus/`, `/markets/spain/`,
+    `/markets/greece/`, `/markets/greece/athens/vision-museum/`,
+    `/markets/ohio/`, `/contact/`
+
+---
+
+### Task 1: Confirm access and capture brand assets
+
+**Files:**
+- Progress log: `docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md` (this file)
+
+**Interfaces:**
+- Produces: confirmed WP admin base URL (`<WP_ADMIN_URL>`), and a local
+  understanding of which image/logo assets exist, for all later tasks to
+  reference when uploading media.
+
+- [ ] **Step 1: Get the WordPress site URL from the user**
+
+Ask the user (in chat) for their new WordPress site's admin URL (e.g.
+`https://example-host.com/wp-admin/`). Do not guess or invent one.
+
+- [ ] **Step 2: Confirm the Chrome session is logged in**
+
+Use `mcp__claude-in-chrome__tabs_context_mcp` to list tabs, then
+`mcp__claude-in-chrome__navigate` to `<WP_ADMIN_URL>`. Use
+`mcp__claude-in-chrome__get_page_text` or `read_page` to confirm the WP
+dashboard loaded (not a login form). If a login form appears, stop and ask
+the user to log in themselves in their Chrome — do not enter credentials.
+
+- [ ] **Step 3: Extract brand/logo assets from the old site**
+
+Open a second tab with `mcp__claude-in-chrome__tabs_create_mcp`, navigate to
+`https://meitargroup.co.il/`. Run this in
+`mcp__claude-in-chrome__javascript_tool`:
+
+```javascript
+Array.from(document.querySelectorAll('img')).map(img => img.src).filter(Boolean)
+```
+
+This returns the logo (`Asset-35@4x.png`, the navy "M" mark) and other
+inline images. For images used as CSS backgrounds (most hero/section photos
+on this site), run:
+
+```javascript
+Array.from(document.querySelectorAll('*')).map(el => getComputedStyle(el).backgroundImage)
+  .filter(bg => bg && bg !== 'none')
+```
+
+Collect the resulting URLs into a plain list (keep this list in your working
+notes — it's reused in every page task below to find that page's images).
+
+- [ ] **Step 4: Download and re-upload key brand assets to WP media library**
+
+For the logo (`.../Asset-35@4x.png`) and the white/reversed logo
+(`.../White.svg`): download each via the browser (right-click → Save Image,
+or fetch the URL directly), then in the WP admin go to Media → Add New and
+upload both. Note the resulting WP media URLs — Task 2 needs them.
+
+- [ ] **Step 5: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 1: confirm WP access, capture brand assets"
+```
+
+(Check off Task 1's boxes in this file before committing.)
+
+---
+
+### Task 2: Set up Elementor Site Kit (global colors, fonts, logo)
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: WP media URLs for the logo from Task 1, Step 4.
+- Produces: a global Elementor Kit ("Site Settings") with brand colors,
+  type scale, and logo — every later page task uses these global styles
+  instead of hardcoding one-off colors/fonts.
+
+- [ ] **Step 1: Sample the brand color from the old site**
+
+On the old-site tab, use `javascript_tool`:
+
+```javascript
+getComputedStyle(document.querySelector('header, .site-header, nav')).backgroundColor
+```
+
+If that returns transparent/white, zoom into the logo mark and header text
+with `mcp__claude-in-chrome__computer` `zoom` action to read the navy blue
+hex value by eye (it reads as approximately `#1B2A5B`–`#1E3A6E` navy —
+confirm visually against the zoomed screenshot rather than assuming).
+
+- [ ] **Step 2: Open Elementor Site Settings**
+
+In WP admin: Templates → Theme Builder is optional; for global styles go to
+any page → Edit with Elementor → the hamburger menu (☰) top-left → Site
+Settings → Global Colors. Set:
+- `Primary` = the sampled navy blue
+- `Secondary` = white (`#FFFFFF`)
+- `Text` = a dark neutral gray (`#2B2B2B`) for body copy readability
+- Add an `Accent` color (a warm gold or light blue tint) to use sparingly
+  for CTA buttons/highlights, giving the "light modern refresh" called for
+  in the spec.
+
+- [ ] **Step 3: Set Global Fonts**
+
+Site Settings → Global Fonts. Set a Hebrew-supporting sans-serif (e.g.
+Assistant, Rubik, or Heebo — whichever is available in Elementor's Google
+Fonts list) for both Primary (headings) and Text (body). Set heading weight
+to 600–700, body weight to 400.
+
+- [ ] **Step 4: Set the Site Logo**
+
+Site Settings → Site Identity (or Customizer → Site Identity if Elementor
+routes there) → upload the logo image saved in Task 1. Confirm it renders
+at a legible size (not stretched) in the live preview pane.
+
+- [ ] **Step 5: Verify**
+
+Take a screenshot (`mcp__claude-in-chrome__computer` `screenshot`) of the
+Elementor editor with Site Settings panel open showing the new colors/fonts
+applied. Confirm no console errors via
+`mcp__claude-in-chrome__read_console_messages`.
+
+- [ ] **Step 6: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 2: Elementor Site Kit (colors, fonts, logo)"
+```
+
+---
+
+### Task 3: Install and configure an accessibility plugin
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Produces: a live accessibility toggle button visible on every page (site
+  compliance requirement, matches old site's "Alt+A" accessibility menu).
+
+- [ ] **Step 1: Install a free accessibility plugin**
+
+WP admin → Plugins → Add New → search "accessibility". Choose a free,
+actively-maintained option (e.g. "One Click Accessibility" or
+"WP Accessibility"). Click Install, then Activate. This is a free plugin —
+no purchase involved, so it doesn't require asking the user first, but
+mention which plugin you installed in your task update.
+
+- [ ] **Step 2: Configure the widget**
+
+Open the plugin's settings page (usually under Settings → Accessibility).
+Enable: font resize, contrast toggle, and a visible toggle button (bottom
+corner, matching the old site's floating accessibility icon position).
+
+- [ ] **Step 3: Verify on the front end**
+
+Navigate to the site's homepage in the front end (not wp-admin). Confirm the
+accessibility toggle button is visible and, when clicked, opens a menu with
+working options. Screenshot as evidence.
+
+- [ ] **Step 4: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 3: install accessibility plugin"
+```
+
+---
+
+### Task 4: Build the Home page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: Site Kit from Task 2 (colors/fonts/logo auto-apply).
+- Produces: published page at the site root (`/`), with a hero section link
+  target that Task 8/11 (Rehovot / Vision Museum) can point to, and nav
+  links that Task 14 wires into the main menu.
+
+**Source content** (open `https://meitargroup.co.il/` in the second tab and
+copy verbatim):
+
+- [ ] **Step 1: Create the page**
+
+WP admin → Pages → Add New. Title: `בית` (or set as the site's static front
+page via Settings → Reading → homepage displays → a static page, once
+published). Edit with Elementor.
+
+- [ ] **Step 2: Hero section**
+
+Add Section → full width, background = the museum-neighborhood investment
+image (copy background-image URL from the old site's hero via the
+`javascript_tool` snippet from Task 1, download, upload to Media). Add:
+- Heading widget: `ברוכים הבאים לקבוצת מיתר`
+- Text widget: `חדש! הזדמנות השקעה בשכונת המוזיאון באתונה`
+- Button widget: text `לפרטים נוספים`, link → the Vision Museum page
+  (`/markets/greece/athens/vision-museum/`, built in Task 11 — if that page
+  doesn't exist yet, link it now and it will resolve once Task 11 publishes
+  at that slug).
+
+- [ ] **Step 3: "צוות מכירות" services section — 4 cards**
+
+Add a 4-column Section, one Icon Box widget per card, headings and body text
+copied verbatim from the source page's four blocks:
+1. `צוות מכירות` — sales team paragraph
+2. `מוקד טלמיטינג לתיאום פגישות` — telemarketing paragraph
+3. `ניהול מערך השיווק` — marketing management paragraph
+4. `מיתוג הפרויקט` — branding paragraph
+
+(Copy each paragraph's exact text from the live page — see it under
+"get_page_text" output already captured for `/`.)
+
+- [ ] **Step 4: Markets quick-links section**
+
+Add a section with heading `לכל שווקי הפעילות שלנו` and 5 link items/icon
+boxes: `מיתר השקעות`, `מיתר מגורים`, `אוהיו`, `ישראל`, `קפריסין` (these are
+the labels seen on the source homepage). Link each to its corresponding page
+slug from the site map in Global Constraints (link now even if the target
+page isn't published yet — later tasks will fill it in at that slug).
+
+- [ ] **Step 5: News/press feed section**
+
+Add a 2-column section reproducing the two press excerpts visible on the
+source homepage (headline + teaser + "להמשך קריאה" link). Copy both
+headline and teaser paragraphs verbatim. If the "להמשך קריאה" links point to
+external news sites on the source, keep those same external links.
+
+- [ ] **Step 6: Publish and verify**
+
+Click Publish. Use `mcp__claude-in-chrome__computer` screenshot on both
+desktop and mobile (use Elementor's responsive preview icons at the bottom
+toolbar) to confirm layout doesn't break RTL text or overflow. Confirm no
+console errors.
+
+- [ ] **Step 7: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 4: build Home page"
+```
+
+---
+
+### Task 5: Build the About page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Produces: published page at slug `/about/`.
+
+**Source:** `https://meitargroup.co.il/about/`
+
+- [ ] **Step 1: Create the page**
+
+Pages → Add New → Title `אודות` → confirm the slug field shows `about` (edit
+if WordPress auto-generated something else) → Edit with Elementor.
+
+- [ ] **Step 2: "מי אנחנו" intro section**
+
+Heading `מי אנחנו` + a Text Editor widget with the intro paragraph, copied
+verbatim from the source (the "מיתר היא חברה העוסקת ב..." paragraph and the
+two paragraphs that follow it about international markets and the team).
+
+- [ ] **Step 3: Team section — 3 bios**
+
+Add a 3-column section, one Image Box or Icon Box per person (photo +
+name + bio paragraph), copied verbatim:
+1. `אברהם אבוטבול` — bio paragraph
+2. `עו"ד רומי קאופמן` — bio paragraph
+3. `קרן מילר` — bio paragraph
+
+Download each person's photo from the source page (same `img`/background
+extraction technique as Task 1) and upload to Media.
+
+- [ ] **Step 4: "הכלים שלנו" tools section — 5 cards**
+
+Add a 5-column (or 3+2) section with icon boxes for: `עיתונות ומדיה`,
+`Inbound Marketing`, `Social Media`,
+`אוטומציות, בוטים ומערכות טכנולוגיות חכמות`, `כנסי מכירות אונליין ואופליין`
+— each with its short description copied verbatim from the source.
+
+- [ ] **Step 5: Publish and verify**
+
+Publish, screenshot desktop + mobile, check console for errors.
+
+- [ ] **Step 6: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 5: build About page"
+```
+
+---
+
+### Task 6: Build the Investments page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Produces: published page at slug `/investments/`.
+
+**Source:** `https://meitargroup.co.il/investments/`
+
+- [ ] **Step 1: Create the page**
+
+Pages → Add New → Title `השקעות` → confirm slug `investments` → Edit with
+Elementor.
+
+- [ ] **Step 2: Intro section**
+
+Heading `השקעות` + the intro paragraph about real estate investment
+("השקעות נדל\"ן מהוות אקלים מזמין...") copied verbatim.
+
+- [ ] **Step 3: Three subsections**
+
+Add three stacked sections (heading + body text editor each), copied
+verbatim from the source:
+1. `השקעה בנדל"ן חו"ל` — two paragraphs
+2. `השקעה בנדל"ן מסחרי` — two paragraphs
+3. `השקעה בנדל"ן מניב` — one paragraph
+
+- [ ] **Step 4: Publish and verify**
+
+Publish, screenshot desktop + mobile, check console for errors.
+
+- [ ] **Step 5: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 6: build Investments page"
+```
+
+---
+
+### Task 7: Build the Markets hub page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: nothing new.
+- Produces: published page at slug `/markets/`, with 5 links that Tasks
+  8–12 must match exactly: `/markets/israel/`, `/markets/cyprus/`,
+  `/markets/spain/`, `/markets/greece/`, `/markets/ohio/`.
+
+**Source:** `https://meitargroup.co.il/markets/`
+
+- [ ] **Step 1: Create the page**
+
+Pages → Add New → Title `שווקי פעילות` → confirm slug `markets` → Edit with
+Elementor.
+
+- [ ] **Step 2: 5-country grid**
+
+Add a 5-item (or 3+2) grid section, one Image Box per country, each with a
+representative image (download from source via the same
+image-extraction technique) and label:
+1. `ישראל` → link `/markets/israel/`
+2. `קפריסין` → link `/markets/cyprus/`
+3. `קוסטה דל סול, ספרד` → link `/markets/spain/`
+4. `יוון` → link `/markets/greece/`
+5. `אוהיו, ארה"ב` → link `/markets/ohio/`
+
+- [ ] **Step 3: Publish and verify**
+
+Publish, screenshot desktop + mobile, check console for errors.
+
+- [ ] **Step 4: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 7: build Markets hub page"
+```
+
+---
+
+### Task 8: Build the Israel market page and Rehovot project page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: link target `/markets/israel/` from Task 7.
+- Produces: published pages at `/markets/israel/` and
+  `/markets/israel/rehovot/` (this project-page pattern is what future new
+  projects, out of scope for now, will reuse).
+
+**Source:** `https://meitargroup.co.il/markets/israel/rehovot/` (the Israel
+hub page and the Rehovot project page appear to be combined on the source
+site — replicate as a hub page listing "פרויקטים בשיווק ברחובות" that links
+to the Rehovot detail page).
+
+- [ ] **Step 1: Create the Israel hub page**
+
+Pages → Add New → Title `ישראל` → slug `israel`, parent page = Markets (so
+the URL resolves to `/markets/israel/`) → Edit with Elementor. Add heading
+`ישראל` and a section listing `פרויקטים בשיווק ברחובות` with a card/link to
+the Rehovot project (title `פארק הורוביץ, רחובות`).
+
+- [ ] **Step 2: Create the Rehovot project page**
+
+Pages → Add New → Title `פארק הורוביץ, רחובות` → slug `rehovot`, parent =
+Israel page (so URL resolves to `/markets/israel/rehovot/`) → Edit with
+Elementor.
+
+- [ ] **Step 3: Rehovot page content**
+
+Add sections with headings and body text copied verbatim from the source:
+- Intro paragraph about פארק הורוביץ location/strategic value
+- Paragraph about nearby institutions (universities, Weizmann Institute)
+- `ההזדמנות` section — the investment-opportunity paragraph (50 sqm → 100
+  sqm, pricing/return details)
+
+- [ ] **Step 4: Publish both pages and verify**
+
+Publish both, screenshot desktop + mobile for each, check console errors,
+confirm the Israel hub page's card links correctly to
+`/markets/israel/rehovot/`.
+
+- [ ] **Step 5: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 8: build Israel + Rehovot project pages"
+```
+
+---
+
+### Task 9: Build the Cyprus market page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: link target `/markets/cyprus/` from Task 7.
+- Produces: published page at `/markets/cyprus/`, including a lead-capture
+  form component reused by Tasks 10–12.
+
+**Source:** `https://meitargroup.co.il/markets/cyprus/`
+
+- [ ] **Step 1: Create the page**
+
+Pages → Add New → Title `קפריסין` → slug `cyprus`, parent = Markets → Edit
+with Elementor.
+
+- [ ] **Step 2: Content sections**
+
+Add, in order, copying verbatim from the source:
+- Intro paragraph (location, population, tourism, tax appeal)
+- Paragraph citing the PwC report / 2022–2023 growth figures
+- `השותף המקומי` section: `קבוצת DNA` paragraph
+- Two city mentions as simple list/heading items: `לרנקה`, `לימסול`
+
+- [ ] **Step 3: Lead-capture form**
+
+Check whether Elementor Pro is active (Elementor menu → look for "Pro"
+widgets in the widget panel). If Elementor Pro's Form widget is available,
+add a form with fields: `שם מלא` (text), `טלפון` (tel), `דוא"ל` (email),
+`דיוור` (checkbox), and a submit button — matching the fields seen on the
+source page's footer form. If Elementor Pro is **not** available, install
+the free "Contact Form 7" or "WPForms Lite" plugin (free — no purchase, so
+proceed without asking, but mention which plugin you installed) and build
+the same field set there, then embed it via Elementor's Shortcode widget.
+
+Save this form as an Elementor **Global Widget** (right-click the form in
+the editor → "Save as Global") named `Market Lead Form` — Tasks 10–12 reuse
+it by dragging in the saved global widget instead of rebuilding the form
+each time.
+
+- [ ] **Step 4: Publish and verify**
+
+Publish, screenshot desktop + mobile, check console errors, submit a test
+entry through the form (using dummy data — do not use the user's real
+contact info) to confirm it saves/sends correctly.
+
+- [ ] **Step 5: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 9: build Cyprus market page + reusable lead form"
+```
+
+---
+
+### Task 10: Build the Spain (Costa del Sol) market page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: link target `/markets/spain/` from Task 7; `Market Lead Form`
+  global widget from Task 9.
+- Produces: published page at `/markets/spain/`.
+
+**Source:** `https://meitargroup.co.il/markets/spain/`
+
+- [ ] **Step 1: Create the page**
+
+Pages → Add New → Title `קוסטה דל סול, ספרד` → slug `spain`, parent =
+Markets → Edit with Elementor.
+
+- [ ] **Step 2: Content sections**
+
+Add, in order, copying verbatim from the source:
+- Intro paragraph (Costa del Sol geography)
+- `פואנחירולה` section — 3 paragraphs (tourism town description, real
+  estate market stats incl. 92%/42% occupancy figures, market rating)
+- `השותף המקומי` — `Spanish Riviera` paragraph (2 paragraphs, incl. owners'
+  names)
+- `עסקאות לדוגמה` — `MedHils Fuengirola` project card: description
+  paragraph + amenities list (מצלמות אבטחה, גני שעשועים לילדים, 3 בריכות
+  שחייה, חדר כביסה, גנים טרופיים, חדר כושר, מועדון דיירים, חללי עבודה
+  משותפים) as a bullet/icon list.
+
+- [ ] **Step 3: Add the shared lead form**
+
+Drag in the `Market Lead Form` global widget saved in Task 9.
+
+- [ ] **Step 4: Publish and verify**
+
+Publish, screenshot desktop + mobile, check console errors.
+
+- [ ] **Step 5: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 10: build Spain market page"
+```
+
+---
+
+### Task 11: Build the Greece market page and Athens Vision Museum project page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: link target `/markets/greece/` from Task 7; `Market Lead Form`
+  global widget from Task 9; this task's Vision Museum page is the link
+  target referenced by Task 4 Step 2 (Home hero button) — confirm that link
+  resolves correctly once this page is published.
+- Produces: published pages at `/markets/greece/` and
+  `/markets/greece/athens/vision-museum/`.
+
+**Source:** `https://meitargroup.co.il/markets/greece/` and
+`https://meitargroup.co.il/markets/greece/athens/vision-museum/`
+
+- [ ] **Step 1: Create the Greece hub page**
+
+Pages → Add New → Title `יוון` → slug `greece`, parent = Markets → Edit with
+Elementor. Add sections copying verbatim from the source: GDP growth intro
+paragraph, "אקונומיסט" award paragraph, housing market recovery paragraph,
+price growth paragraph, `השותף המקומי` (`קבוצת יאמאס`) paragraph, and two
+city links: `אתונה` → `/markets/greece/athens/`, `כלקידיקי`.
+
+- [ ] **Step 2: Create the Athens hub page**
+
+Pages → Add New → Title `אתונה` → slug `athens`, parent = Greece page (URL
+resolves to `/markets/greece/athens/`) → Edit with Elementor. Add a simple
+section linking to the Vision Museum project (this mirrors the Israel/
+Rehovot hub-then-project pattern from Task 8).
+
+- [ ] **Step 3: Create the Vision Museum project page**
+
+Pages → Add New → Title `Vision Museum, Athens` → slug `vision-museum`,
+parent = Athens page (URL resolves to
+`/markets/greece/athens/vision-museum/`) → Edit with Elementor.
+
+- [ ] **Step 4: Vision Museum page content**
+
+This is the richest project page on the source site — build it with these
+sections, in order, copying each block verbatim:
+1. Hero: `אקסרכיה, שכונת המוזיאון, אתונה` / `Vision Museum` / `פרויקט המוזיאון`
+2. `השכונה` — 4 sub-points: שווקים וקניות, אמנות רחוב ואטרקציות תרבותיות,
+   מורשת היסטורית, חיים דינמיים ותרבות עשירה (heading + paragraph each)
+3. `יתרונות ההשקעה` — 3 sub-points: סביבה צעירה ודינמית, מיקום אסטרטגי,
+   עליית ערך מתמדת (heading + paragraph each)
+4. `על הפרויקט` — intro + `ניהול והשכרה במודל Airbnb`, `מיקום מנצח`,
+   `עיצוב ופינוקים`, `מתקנים ושירותים` (17 units detail), `פוטנציאל תשואה`
+   (~10% net) — each as heading + paragraph
+5. `למה להשקיע עם קבוצת מיתר?` — intro + `שותפות עם חברות ניהול מובילות`
+   (Modus & Ampilip, 75+ projects), `שקיפות מלאה וליווי מקצועי`,
+   `מומחיות בנדל"ן` — each as heading + paragraph
+6. `למידע נוסף` — lead form: `שם מלא`, `דוא"ל`, `טלפון`, submit. Use the
+   `Market Lead Form` global widget from Task 9 if its field set matches
+   closely enough; otherwise build a 3-field variant and save it separately
+   as `Project Lead Form` for reuse by future project pages (out of scope
+   for now, but keep the pattern consistent).
+
+- [ ] **Step 5: Publish all three pages and verify**
+
+Publish Greece hub, Athens hub, and Vision Museum pages. Screenshot desktop
++ mobile for each. Confirm the Home page's hero CTA button (Task 4, Step 2)
+now correctly opens the Vision Museum page. Check console errors on all
+three.
+
+- [ ] **Step 6: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 11: build Greece + Athens + Vision Museum pages"
+```
+
+---
+
+### Task 12: Build the Ohio market page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: link target `/markets/ohio/` from Task 7; `Market Lead Form`
+  global widget from Task 9.
+- Produces: published page at `/markets/ohio/`.
+
+**Source:** `https://meitargroup.co.il/markets/ohio/`
+
+- [ ] **Step 1: Create the page**
+
+Pages → Add New → Title `אוהיו` → slug `ohio`, parent = Markets → Edit with
+Elementor.
+
+- [ ] **Step 2: Content sections**
+
+Add, in order, copying verbatim from the source:
+- Intro paragraph (Ohio/Cleveland population, price growth)
+- `שוק הנדל"ן בקליבלנד` paragraph (avg. price $213k, ROI stats)
+- `כלכלה בקליבלנד` paragraph (major employers list)
+- `השותף המקומי` — `Atlantic Real Estate` (2 paragraphs) and
+  `חברת ניהול בבעלות ישראלית` (1 paragraph)
+
+- [ ] **Step 3: "עסקאות לדוגמה" property grid**
+
+Add an 8-item card grid (2 or 4 columns), one card per example property from
+the source, each with: property type heading (e.g. `בית דו משפחתי`),
+location, bedroom/bathroom count, size (sqft), and either rent price or a
+`SOLD` badge. Use these 8 entries verbatim:
+
+| Type | Location | Beds/Baths | Size | Price/Status |
+|---|---|---|---|---|
+| בית דו משפחתי | Elyria, OH | 6 חדרי שינה, 2 חדרי אמבטיה | 2,200 sqft | $2,200/חודש |
+| בית דו משפחתי | Akron, OH | 3 חדרי שינה, 1 חדר אמבטיה | 1,248 sqft | $1,050/חודש |
+| בית פרטי | Cleveland, OH | 4 חדרי שינה, 2 חדרי אמבטיה | 1,722 sqft | SOLD |
+| בית פרטי | Louisville, OH | 3 חדרי שינה, 2 חדרי אמבטיה | 6,011 sqft | SOLD |
+| בית דו משפחתי | Cleveland, OH | 6 חדרי שינה, 2 חדרי אמבטיה | 2,754 sqft | $2,000/חודש |
+| בית דו משפחתי | Canton, OH | 6 חדרי שינה, 2 חדרי אמבטיה | 2,508 sqft | $1,630/חודש |
+| בית פרטי | Akron, OH | 3 חדרי שינה, 3 חדרי אמבטיה | 2,506 sqft | SOLD |
+| בית פרטי | Elyria, OH | 3 חדרי שינה, 2 חדרי אמבטיה | 1,344 sqft | SOLD |
+
+- [ ] **Step 4: Add the shared lead form**
+
+Drag in the `Market Lead Form` global widget saved in Task 9.
+
+- [ ] **Step 5: Publish and verify**
+
+Publish, screenshot desktop + mobile, check console errors.
+
+- [ ] **Step 6: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 12: build Ohio market page"
+```
+
+---
+
+### Task 13: Build the Contact page
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Produces: published page at slug `/contact/`.
+
+**Source:** `https://meitargroup.co.il/contact/`
+
+- [ ] **Step 1: Create the page**
+
+Pages → Add New → Title `יצירת קשר` → confirm slug `contact` → Edit with
+Elementor.
+
+- [ ] **Step 2: Contact form**
+
+Heading `דברו איתנו`. Build a form (Elementor Pro Form widget, or the free
+plugin chosen in Task 9 if Pro isn't available) with these exact fields, in
+this order:
+- `שם מלא` (text, required)
+- `שם החברה` (text)
+- `דוא"ל` (email, required)
+- `טלפון` (tel — restrict to numbers and phone characters)
+- `רשמו אותי לניוזלטר! בסימון זה אני מאשר קבלת עדכונים והטבות לדוא"ל`
+  (checkbox)
+- `הודעה` — placeholder text: `כתבו לנו איך נוכל לעזור ואנחנו נחזור אליכם
+  בהקדם` (textarea)
+- Submit button labeled `שליחה`
+
+Configure the form's action-after-submit to send an email notification —
+ask the user which email address should receive contact form submissions
+before wiring this up (this is new info the migration doesn't give you).
+
+- [ ] **Step 3: Address and WhatsApp**
+
+Add a section with heading `כתובתנו` and text
+`מגדל משה אביב, ז'בוטינסקי 7, רמת גן, קומה 39`. Add a WhatsApp button/icon
+linking to `https://wa.link/fh7lgw` (the existing business WhatsApp link —
+reuse as-is).
+
+- [ ] **Step 4: Publish and verify**
+
+Publish, screenshot desktop + mobile, submit a test entry with dummy data to
+confirm the form submits successfully and check console errors.
+
+- [ ] **Step 5: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 13: build Contact page"
+```
+
+---
+
+### Task 14: Wire up global navigation, footer, and homepage setting
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: all page slugs published in Tasks 4–13.
+
+- [ ] **Step 1: Set the static homepage**
+
+WP admin → Settings → Reading → "Your homepage displays" → Static page →
+select the Home page built in Task 4. Save.
+
+- [ ] **Step 2: Build the main menu**
+
+Appearance → Menus → create a new menu named `Main Menu` with items in this
+order, matching the source site's nav: `אודות` (`/about/`), `השקעות`
+(`/investments/`), `שווקי פעילות` (`/markets/`) — with a dropdown for the 5
+country pages if the theme/Elementor header supports sub-menus, matching the
+source's nav structure — `יצירת קשר` (`/contact/`). Assign this menu to the
+"Primary" location, or wire it into the Elementor header template if the
+active theme uses Elementor's Theme Builder for the header.
+
+- [ ] **Step 3: Add a floating WhatsApp button**
+
+If not already handled by a site-wide widget, add a global floating
+WhatsApp icon (Elementor's "Floating Elements" if Pro is available, or a
+sticky element in the footer template) linking to
+`https://wa.link/fh7lgw`, visible on every page — matches the source site's
+persistent WhatsApp entry point.
+
+- [ ] **Step 4: Build the footer**
+
+Add a footer template (Elementor Theme Builder → Footer, or a footer widget
+area) with: logo, address (`מגדל משה אביב, ז'בוטינסקי 7, רמת גן, קומה 39`),
+and a copyright line `© מיתר קבוצה 2026`. Do **not** carry over the old
+site's "Developed by Alios Marketing, Ltd." / "קידום אתרים" agency-credit
+links — those belong to the previous site's web agency, not to this
+migration.
+
+- [ ] **Step 5: Verify site-wide**
+
+Navigate through every published page via the new main menu (click through,
+don't type URLs) to confirm every link resolves, the footer/WhatsApp button
+appear consistently, and there are no 404s.
+
+- [ ] **Step 6: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 14: wire up global nav, footer, homepage setting"
+```
+
+---
+
+### Task 15: Full-site QA pass
+
+**Files:**
+- Progress log: this file
+
+**Interfaces:**
+- Consumes: every page published in Tasks 4–14.
+
+- [ ] **Step 1: Link audit**
+
+For each of the 11 pages in scope, use `read_page` to list all links and
+confirm none point to `meitargroup.co.il` (the old site) — all internal
+links must be relative/new-site links. External links (news articles,
+WhatsApp) are expected to remain external.
+
+- [ ] **Step 2: Content diff pass**
+
+For each page, open the corresponding old-site URL side by side
+(`tabs_create_mcp` for a second tab) and use `get_page_text` on both to
+confirm no paragraph was dropped or truncated during migration.
+
+- [ ] **Step 3: Responsive pass**
+
+For each page, use Elementor's responsive preview (desktop/tablet/mobile
+icons in the editor bottom bar) or `mcp__claude-in-chrome__resize_window`
+on the published front-end page at mobile width (375px) and confirm no
+horizontal overflow, no overlapping RTL text, and the nav collapses to a
+usable mobile menu.
+
+- [ ] **Step 4: Form pass**
+
+Submit a dummy-data test through the Contact page form and one market page's
+lead form; confirm both complete without error.
+
+- [ ] **Step 5: Accessibility widget pass**
+
+Confirm the accessibility toggle (Task 3) appears and functions on all 11
+pages.
+
+- [ ] **Step 6: Report to the user**
+
+Summarize the completed site (list of published URLs under the WP site's
+current temporary domain) and remind the user of the two follow-up items
+from the spec's "Open items": connecting a real domain, and adding new
+projects/content once they have material ready.
+
+- [ ] **Step 7: Commit progress note**
+
+```bash
+cd "/Users/ilya/Documents/meitar website"
+git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
+git commit -m "Task 15: full-site QA pass complete"
+```
