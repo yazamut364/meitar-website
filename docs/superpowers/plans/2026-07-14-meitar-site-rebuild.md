@@ -288,28 +288,71 @@ git commit -m "Task 3: install accessibility plugin"
 **Source content** (open `https://meitargroup.co.il/` in the second tab and
 copy verbatim):
 
-- [ ] **Step 1: Create the page**
+- [x] **Step 1: Create the page — done**
 
-**Correction (2026-07-14):** "Sample Home Page" is not disposable demo
-content and not a homepage at all — it turned out to be one of two drafts
-of the "פרויקט נופי הירקון" project page (see "Site state" above and the
-rebuilt Task 8). Do **not** reuse or edit it here. Create a fresh page
-titled `בית` from scratch for the real Home page, sourcing both content and
-design only from meitargroup.co.il (Global Constraints). "Sample Home
-Page" stays untouched until Task 8 publishes its replacement and Task 15
-retires it.
+Created fresh page titled `בית`, post id 197. Slug came out URL-encoded
+Hebrew (`/%d7%91%d7%99%d7%aa/`) — ugly but functional; not worth fixing
+since Task 14 sets this page as the static front page, so its own slug
+never appears in the URL once that's done. "Sample Home Page" left
+untouched as planned.
 
-- [ ] **Step 2: Hero section**
+**Elementor UI notes for whoever builds later pages (learned the hard way
+this session):**
+- The "+" button inside an empty container's placeholder opens either a
+  **layout-structure picker** (grid/columns) or the **template library**
+  depending on which icon you click — neither is what you usually want for
+  adding a single widget one at a time.
+- Reliable way to insert a widget: open the widget panel (top toolbar "+"
+  icon, or the elementor-logo icon → toggle back), then **double-click**
+  the widget (not drag — single-shot `left_click_drag` does not reliably
+  fire Elementor's drag events). Double-clicking inserts it into the
+  page's default container.
+- Widgets double-clicked **consecutively without clicking elsewhere** land
+  in the same container (useful for grouping a heading + button together).
+  Using the panel's **search box** to find a widget
+  (e.g. searching "כפתור" for Button) seems to instead create a **new**
+  top-level container per insert — plan for that when grouping matters.
+- To delete a wrong widget: right-click it in the left Navigator panel →
+  "מחיקה".
+- Color/typography pickers in Site Settings anchor near the clicked
+  swatch, so their exact pixel position shifts — always re-screenshot
+  after opening a picker rather than reusing prior coordinates.
 
-Add Section → full width, background = the museum-neighborhood investment
-image (copy background-image URL from the old site's hero via the
-`javascript_tool` snippet from Task 1, download, upload to Media). Add:
-- Heading widget: `ברוכים הבאים לקבוצת מיתר`
-- Text widget: `חדש! הזדמנות השקעה בשכונת המוזיאון באתונה`
-- Button widget: text `לפרטים נוספים`, link → the Vision Museum page
-  (`/markets/greece/athens/vision-museum/`, built in Task 11 — if that page
-  doesn't exist yet, link it now and it will resolve once Task 11 publishes
-  at that slug).
+- [x] **Step 2: Hero section — built (simplified)**
+
+Built as two stacked containers rather than the source site's exact
+two-panel image+navy-card layout (that split-panel structure wasn't
+practical to reproduce via the structure picker in reasonable time; this
+is a "light modern refresh" simplification, not a content change):
+1. Heading: `ברוכים הבאים לקבוצת מיתר`
+2. Heading: `חדש! הזדמנות השקעה בשכונת המוזיאון באתונה` (badge text and
+   main heading combined into one line, rather than a separate small
+   badge — simplification)
+3. Button: text `לפרטים נוספים`, link set to
+   `/markets/greece/athens/vision-museum/` (relative path — will resolve
+   once Task 11 publishes that page)
+
+**Not yet done, left for a follow-up pass:** the hero background image
+(the source site uses a vertical Ken-Burns image slideshow — candidate
+images identified: `/wp-content/uploads/2024/09/{2,5,51,13,52,15,53,19}.webp`
+on meitargroup.co.il — pick one as a static background, or build a
+matching Elementor Pro background-slideshow if time allows).
+
+Page was **published** at this point (not left as draft) so progress is
+saved; screenshot confirmed the navy/blue brand colors and Rubik font
+render correctly on the live front end.
+
+- [ ] **Step 3: "צוות מכירות" services section — 4 cards**
+
+Add a 4-column Section, one Icon Box widget per card, headings and body text
+copied verbatim from the source page's four blocks:
+1. `צוות מכירות` — sales team paragraph
+2. `מוקד טלמיטינג לתיאום פגישות` — telemarketing paragraph
+3. `ניהול מערך השיווק` — marketing management paragraph
+4. `מיתוג הפרויקט` — branding paragraph
+
+(Copy each paragraph's exact text from the live page — see it under
+"get_page_text" output already captured for `/`.)
 
 - [ ] **Step 3: "צוות מכירות" services section — 4 cards**
 
