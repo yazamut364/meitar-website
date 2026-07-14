@@ -29,6 +29,14 @@ connected; that step and new project/content additions come in a later phase.
 
 ## Site map
 
+> **Update (2026-07-14, during execution):** The target WordPress install
+> already has a real, user-built project page at `/yartkonim/` ("פרויקט נופי
+> הירקון, פתח תקווה") that predates this migration and isn't part of the
+> meitargroup.co.il source site. Per the user, it should be kept and linked
+> into the new site's Israel market section alongside Rehovot, not
+> discarded or rebuilt. See the implementation plan's "Site state" section
+> for details.
+
 Pages to rebuild, mirroring the current site's structure:
 
 1. **בית (Home)** — hero banner (currently featuring the Athens "Museum

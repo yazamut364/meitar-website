@@ -25,6 +25,27 @@ alongside the WP admin tab.
 automation via `mcp__claude-in-chrome__*` tools (the user's real, already
 logged-in Chrome — no credentials are entered by the agent).
 
+## Site state as of 2026-07-14 (confirmed during Task 1)
+
+- WP admin: `https://syponkkj.elementor.cloud/wp-admin/` — site name
+  "meitar group", Elementor 4.1.4 + **Elementor Pro 4.1.2 already active**
+  (so the Pro Forms widget and Floating Elements are available — no forms
+  plugin install needed anywhere in this plan).
+- **"Web Accessibility - WCAG Scanning, Guided Fixes, Usability Widget"**
+  (by Elementor.com, v4.1.3) is already installed and active, and its
+  toggle is already visible on the live front end. Task 3 below is
+  therefore reduced to "verify/configure," not "install."
+- Two pages already exist and must be preserved, not overwritten:
+  - **"Sample Home Page"** (slug default, published 19/05/2026) — this is
+    Elementor's stock demo content, safe to replace with the real Home page
+    built in Task 4 (see that task for how).
+  - **"פרויקט-ירקונים"** (slug `yartkonim`, published 15/06/2026) — this is
+    the user's own, already-built real project landing page ("פרויקט נופי
+    הירקון פתח תקווה" — a Petah Tikva land-investment opportunity, plan
+    #410-0991547, phone 054-940-6666). It is **not** part of the
+    meitargroup.co.il source site and must be kept and integrated into the
+    new site's structure, not deleted or rebuilt. See Task 8.
+
 ## Global Constraints
 
 - Work only inside the user's already-authenticated Chrome session. Never
@@ -63,18 +84,16 @@ logged-in Chrome — no credentials are entered by the agent).
   understanding of which image/logo assets exist, for all later tasks to
   reference when uploading media.
 
-- [ ] **Step 1: Get the WordPress site URL from the user**
+- [x] **Step 1: Get the WordPress site URL from the user**
 
-Ask the user (in chat) for their new WordPress site's admin URL (e.g.
-`https://example-host.com/wp-admin/`). Do not guess or invent one.
+Done — `https://syponkkj.elementor.cloud/wp-admin/`.
 
-- [ ] **Step 2: Confirm the Chrome session is logged in**
+- [x] **Step 2: Confirm the Chrome session is logged in**
 
-Use `mcp__claude-in-chrome__tabs_context_mcp` to list tabs, then
-`mcp__claude-in-chrome__navigate` to `<WP_ADMIN_URL>`. Use
-`mcp__claude-in-chrome__get_page_text` or `read_page` to confirm the WP
-dashboard loaded (not a login form). If a login form appears, stop and ask
-the user to log in themselves in their Chrome — do not enter credentials.
+Done — confirmed logged in (dashboard for site "meitar group" loaded, not a
+login form). Two Chrome browsers were connected to the account; user
+selected the correct one via `switch_browser`. See "Site state" section
+above for what was found on the dashboard/pages list.
 
 - [ ] **Step 3: Extract brand/logo assets from the old site**
 
@@ -183,7 +202,7 @@ git commit -m "Task 2: Elementor Site Kit (colors, fonts, logo)"
 
 ---
 
-### Task 3: Install and configure an accessibility plugin
+### Task 3: Verify and configure the existing accessibility plugin
 
 **Files:**
 - Progress log: this file
@@ -192,13 +211,12 @@ git commit -m "Task 2: Elementor Site Kit (colors, fonts, logo)"
 - Produces: a live accessibility toggle button visible on every page (site
   compliance requirement, matches old site's "Alt+A" accessibility menu).
 
-- [ ] **Step 1: Install a free accessibility plugin**
+- [x] **Step 1: ~~Install~~ Confirm the accessibility plugin**
 
-WP admin → Plugins → Add New → search "accessibility". Choose a free,
-actively-maintained option (e.g. "One Click Accessibility" or
-"WP Accessibility"). Click Install, then Activate. This is a free plugin —
-no purchase involved, so it doesn't require asking the user first, but
-mention which plugin you installed in your task update.
+Already done as of Task 1's site-state check — "Web Accessibility - WCAG
+Scanning, Guided Fixes, Usability Widget" (Elementor.com, v4.1.3) is
+installed and active, and its toggle is already visible on the front end
+(confirmed on the `/yartkonim/` page). No install needed; skip to Step 2.
 
 - [ ] **Step 2: Configure the widget**
 
@@ -238,9 +256,14 @@ copy verbatim):
 
 - [ ] **Step 1: Create the page**
 
-WP admin → Pages → Add New. Title: `בית` (or set as the site's static front
-page via Settings → Reading → homepage displays → a static page, once
-published). Edit with Elementor.
+Reuse the existing **"Sample Home Page"** (Elementor's stock demo content,
+already published at slug `sample-home-page` per the Task 1 site-state
+check) instead of creating a new page: open it with Elementor, delete all
+of its demo sections, and build the real Home content below in its place.
+Reusing it avoids leaving orphaned demo content in Pages, and it's already
+set as a candidate for Settings → Reading → static front page. If for any
+reason it can't be reused (e.g. locked template), create a fresh page
+titled `בית` instead.
 
 - [ ] **Step 2: Hero section**
 
@@ -436,15 +459,17 @@ git commit -m "Task 7: build Markets hub page"
 
 ---
 
-### Task 8: Build the Israel market page and Rehovot project page
+### Task 8: Build the Israel market page, Rehovot project page, and integrate the existing Yarkonim project
 
 **Files:**
 - Progress log: this file
 
 **Interfaces:**
-- Consumes: link target `/markets/israel/` from Task 7.
-- Produces: published pages at `/markets/israel/` and
-  `/markets/israel/rehovot/` (this project-page pattern is what future new
+- Consumes: link target `/markets/israel/` from Task 7; the existing
+  `/yartkonim/` page (see "Site state" section above).
+- Produces: published pages at `/markets/israel/`,
+  `/markets/israel/rehovot/`, and a link from the Israel hub to the existing
+  `/yartkonim/` page (this project-page pattern is what future new
   projects, out of scope for now, will reuse).
 
 **Source:** `https://meitargroup.co.il/markets/israel/rehovot/` (the Israel
@@ -456,8 +481,13 @@ to the Rehovot detail page).
 
 Pages → Add New → Title `ישראל` → slug `israel`, parent page = Markets (so
 the URL resolves to `/markets/israel/`) → Edit with Elementor. Add heading
-`ישראל` and a section listing `פרויקטים בשיווק ברחובות` with a card/link to
-the Rehovot project (title `פארק הורוביץ, רחובות`).
+`ישראל` and a section listing `פרויקטים בשיווק ברחובות` with **two** project
+cards:
+1. `פארק הורוביץ, רחובות` → links to the Rehovot page built in Step 2.
+2. `פרויקט נופי הירקון, פתח תקווה` → links to the existing `/yartkonim/`
+   page (do not rebuild it — it's the user's own already-published project,
+   see "Site state" at the top of this plan). Use a representative
+   screenshot/image from that page for the card thumbnail.
 
 - [ ] **Step 2: Create the Rehovot project page**
 
@@ -473,18 +503,29 @@ Add sections with headings and body text copied verbatim from the source:
 - `ההזדמנות` section — the investment-opportunity paragraph (50 sqm → 100
   sqm, pricing/return details)
 
-- [ ] **Step 4: Publish both pages and verify**
+- [ ] **Step 4: Align the Yarkonim page's header/footer with the new site (light touch only)**
 
-Publish both, screenshot desktop + mobile for each, check console errors,
-confirm the Israel hub page's card links correctly to
-`/markets/israel/rehovot/`.
+Open `/yartkonim/` with Elementor. Do **not** rebuild or restructure its
+content — it already works and is live. Only check whether its header/nav
+and footer match the shared global header/footer being built in Task 14; if
+Elementor's Theme Builder templates already apply site-wide, this page
+should inherit them automatically and no edit is needed here. If it's using
+a standalone/custom header that looks inconsistent once Task 14 is done,
+note that as a follow-up rather than editing it now — confirm with the user
+before changing anything on this page, since it's their existing live work.
 
-- [ ] **Step 5: Commit progress note**
+- [ ] **Step 5: Publish and verify**
+
+Publish the Israel hub and Rehovot pages, screenshot desktop + mobile for
+each, check console errors, confirm the Israel hub page's cards link
+correctly to both `/markets/israel/rehovot/` and the existing `/yartkonim/`.
+
+- [ ] **Step 6: Commit progress note**
 
 ```bash
 cd "/Users/ilya/Documents/meitar website"
 git add docs/superpowers/plans/2026-07-14-meitar-site-rebuild.md
-git commit -m "Task 8: build Israel + Rehovot project pages"
+git commit -m "Task 8: build Israel + Rehovot pages, integrate Yarkonim project"
 ```
 
 ---
