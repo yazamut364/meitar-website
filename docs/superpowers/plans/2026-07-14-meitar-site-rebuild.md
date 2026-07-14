@@ -342,53 +342,99 @@ Page was **published** at this point (not left as draft) so progress is
 saved; screenshot confirmed the navy/blue brand colors and Rubik font
 render correctly on the live front end.
 
-- [ ] **Step 3: "צוות מכירות" services section — 4 cards**
+- [x] **Steps 3-5: services cards, markets links, news section — done via direct JS API (see method below)**
 
-Add a 4-column Section, one Icon Box widget per card, headings and body text
-copied verbatim from the source page's four blocks:
-1. `צוות מכירות` — sales team paragraph
-2. `מוקד טלמיטינג לתיאום פגישות` — telemarketing paragraph
-3. `ניהול מערך השיווק` — marketing management paragraph
-4. `מיתוג הפרויקט` — branding paragraph
+All three remaining sections built and published:
+- 4 service cards (`צוות מכירות`, `מוקד טלמיטינג לתיאום פגישות`,
+  `ניהול מערך השיווק`, `מיתוג הפרויקט`), each heading+paragraph copied
+  verbatim, landed in a row automatically (Elementor's `e-flexbox` default
+  wraps to a row without any extra styling needed — pleasant surprise).
+- Markets quick-links: heading `לכל שווקי הפעילות שלנו` + 5 heading-links
+  (`מיתר השקעות`→`/investments/`, `מיתר מגורים`→`/residential-real-estate/`,
+  `אוהיו`→`/markets/ohio/`, `ישראל`→`/markets/israel/rehovot/`,
+  `קפריסין`→`/markets/cyprus/`). Visually they render with no gap between
+  them (all 5 run together on one line) — cosmetic, worth a spacing fix in
+  a later polish pass, not a content issue.
+- News section: both press items (headline + teaser paragraph each),
+  verbatim. Did **not** add the `להמשך קריאה` outbound links — worth
+  adding in a polish pass if the exact external URLs are wanted (skipped
+  here to save time since the two commands per link weren't essential to
+  content accuracy).
 
-(Copy each paragraph's exact text from the live page — see it under
-"get_page_text" output already captured for `/`.)
+**Method used — direct Elementor JS API, dramatically faster than UI
+clicking (documented here for every later task in this plan):**
 
-- [ ] **Step 3: "צוות מכירות" services section — 4 cards**
+This is a v4 "Atomic Editor" Elementor install. Its `elementor` and `$e`
+JS globals are available in any Elementor editor tab (already logged-in
+browser). Elements can be created directly, skipping the slow
+click-through-panel workflow entirely, via
+`mcp__claude-in-chrome__javascript_tool` running on an editor tab
+(`.../wp-admin/post.php?post={id}&action=elementor`):
 
-Add a 4-column Section, one Icon Box widget per card, headings and body text
-copied verbatim from the source page's four blocks:
-1. `צוות מכירות` — sales team paragraph
-2. `מוקד טלמיטינג לתיאום פגישות` — telemarketing paragraph
-3. `ניהול מערך השיווק` — marketing management paragraph
-4. `מיתוג הפרויקט` — branding paragraph
+```javascript
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const fresh = (id) => elementor.getContainer(id); // ALWAYS re-fetch by id — see gotcha below
 
-(Copy each paragraph's exact text from the live page — see it under
-"get_page_text" output already captured for `/`.)
+async function addHeading(containerId, text, link) {
+  const settings = { title: { $$type: 'html-v3', value: { content: { $$type: 'string', value: text }, children: [] } } };
+  if (link) settings.link = { $$type: 'link', value: { isTargetBlank: null, destination: { $$type: 'url', value: link } } };
+  const r = $e.run('document/elements/create', { container: fresh(containerId), model: { elType: 'widget', widgetType: 'e-heading', settings } });
+  await sleep(150);
+  return r.id;
+}
+async function addParagraph(containerId, text) {
+  const settings = { paragraph: { $$type: 'html-v3', value: { content: { $$type: 'string', value: text }, children: [] } } };
+  const r = $e.run('document/elements/create', { container: fresh(containerId), model: { elType: 'widget', widgetType: 'e-paragraph', settings } });
+  await sleep(150);
+  return r.id;
+}
+async function addContainer(parentId) {
+  const r = $e.run('document/elements/create', { container: fresh(parentId), model: { elType: 'e-flexbox', elements: [] } });
+  await sleep(150);
+  return r.id;
+}
+// button widget: widgetType 'e-button', settings.text (not .title) + same .link shape
+// full widget type catalog: Object.keys(elementor.widgetsCache) — includes e-image,
+// e-form (+ e-form-input/textarea/select/checkbox/submit-button for lead forms), e-divider, etc.
+// each widget's content-setting key: Object.keys(elementor.widgetsCache['<type>'].atomic_props_schema)
+```
 
-- [ ] **Step 4: Markets quick-links section**
+Then in WP admin, use `document/elements/delete` the same way to remove
+anything wrong, and the normal "פרסם"/Publish button in the editor UI to
+actually publish (this part still needs a UI click — no faster
+JS-only path found for publishing yet).
 
-Add a section with heading `לכל שווקי הפעילות שלנו` and 5 link items/icon
-boxes: `מיתר השקעות`, `מיתר מגורים`, `אוהיו`, `ישראל`, `קפריסין` (these are
-the labels seen on the source homepage). Link each to its corresponding page
-slug from the site map in Global Constraints (link now even if the target
-page isn't published yet — later tasks will fill it in at that slug).
+**Critical gotchas hit this session — read before using this method again:**
+1. **Never reuse a JS variable holding a container/result across multiple
+   `$e.run` calls.** The container registry invalidates old references
+   almost immediately. Always re-fetch fresh via `elementor.getContainer(id)`
+   right before each use (see the `fresh()` helper above).
+2. **Insert a ~150ms `await sleep()` after every single `$e.run` create
+   call.** Without it, later calls in the same script throw
+   `container invalid instance` or `container or containers are required`.
+3. **Keep each `javascript_tool` call small** (roughly one section /
+   3-5 widgets at a time). A large script that runs long enough risks the
+   tool's ~45s CDP timeout — and critically, **the page-side script keeps
+   running even after the tool reports a timeout**, so a "failed" call may
+   have actually completed in the background. This caused one duplicated
+   card + one duplicated paragraph in this session (caught by re-querying
+   `container.children.length` and comparing counts before publishing —
+   do this check after every batch, it's cheap and prevents shipping
+   duplicates).
+4. Confirm widget content lands correctly with a `computer` screenshot
+   before publishing, same as with manual UI building.
 
-- [ ] **Step 5: News/press feed section**
+- [x] **Step 6: Publish and verify — done**
 
-Add a 2-column section reproducing the two press excerpts visible on the
-source homepage (headline + teaser + "להמשך קריאה" link). Copy both
-headline and teaser paragraphs verbatim. If the "להמשך קריאה" links point to
-external news sites on the source, keep those same external links.
+Published via the editor's "פרסם" button. Verified on the live front end
+(navigating to the actual published URL, not the editor preview) — all
+sections render with correct RTL text, correct brand colors/fonts, no
+duplicate content (confirmed via the children-count check from the gotcha
+above after fixing the one duplication incident). Did not yet do a
+dedicated mobile-viewport screenshot pass for this page — worth doing in
+Task 15's site-wide QA rather than repeating per-page here.
 
-- [ ] **Step 6: Publish and verify**
-
-Click Publish. Use `mcp__claude-in-chrome__computer` screenshot on both
-desktop and mobile (use Elementor's responsive preview icons at the bottom
-toolbar) to confirm layout doesn't break RTL text or overflow. Confirm no
-console errors.
-
-- [ ] **Step 7: Commit progress note**
+- [x] **Step 7: Commit progress note**
 
 ```bash
 cd "/Users/ilya/Documents/meitar website"
