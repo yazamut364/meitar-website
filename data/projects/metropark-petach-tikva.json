@@ -16,22 +16,22 @@
   },
   "images": [
     {
-      "file": "/assets/img/projects/metropark-petach-tikva/aerial-view-yarkon-park-complex.png",
+      "file": "/assets/img/projects/metropark-petach-tikva/aerial-view-yarkon-park-complex.webp",
       "alt": "מבט אווירי על מתחם פארק הירקון",
       "used_in_section": "01"
     },
     {
-      "file": "/assets/img/projects/metropark-petach-tikva/planning-model-yarkon-park-complex.png",
+      "file": "/assets/img/projects/metropark-petach-tikva/planning-model-yarkon-park-complex.webp",
       "alt": "מודל תכנוני — מתחם פארק הירקון",
       "used_in_section": "02"
     },
     {
-      "file": "/assets/img/projects/metropark-petach-tikva/yarkon-business-park.png",
+      "file": "/assets/img/projects/metropark-petach-tikva/yarkon-business-park.webp",
       "alt": "פארק העסקים ירקון",
       "used_in_section": "02"
     },
     {
-      "file": "/assets/img/projects/metropark-petach-tikva/tod-model-diagram.png",
+      "file": "/assets/img/projects/metropark-petach-tikva/tod-model-diagram.webp",
       "alt": "מודל TOD — פיתוח מוכוון תחבורה",
       "used_in_section": "03"
     }

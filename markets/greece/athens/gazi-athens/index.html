@@ -20,6 +20,9 @@
 <meta name="twitter:title" content="Gazi, Athens | יוון | קבוצת מיתר">
 <meta name="twitter:description" content="פרויקט גאזי באתונה — מידע על האזור, שוק הנדל״ן והזדמנות ההשקעה בפרויקט מבית קבוצת מיתר.">
 <meta name="twitter:image" content="https://www.meitargroup.co.il/assets/img/og-share.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../../../assets/css/style.css">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('meitar-a11y')||'{}');var c=document.documentElement.classList;var map={contrast:'a11y-high-contrast',grayscale:'a11y-grayscale',links:'a11y-highlight-links',font:'a11y-readable-font',spacing:'a11y-text-spacing',stop:'a11y-stop-animations',cursor:'a11y-big-cursor',guide:'a11y-reading-guide'};for(var k in map){if(s[k])c.add(map[k]);}if(s.size)document.documentElement.style.fontSize=s.size+'%';}catch(e){}})();</script>
 </head>
@@ -35,7 +38,8 @@
       <a href="../../../../contact/">יצירת קשר</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary" href="../../../../contact/">צור קשר</a>
+      <a class="header-phone" href="tel:0549406666" aria-label="התקשרו 054-940-6666">054-940-6666</a>
+      <a class="btn btn-cta" href="../../../../contact/" data-open-popup>לשיחת ייעוץ</a>
       <button class="nav-toggle" aria-label="תפריט">☰</button>
     </div>
   </div>
@@ -148,12 +152,13 @@
   <div class="container center">
     <h2>רוצים לדעת עוד על הפרויקט?</h2>
     <p class="text-muted">השאירו פרטים ונחזור אליכם עם הצעה:</p>
-    <!-- static site: wire this form to a backend (Formspree/Getform) before go-live -->
-    <form class="form-grid" style="max-width:560px;margin:0 auto" action="#" method="post">
+    <form class="form-grid" style="max-width:560px;margin:0 auto" data-lead-form data-project="גאזי, אתונה" novalidate>
       <div class="full"><label for="ga-name">שם מלא</label><input type="text" id="ga-name" name="name" required></div>
-      <div><label for="ga-email">דוא"ל</label><input type="email" id="ga-email" name="email" required></div>
-      <div><label for="ga-phone">טלפון</label><input type="tel" id="ga-phone" name="phone"></div>
-      <div class="full"><button type="submit" class="btn btn-primary">שליחה</button></div>
+      <div><label for="ga-email">דוא"ל</label><input type="email" id="ga-email" name="email" autocomplete="email"></div>
+      <div><label for="ga-phone">טלפון נייד *</label><input type="tel" id="ga-phone" name="phone" inputmode="tel" autocomplete="tel" required></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full checkbox-row"><input type="checkbox" id="consent-gazi-athens" name="consent"><label for="consent-gazi-athens" style="margin:0;font-weight:400">אני מאשר/ת קבלת עדכונים ודיוור מקבוצת מיתר</label></div>
+      <div class="full"><button type="submit" class="btn btn-cta btn-lg">שלחו לי פרטים</button></div>
     </form>
   </div>
 </section>
@@ -179,6 +184,7 @@
 <a class="floating-whatsapp" href="https://wa.link/fh7lgw" aria-label="וואטסאפ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.02 4c-4.35 0-7.9 3.54-7.9 7.9 0 1.39.36 2.75 1.05 3.95L4 20l4.27-1.12a7.9 7.9 0 0 0 3.75.96h.01c4.35 0 7.9-3.54 7.9-7.9a7.85 7.85 0 0 0-2.33-5.62Zm-5.58 12.16h-.01a6.55 6.55 0 0 1-3.34-.92l-.24-.14-2.53.66.68-2.47-.16-.25a6.56 6.56 0 0 1-1.01-3.5c0-3.63 2.96-6.58 6.6-6.58a6.55 6.55 0 0 1 4.66 1.93 6.55 6.55 0 0 1 1.93 4.66c0 3.63-2.96 6.58-6.58 6.58Zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.32-.1-.45.1-.13.2-.51.64-.63.77-.12.13-.23.15-.43.05-.2-.1-.85-.31-1.61-1-.6-.53-1-1.19-1.11-1.39-.12-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.41 2.16 3.42 3.03.48.21.85.33 1.14.42.48.15.92.13 1.26.08.39-.06 1.17-.48 1.33-.94.16-.46.16-.86.12-.94-.05-.09-.18-.14-.38-.24Z"/></svg></a>
 
 <script src="../../../../assets/js/main.js"></script>
+<script src="../../../../assets/js/leads.js"></script>
 <script src="../../../../assets/js/accessibility.js"></script>
 </body>
 </html>
