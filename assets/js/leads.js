@@ -216,6 +216,7 @@
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
         var el = en.target, end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || '0', 10);
+        if (!isFinite(end)) return; // keep the number written in the HTML
         var start = performance.now(), dur = 1400;
         (function step(now) {
           var t = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - t, 3);
