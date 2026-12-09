@@ -11,6 +11,13 @@
     guide: 'a11y-reading-guide'
   };
 
+  function siteRootPrefix() {
+    var scriptEl = document.currentScript || document.querySelector('script[src*="assets/js/accessibility.js"]');
+    var src = scriptEl ? scriptEl.getAttribute('src') : '';
+    var match = /^((?:\.\.\/)*)assets\/js\/accessibility\.js$/.exec(src || '');
+    return match ? match[1] : '';
+  }
+
   function loadSettings() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -169,7 +176,7 @@
     panel.appendChild(resetBtn);
 
     var statementLink = document.createElement('a');
-    statementLink.href = '/accessibility/';
+    statementLink.href = siteRootPrefix() + 'accessibility/';
     statementLink.className = 'a11y-statement-link';
     statementLink.textContent = 'הצהרת נגישות';
     panel.appendChild(statementLink);
