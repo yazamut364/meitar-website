@@ -1,5 +1,5 @@
 // Page bodies for the hand-designed pages: home, about, contact, projects.
-import { esc, breadcrumbHtml, PHONE, PHONE_INTL, WHATSAPP, ADDRESS } from "./layout.mjs";
+import { esc, breadcrumbHtml, PHONE, PHONE_INTL, WHATSAPP, WHATSAPP_NUMBER, waLink, ADDRESS } from "./layout.mjs";
 
 export const PROJECTS = [
   {
@@ -277,7 +277,7 @@ export function contactBody() {
       <p>אפשר גם להתקשר, לשלוח וואטסאפ או לקבוע פגישה במשרדנו.</p>
       <ul class="contact-list" style="margin-top:34px">
         <li><span class="ic" aria-hidden="true">☏</span><div><div class="k">טלפון</div><a class="v" href="tel:${PHONE_INTL}" dir="ltr">${PHONE}</a></div></li>
-        <li><span class="ic" aria-hidden="true">✉</span><div><div class="k">וואטסאפ</div><a class="v" href="${WHATSAPP}" target="_blank" rel="noopener">שליחת הודעה</a></div></li>
+        <li><span class="ic" aria-hidden="true">✉</span><div><div class="k">וואטסאפ</div><a class="v" href="${WHATSAPP}" target="_blank" rel="noopener" dir="ltr">${WHATSAPP_NUMBER}</a></div></li>
         <li><span class="ic" aria-hidden="true">⌖</span><div><div class="k">משרדים</div><span class="v">${ADDRESS}</span></div></li>
       </ul>
     </div>
@@ -344,7 +344,10 @@ ${body}
       <span class="eyebrow">Request Details</span>
       <h2>לקבלת מסמכי הפרויקט ופרטים נוספים</h2>
       <p>השאירו פרטים ונציג מטעמנו יחזור אליכם עם מסמכי התכנון, חוות הדעת והמחירים העדכניים של ${esc(d.name)}.</p>
-      <p><a class="link-arrow" style="color:#fff" href="tel:${PHONE_INTL}">או התקשרו: <span dir="ltr">${PHONE}</span></a></p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn btn-whatsapp" href="${waLink(`שלום, אשמח לקבל פרטים על ${d.name}`)}" target="_blank" rel="noopener">וואטסאפ: <span dir="ltr">${WHATSAPP_NUMBER}</span></a>
+        <a class="btn btn-ghost" href="tel:${PHONE_INTL}">התקשרו: <span dir="ltr">${PHONE}</span></a>
+      </div>
     </div>
     <div class="reveal">${leadForm({ project: d.name, source: "אתר — עמוד פרויקט", compact: true })}</div>
   </div>

@@ -52,7 +52,7 @@ for (const p of PROJECTS) {
   const related = [...projectExtra[p.slug], ...projectRelated].map((s) => bySlug[s]).filter(Boolean).slice(0, 3);
   const path = `/projects/${p.slug}/`;
   write(path, page({
-    path, hero: true, image: p.data.image,
+    path, hero: true, image: p.data.image, waText: `שלום, אשמח לקבל פרטים על ${p.data.name}`,
     title: `${p.data.name} | השקעה בקרקע | קבוצת מיתר`,
     description: `${p.data.sub}. ${p.data.ref}. נתוני תכנון, לוחות זמנים, תחשיב לדוגמה וגילוי נאות.`.slice(0, 300),
     body: projectBody(p, body, related),

@@ -2,7 +2,10 @@
 export const SITE = "https://www.meitargroup.co.il";
 export const PHONE = "054-940-6666";
 export const PHONE_INTL = "+972549406666";
-export const WHATSAPP = "https://wa.link/fh7lgw";
+export const WHATSAPP_NUMBER = "052-235-3744";
+export const WHATSAPP_INTL = "972522353744";
+export const waLink = (text = "שלום, הגעתי מהאתר של קבוצת מיתר ואשמח לקבל פרטים") => `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(text)}`;
+export const WHATSAPP = waLink();
 export const ADDRESS = "דרך רבין 1, גלובל טאוור, קומה 4, פתח תקווה";
 
 export const esc = (s = "") =>
@@ -25,6 +28,7 @@ export const ORG = {
   logo: `${SITE}/assets/img/logo-dark.png`,
   image: `${SITE}/assets/img/og-share.png`,
   telephone: "+972-54-940-6666",
+  contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: "+972-52-235-3744", availableLanguage: "Hebrew", contactOption: "WhatsApp" }],
   address: { "@type": "PostalAddress", streetAddress: "דרך רבין 1, גלובל טאוור, קומה 4", addressLocality: "פתח תקווה", addressCountry: "IL" },
   areaServed: "IL",
 };
@@ -62,7 +66,7 @@ function header(path) {
 </header>`;
 }
 
-function footer() {
+function footer(wa) {
   return `<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -96,7 +100,7 @@ function footer() {
         <h4>יצירת קשר</h4>
         <ul>
           <li><a href="tel:${PHONE_INTL}" dir="ltr">${PHONE}</a></li>
-          <li><a href="${WHATSAPP}" target="_blank" rel="noopener">שליחת הודעת וואטסאפ</a></li>
+          <li><a href="${WHATSAPP}" target="_blank" rel="noopener">וואטסאפ: <span dir="ltr">${WHATSAPP_NUMBER}</span></a></li>
           <li>${ADDRESS}</li>
         </ul>
       </div>
@@ -108,7 +112,7 @@ function footer() {
     </div>
   </div>
 </footer>
-<a class="floating-whatsapp" href="${WHATSAPP}" aria-label="שליחת הודעת וואטסאפ" target="_blank" rel="noopener">${waIcon}</a>`;
+<a class="floating-whatsapp" href="${wa}" aria-label="שליחת הודעת וואטסאפ" target="_blank" rel="noopener">${waIcon}</a>`;
 }
 
 /**
@@ -117,7 +121,7 @@ function footer() {
  * schema (array of extra JSON-LD nodes), extraHead, bodyClass, noindex
  */
 export function page(opts) {
-  const { path, title, description, body, hero = false, image = "/assets/img/og-share.png", type = "website", schema = [], extraHead = "", bodyClass = "", noindex = false } = opts;
+  const { path, title, description, body, waText, hero = false, image = "/assets/img/og-share.png", type = "website", schema = [], extraHead = "", bodyClass = "", noindex = false } = opts;
   const url = SITE + path;
   const ogImage = image.startsWith("http") ? image : SITE + image;
   const graph = { "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "קבוצת מיתר", inLanguage: "he-IL", publisher: { "@id": `${SITE}/#organization` } }, ...schema] };
@@ -160,7 +164,7 @@ ${header(path)}
 <main id="main">
 ${body}
 </main>
-${footer()}
+${footer(waText ? waLink(waText) : WHATSAPP)}
 <script src="/assets/js/main.js" defer></script>
 <script src="/assets/js/accessibility.js" defer></script>
 </body>
