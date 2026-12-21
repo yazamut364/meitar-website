@@ -42,7 +42,7 @@
       "permanent": true
     },
     {
-      "source": "/markets/:path*",
+      "source": "/markets/(.*)",
       "destination": "/projects/",
       "permanent": true
     },
@@ -52,7 +52,7 @@
       "permanent": true
     },
     {
-      "source": "/investments/:path*",
+      "source": "/investments/(.*)",
       "destination": "/projects/",
       "permanent": true
     },
