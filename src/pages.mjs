@@ -588,7 +588,7 @@ export const FINANCING_FAQ = [
   { q: "מה גובה המימון שקבוצת מיתר מעניקה?", a: "קבוצת מיתר מעניקה לכל רוכש מימון של עד 30% ממחיר העסקה. את יתרת המחיר משלמים במועדים שנקבעים בהסכם הרכישה." },
   { q: "האם יש ריבית או הצמדה על המימון?", a: "לא. המימון ניתן ללא ריבית וללא הצמדה למדד — אתם מחזירים בדיוק את הסכום שקיבלתם, בפריסה של עד 48 תשלומים." },
   { q: "האם צריך אישור מהבנק?", a: "לא. זהו מימון עצמאי של קבוצת מיתר, ללא מעורבות בנקים או כל גורם אחר, ובאישור מיידי." },
-  { q: "כמה שווה ההטבה בפועל?", a: "שווי ההטבה הוא הריבית וההצמדה שהייתם משלמים על הלוואה רגילה באותו סכום ולאותה תקופה. למשל, בעסקה של מיליון ש״ח, מימון של 300,000 ש״ח ל-48 חודשים בריבית שנתית של 6% ובהצמדה של 2.5% לשנה היה עולה כ-56,000 ש״ח — אצלנו העלות היא אפס. המספרים להמחשה בלבד; את החישוב לעסקה שלכם אפשר לעשות במחשבון בעמוד המימון." },
+  { q: "כמה שווה ההטבה בפועל?", a: "שווי ההטבה הוא הריבית וההצמדה שהייתם משלמים על הלוואה רגילה באותו סכום ולאותה תקופה. למשל, בקרקע של 250,000 ש״ח, מיתר מממנת 75,000 ש״ח שמוחזרים ב-48 תשלומים של כ-1,563 ש״ח — בדיוק 75,000 ש״ח. אותה הלוואה בבנק, בריבית שנתית של 6% ובהצמדה של 2.5% לשנה, הייתה עולה כ-89,000 ש״ח. כלומר כ-14,000 ש״ח שנשארים אצלכם בכיס. המספרים להמחשה בלבד; את החישוב לעסקה שלכם אפשר לעשות במחשבון בעמוד המימון." },
   { q: "האם המימון ניתן בכל הפרויקטים?", a: "המימון ניתן לרוכשים בפרויקטים שקבוצת מיתר משווקת, בכפוף להסכם הרכישה ולתנאיו. נשמח לפרט בשיחה." },
 ];
 
@@ -628,13 +628,15 @@ export function financingBody() {
       </ul>
     </div>
     <div class="value-example reveal">
-      <span class="eyebrow">Example</span>
-      <h3>עסקה של 1,000,000 ש״ח</h3>
+      <span class="eyebrow">Real Example</span>
+      <h3>קניתם קרקע ב-250,000 ש״ח</h3>
       <dl>
-        <div><dt>מימון של מיתר (30%)</dt><dd>300,000 ש״ח</dd></div>
-        <div><dt>תשלום חודשי (48 תשלומים)</dt><dd>6,250 ש״ח</dd></div>
-        <div><dt>עלות אותה הלוואה בבנק*</dt><dd>כ-56,000 ש״ח</dd></div>
-        <div class="total"><dt>העלות אצלנו</dt><dd>0 ש״ח</dd></div>
+        <div><dt>מיתר מממנת (30%)</dt><dd>75,000 ש״ח</dd></div>
+        <div><dt>אתם מחזירים לנו בחודש (48 תשלומים)</dt><dd>כ-1,563 ש״ח</dd></div>
+        <div><dt>סה״כ תחזירו לנו</dt><dd>75,000 ש״ח בדיוק</dd></div>
+        <div><dt>אותה הלוואה בבנק — תשלום חודשי*</dt><dd>כ-1,854 ש״ח</dd></div>
+        <div><dt>אותה הלוואה בבנק — סה״כ החזר*</dt><dd>כ-89,000 ש״ח</dd></div>
+        <div class="total"><dt>נשאר אצלכם בכיס</dt><dd>כ-14,000 ש״ח</dd></div>
       </dl>
       <p class="small">* להמחשה: הלוואה בלוח שפיצר בריבית שנתית של 6% ובהצמדה של 2.5% לשנה. התנאים בפועל משתנים מגוף לגוף.</p>
     </div>
@@ -650,7 +652,7 @@ export function financingBody() {
     </div>
     <div class="calc reveal" data-finance-calc>
       <div class="calc-inputs">
-        <label>מחיר העסקה (ש״ח)<input type="text" inputmode="numeric" name="price" value="1,000,000"></label>
+        <label>מחיר העסקה (ש״ח)<input type="text" inputmode="numeric" name="price" value="250,000"></label>
         <label>שיעור המימון: <output name="pctOut">30%</output><input type="range" name="pct" min="5" max="30" step="1" value="30"></label>
         <label>מספר תשלומים: <output name="monthsOut">48</output><input type="range" name="months" min="6" max="48" step="6" value="48"></label>
         <details class="calc-adv"><summary>הנחות להשוואה</summary>
@@ -659,8 +661,8 @@ export function financingBody() {
         </details>
       </div>
       <div class="calc-results" aria-live="polite">
-        <div><span class="k">סכום המימון</span><span class="v" data-out="loan">300,000 ש״ח</span></div>
-        <div><span class="k">תשלום חודשי אצלנו</span><span class="v" data-out="monthly">6,250 ש״ח</span></div>
+        <div><span class="k">סכום המימון</span><span class="v" data-out="loan">75,000 ש״ח</span></div>
+        <div><span class="k">תשלום חודשי אצלנו</span><span class="v" data-out="monthly">1,563 ש״ח</span></div>
         <div><span class="k">תשלום חודשי בהלוואה רגילה</span><span class="v" data-out="altMonthly">—</span></div>
         <div class="save"><span class="k">שווי ההטבה — החיסכון שלכם</span><span class="v" data-out="saving">—</span></div>
       </div>
