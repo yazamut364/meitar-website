@@ -710,3 +710,4 @@ html.a11y-big-cursor * {
   .eyebrow { letter-spacing: .14em; font-size: 12px; }
   .hero-scroll { display: none; }
 }
+.legacy .markets-grid { margin-bottom: 56px; }
