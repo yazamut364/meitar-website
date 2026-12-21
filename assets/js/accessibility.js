@@ -176,7 +176,7 @@
     panel.appendChild(resetBtn);
 
     var statementLink = document.createElement('a');
-    statementLink.href = siteRootPrefix() + 'accessibility/';
+    statementLink.href = '/accessibility/';
     statementLink.className = 'a11y-statement-link';
     statementLink.textContent = 'הצהרת נגישות';
     panel.appendChild(statementLink);

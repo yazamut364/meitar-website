@@ -20,6 +20,27 @@
       "source": "/costad-del-sol-01/",
       "destination": "/markets/spain/",
       "permanent": true
+    },
+    {
+      "source": "/markets/israel/yarkon-park/",
+      "destination": "/projects/noff-hayarkon-petach-tikva/",
+      "permanent": true
+    },
+    {
+      "source": "/markets/israel/yarkon-park",
+      "destination": "/projects/noff-hayarkon-petach-tikva/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }
