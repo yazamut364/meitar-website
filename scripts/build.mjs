@@ -26,7 +26,7 @@ for (const f of readdirSync(join(SRC, "content/articles")).filter((f) => f.endsW
   if (!a?.slug || !a.body) throw new Error(`Bad article ${f}`);
   articles.push(a);
 }
-const CATS = ["השקעה בקרקע", "תכנון ובנייה", "מיסוי, משפט ושמאות", "ליזמים"];
+const CATS = ["השקעה בקרקע", "תכנון ובנייה", "מיסוי, משפט ושמאות"];
 articles.sort((a, b) => CATS.indexOf(a.category) - CATS.indexOf(b.category));
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 const faq = (await import(pathToFileURL(join(SRC, "content/faq.mjs")))).default;
@@ -65,7 +65,7 @@ const catButtons = ["הכל", ...CATS.filter((c) => articles.some((a) => a.categ
 write("/articles/", page({
   path: "/articles/", hero: true,
   title: "מרכז ידע: מדריכים להשקעה בנדל״ן ובקרקע | קבוצת מיתר",
-  description: "מאמרים ומדריכים מקצועיים על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, ותמ״ל, מיסוי ושמאות ושיווק פרויקטים — מבית קבוצת מיתר.",
+  description: "מאמרים ומדריכים מקצועיים על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, ותמ״ל, מיסוי ושמאות — מבית קבוצת מיתר.",
   schema: [breadcrumbLd([["/", "דף הבית"], ["/articles/", "מרכז ידע"]]), { "@type": "CollectionPage", name: "מרכז הידע של קבוצת מיתר", url: `${SITE}/articles/`, hasPart: articles.map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE}/articles/${a.slug}/` })) }],
   body: `<section class="hero page-hero" style="background-image:url('/assets/img/projects/kfar-saba-tzafon/hero-aerial.jpg')">
   <div class="container">
@@ -139,14 +139,14 @@ const allFaq = faq.flatMap((c) => c.items);
 write("/faq/", page({
   path: "/faq/", hero: true,
   title: "שאלות ותשובות על השקעה בקרקע ובנדל״ן | קבוצת מיתר",
-  description: `${allFaq.length} תשובות לשאלות הנפוצות על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, מס רכישה ומס שבח ושיווק פרויקטים.`,
+  description: `${allFaq.length} תשובות לשאלות הנפוצות על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, מס רכישה ומס שבח.`,
   schema: [breadcrumbLd([["/", "דף הבית"], ["/faq/", "שאלות ותשובות"]]), faqLd(allFaq)],
   body: `<section class="hero page-hero" style="background-image:url('/assets/img/markets/israel.jpg')">
   <div class="container">
     ${breadcrumbHtml([["/", "דף הבית"], ["/faq/", "שאלות ותשובות"]])}
     <span class="eyebrow">FAQ</span>
     <h1>שאלות ותשובות</h1>
-    <p>${allFaq.length} תשובות ברורות לשאלות שמשקיעים ויזמים שואלים אותנו.</p>
+    <p>${allFaq.length} תשובות ברורות לשאלות שמשקיעים שואלים אותנו.</p>
     <label class="visually-hidden" for="faq-search">חיפוש שאלה</label>
     <input id="faq-search" class="faq-search" type="search" placeholder="חפשו שאלה, למשל: מס שבח">
   </div>
@@ -168,7 +168,7 @@ ${ctaBand({ title: "לא מצאתם את התשובה?", text: "שלחו לנו 
 const legacyMeta = JSON.parse(readFileSync(join(SRC, "legacy/meta.json"), "utf8"));
 // Israel land only: the market hub, the country pages abroad and the general investments page are not built
 // (vercel.json redirects their addresses to /projects/). yarkon-park became /projects/noff-hayarkon-petach-tikva/.
-const KEEP = new Set(["accessibility", "residential-real-estate", "markets/israel/rehovot"]);
+const KEEP = new Set(["accessibility", "markets/israel/rehovot"]);
 for (const [p, meta] of Object.entries(legacyMeta)) {
   if (!KEEP.has(p)) continue;
   let body = readFileSync(join(SRC, "legacy", `${p.replace(/\//g, "__")}.html`), "utf8");
@@ -188,5 +188,5 @@ ${sitemap.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><
 </urlset>
 `);
 console.log(`Built ${sitemap.length} pages (${articles.length} articles, ${allFaq.length} FAQ answers).`);
-if (articles.length < 20) console.warn(`Only ${articles.length} articles found.`);
+if (articles.length < 18) console.warn(`Only ${articles.length} articles found.`);
 void existsSync;

@@ -62,8 +62,18 @@
       "permanent": true
     },
     {
-      "source": "/articles/:slug(cyprus-real-estate-guide|greece-real-estate-guide|spain-costa-del-sol-guide|us-ohio-rental-homes)/",
+      "source": "/articles/:slug(cyprus-real-estate-guide|greece-real-estate-guide|spain-costa-del-sol-guide|us-ohio-rental-homes|marketing-new-real-estate-project|real-estate-project-branding)/",
       "destination": "/articles/",
+      "permanent": true
+    },
+    {
+      "source": "/residential-real-estate/",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/residential-real-estate",
+      "destination": "/projects/",
       "permanent": true
     }
   ],

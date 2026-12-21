@@ -197,23 +197,6 @@ ${projectTiles}
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">For Developers</span>
-      <h2>ליזמים: מערך שיווק ומכירה מלא לפרויקט</h2>
-      <p>אנו בונים ומפעילים עבור יזמים את כל שרשרת השיווק — מהמיתוג ועד סגירת העסקה.</p>
-    </div>
-    <div class="card-grid reveal-stagger">
-      <div class="card"><span class="num">01</span><h3>מיתוג הפרויקט</h3><p>זהות מותגית ושפה עיצובית שמבדלות את הפרויקט, על בסיס מחקר שוק ואפיון קהלי יעד.</p></div>
-      <div class="card"><span class="num">02</span><h3>ניהול מערך השיווק</h3><p>משפך שיווקי מלא בדיגיטל ובאופליין: קמפיינים, תוכן, עיתונות וסושיאל.</p></div>
-      <div class="card"><span class="num">03</span><h3>מוקד תיאום פגישות</h3><p>מוקד טלמיטינג ייעודי, עם דו״ח יחסי המרה לכל קמפיין ופלטפורמה.</p></div>
-      <div class="card"><span class="num">04</span><h3>צוות מכירות</h3><p>גיוס והכשרת אנשי מכירות, תכנית יעדים וסגירת עסקאות בפועל.</p></div>
-    </div>
-    <p class="mt-40"><a class="link-arrow" href="/articles/marketing-new-real-estate-project/">איך משווקים פרויקט נדל״ן חדש ←</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
       <span class="eyebrow">Knowledge Center</span>
       <h2>מרכז הידע של מיתר</h2>
       <p>מדריכים מעמיקים על השקעה בקרקע, תכנון ובנייה, מיסוי ושמאות — כדי שתגיעו לכל החלטה עם התמונה המלאה.</p>
@@ -242,11 +225,6 @@ ${ctaBand()}
 
 /* ---------------- About ---------------- */
 export function aboutBody() {
-  const team = [
-    ["א״א", "אברהם אבוטבול", "השקעות נדל״ן", 'בעל ניסיון עשיר של מעל 20 שנה בתחום השקעות נדל"ן בחו"ל, עם התמחות בזיהוי הזדמנויות במיקומים אסטרטגיים ברחבי העולם. במהלך הקריירה שלו, עבד במספר חברות מובילות בישראל, וצבר מוניטין של מומחה מקצועי, המשלב בין הבנה מעמיקה של שוקי הנדל"ן הגלובליים לבין מחויבות ליצירת ערך למשקיעים.'],
-    ["ר״ק", 'עו"ד רומי קאופמן', "ייעוץ משפטי", 'יועצת משפטית ומומחית בליווי פרויקטי נדל"ן. רומי ליוותה עשרות פרויקטים בארץ ובחו"ל ומעניקה לחברה ליווי מקצועי מקיף בכל היבטי הפן המשפטי. כל פרויקט המשווק על ידינו עובר בדיקת נאותות משפטית קפדנית, תוך שמירה על סטנדרטים גבוהים של שקיפות ואמינות.'],
-    ["ק״מ", "קרן מילר", "ניהול פרויקטים וקשרי משקיעים", "מנהלת פרויקטים וקשרי משקיעים. קרן מביאה איתה ניסיון רב בניהול ותפעול פרויקטים מורכבים בארץ ובחו\"ל, לצד התמחות בבניית קשרי משקיעים ארוכי טווח. קרן מלווה את המשקיעים לכל אורך תהליך ההשקעה, תוך דגש על מתן שירות אישי, מקצועי ואמין."],
-  ];
   return `<section class="hero page-hero" style="background-image:url('/assets/img/markets/about.jpg')">
   <div class="container">
     ${breadcrumbHtml([["/", "דף הבית"], ["/about/", "אודות"]])}
@@ -265,7 +243,7 @@ export function aboutBody() {
       <p>אנו מציגים כל פרויקט עם מסמכי התכנון, חוות הדעת השמאיות ולוחות הזמנים המשוערים — לצד גילוי נאות מלא על הסיכונים. חלק מהפרויקטים משווקים על ידינו בבלעדיות.</p>
       <p>צוות החברה כולל מנהלי פרויקטים, מתאמים, אנשי מכירות ויועצים משפטיים, בעלי ניסיון רב בשיווק ובייעוץ השקעות נדל״ן, המעניקים מעטפת עסקית ומשפטית ללקוחות החברה.</p>
     </div>
-    <div class="split-media reveal"><img src="/assets/img/markets/investments.jpg" alt="השקעות נדל״ן — קבוצת מיתר" loading="lazy"></div>
+    <div class="split-media reveal"><img src="/assets/img/projects/metropark-petach-tikva/tod-concept-rendering.jpg" alt="הדמיית מתחם מטרו בפתח תקווה" loading="lazy"></div>
   </div>
 </section>
 
@@ -276,36 +254,7 @@ export function aboutBody() {
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow both">Our Team</span>
-      <h2>הצוות</h2>
-    </div>
-    <div class="team-grid reveal-stagger">
-${team.map(([i, n, r, t]) => `      <div class="team-card"><div class="avatar">${i}</div><h3>${esc(n)}</h3><span class="role">${esc(r)}</span><p>${esc(t)}</p></div>`).join("\n")}
-    </div>
-  </div>
-</section>
-
-<section class="section section-dark">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Our Toolkit</span>
-      <h2>הכלים שלנו</h2>
-      <p>כך אנחנו מביאים פרויקטים אל הקהל הנכון.</p>
-    </div>
-    <div class="card-grid reveal-stagger">
-      <div class="card"><span class="num">01</span><h3>עיתונות ומדיה</h3><p>כתבות ממומנות באתרי החדשות המובילים בישראל לביסוס מעמד המותג.</p></div>
-      <div class="card"><span class="num">02</span><h3>Inbound Marketing</h3><p>יצירת כתבות תוכן, קידום באתרי החדשות המובילים ואיסוף לידים אקטיבי.</p></div>
-      <div class="card"><span class="num">03</span><h3>Social Media</h3><p>קידום אורגני וממומן, טירגוט קהלים וניהול הנוכחות ברשתות.</p></div>
-      <div class="card"><span class="num">04</span><h3>אוטומציות ובוטים</h3><p>מענה אוטומטי ואנושי, בוט בוואטסאפ, קבוצות פתוחות ורשימות תפוצה.</p></div>
-      <div class="card"><span class="num">05</span><h3>כנסי מכירות</h3><p>כנסים אונליין ואופליין, תוך שימוש בדאטה קיימת של הלקוח ובמדיה דיגיטלית.</p></div>
-    </div>
-  </div>
-</section>
-
-${ctaBand({ title: "נשמח להכיר", text: "בין אם אתם משקיעים ובין אם אתם יזמים — שיחה קצרה תבהיר אם ואיך נוכל לעזור." })}`;
+${ctaBand({ title: "נשמח להכיר", text: "שיחה קצרה תבהיר אילו מהפרויקטים שלנו מתאימים ליעדים שלכם." })}`;
 }
 
 /* ---------------- Contact ---------------- */

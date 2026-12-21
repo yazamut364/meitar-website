@@ -1,21 +1,18 @@
 # Writing brief — קבוצת מיתר knowledge center
 
 Audience: Israeli private investors (35-65), mostly considering private land (קרקע פרטית בטאבו) in the
-center of Israel at early planning stages, plus some interested in property abroad; and developers (יזמים)
-looking for a marketing partner. Purpose: organic search (SEO) and trust.
+center of Israel at early planning stages,.
+Purpose: organic search (SEO) and trust.
 
 About קבוצת מיתר (only these facts may be stated about the company):
 - Markets and advises on real-estate deals (residential and commercial) in Israel and abroad; a one-stop shop
-  for private investors and developers. Markets projects of various developers, some exclusively, in Israel. The site is about private land in Israel only — never mention projects or investments abroad.
+  for private investors. Markets projects of various developers, some exclusively, in Israel. The site is about private land in Israel only — never mention projects or investments abroad.
 - Team includes project managers, coordinators, sales people and legal advisers. Every project it markets goes
   through a legal due-diligence review.
 - Office: דרך רבין 1, גלובל טאוור, קומה 4, פתח תקווה.
 - Current Israeli land projects (you may mention by name, link /projects/): מטרופארק פתח תקווה (near a future
   metro station, within תמ"א 70, Yarkon Park complex), בן יהודה צפון כפר סבא (ותמ"ל track, מתחם 6),
   מטרו רעננה (first ring of תמ"א 70, ~100 m from Tidhar station on M1), נופי הירקון פתח תקווה (plan 410-0991547).
-- Services to developers: building a sales team, a telemeeting call centre for booking meetings, running the
-  marketing funnel (digital and offline), project branding, sponsored press, social, automations/WhatsApp bots,
-  sales events.
 Do NOT invent anything else about the company: no years of experience, numbers of clients, deals, awards,
 testimonials, returns achieved, or names other than the above.
 
@@ -67,5 +64,3 @@ expropriation-public-needs — הפקעות לצורכי ציבור: מה המש
 landowners-association-developer — אחרי אישור התכנית: התאגדות בעלי קרקע ובחירת יזם
 exit-liquidity-land — נזילות ויציאה מהשקעה בקרקע
 choosing-real-estate-advisor — איך בוחרים חברת ליווי נדל"ן: שאלות שכדאי לשאול
-marketing-new-real-estate-project — שיווק פרויקט נדל"ן חדש: מדריך ליזמים
-real-estate-project-branding — מיתוג פרויקט נדל"ן: מהשם ועד השפה העיצובית
