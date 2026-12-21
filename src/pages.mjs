@@ -13,12 +13,14 @@ export const PROJECTS = [
     city: "כפר סבא",
     short: "מתחם 6 בצפון כפר סבא — עתודת קרקע עירונית במסלול ותמ״ל, לפני קפיצת מדרגה תכנונית.",
     oldAnchor: "kfar-saba-tzafon",
+    status: "completed",
   },
   {
     slug: "metro-raanana",
     city: "רעננה",
     short: "קרקע פרטית בטבעת הראשונה של תמ״א 70, כ-100 מטר מתחנת המטרו תדהר בקו M1.",
     oldAnchor: "metro-raanana",
+    status: "completed",
   },
   {
     slug: "noff-hayarkon-petach-tikva",
@@ -27,6 +29,34 @@ export const PROJECTS = [
     oldAnchor: "yarkon-park-project",
   },
 ];
+
+export const ACTIVE_PROJECTS = PROJECTS.filter((p) => p.status !== "completed");
+
+/* Completed projects: marketing through Meitar Group completed successfully.
+   Entries without a page (href null) are shown as tiles only. */
+export const COMPLETED = [
+  { slug: "kfar-saba-ben-yehuda-north", city: "כפר סבא" },
+  { slug: "metro-raanana", city: "רעננה", name: "מטרו רעננה — תדהר" },
+  { name: "מתחם המייסדים, נס ציונה", city: "נס ציונה", image: "/assets/img/markets/residential.jpg", text: "פרויקט קרקע במתחם המייסדים בנס ציונה." },
+  { name: "כפר יונה", city: "כפר יונה", image: "/assets/img/markets/israel.jpg", text: "פרויקט קרקע בכפר יונה." },
+  { href: "/projects/horowitz-park-rehovot/", name: "פארק הורוביץ, רחובות", city: "רחובות", image: "/assets/img/markets/rehovot.jpg", text: "אזור תעסוקה ומסחר מתפתח במערב רחובות." },
+];
+
+function completedTiles() {
+  return COMPLETED.map((c) => {
+    const p = c.slug && PROJECTS.find((x) => x.slug === c.slug);
+    const href = c.href || (p ? `/projects/${p.slug}/` : null);
+    const name = c.name || p.data.name;
+    const image = c.image || p.data.image;
+    const text = (c.text || p.short) + " השיווק באמצעות קבוצת מיתר הושלם בהצלחה.";
+    const tag = href ? "a" : "div";
+    return `<${tag} class="project-tile completed"${href ? ` href="${href}"` : ""}>
+    <img src="${image}" alt="${esc(name)}" loading="lazy">
+    <span class="sold-badge">השיווק הושלם בהצלחה</span>
+    <div class="meta"><span class="loc">${esc(c.city)}</span><h3>${esc(name)}</h3><p>${esc(text)}</p>${href ? `<span class="more">לעמוד הפרויקט ←</span>` : ""}</div>
+  </${tag}>`;
+  }).join("\n");
+}
 
 const arrow = `<span class="arrow" aria-hidden="true">←</span>`;
 
@@ -97,7 +127,7 @@ export function homeBody({ articles, faq }) {
   const featured = ["land-investment-guide", "reparcellation-ichud-vechaluka", "tama-70-metro"].map((s) => articles.find((a) => a.slug === s)).filter(Boolean);
   const homeFaq = [];
   for (const cat of faq) homeFaq.push(...cat.items.slice(0, 1));
-  const projectTiles = PROJECTS.map(
+  const projectTiles = ACTIVE_PROJECTS.map(
     (p) => `<a class="project-tile" href="/projects/${p.slug}/">
     <img src="${p.data.image}" alt="${esc(p.data.imageAlt)}" loading="lazy">
     <div class="meta">
@@ -127,7 +157,7 @@ export function homeBody({ articles, faq }) {
   <div class="container reveal-stagger">
     <div class="trust-item"><div class="k">בדיקת נאותות</div><div class="v">כל פרויקט שאנו משווקים עובר בדיקה משפטית מוקדמת</div></div>
     <div class="trust-item"><div class="k">קרקע פרטית בטאבו</div><div class="v">פרויקטים בישראל על קרקע רשומה, עם מסמכים פתוחים לבדיקה</div></div>
-    <div class="trust-item"><div class="k">אזורי ביקוש</div><div class="v">פתח תקווה, רעננה וכפר סבא — לאורך צירי המטרו והתכנון הארצי</div></div>
+    <div class="trust-item"><div class="k">אזורי ביקוש</div><div class="v">מרכז הארץ — לאורך צירי המטרו והתכנון הארצי</div></div>
     <div class="trust-item"><div class="k">ליווי עד הסוף</div><div class="v">משיחת ההיכרות, דרך החתימה ועד העדכונים השוטפים</div></div>
   </div>
 </section>
@@ -149,12 +179,19 @@ export function homeBody({ articles, faq }) {
 <section class="section section-alt" id="projects">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Featured Projects</span>
-      <h2>פרויקטים נבחרים בישראל</h2>
+      <span class="eyebrow">Now Marketing</span>
+      <h2>פרויקטים בשיווק</h2>
       <p>קרקעות פרטיות באזורי ביקוש במרכז הארץ, בשלבי תכנון מוקדמים — עם מסמכים, נתונים וגילוי נאות מלא בכל עמוד פרויקט.</p>
     </div>
     <div class="project-grid reveal-stagger">
 ${projectTiles}
+    </div>
+    <div class="section-head reveal" style="margin:90px 0 40px">
+      <span class="eyebrow">Track Record</span>
+      <h2>פרויקטים ששיווקם הושלם בהצלחה</h2>
+    </div>
+    <div class="project-grid reveal-stagger">
+${completedTiles()}
     </div>
     <p class="center mt-40"><a class="btn btn-outline" href="/projects/">לכל הפרויקטים ${arrow}</a></p>
   </div>
@@ -297,8 +334,12 @@ export function projectsHubBody() {
 </section>
 <section class="section">
   <div class="container">
+    <div class="section-head reveal" style="margin:0 0 40px">
+      <span class="eyebrow">Now Marketing</span>
+      <h2>פרויקטים בשיווק</h2>
+    </div>
     <div class="project-grid reveal-stagger">
-${PROJECTS.map(
+${ACTIVE_PROJECTS.map(
   (p) => `<a class="project-tile" href="/projects/${p.slug}/">
     <img src="${p.data.image}" alt="${esc(p.data.imageAlt)}" loading="lazy">
     <div class="meta"><span class="loc">${esc(p.city)}</span><h3>${esc(p.data.name)}</h3><p>${esc(p.short)}</p><span class="more">לעמוד הפרויקט ←</span></div>
@@ -311,11 +352,7 @@ ${PROJECTS.map(
       <p>פרויקטים ששיווקם באמצעות קבוצת מיתר הושלם בהצלחה.</p>
     </div>
     <div class="project-grid reveal-stagger">
-      <a class="project-tile completed" href="/projects/horowitz-park-rehovot/">
-        <img src="/assets/img/markets/rehovot.jpg" alt="פארק הורוביץ, רחובות" loading="lazy">
-        <span class="sold-badge">השיווק הושלם בהצלחה</span>
-        <div class="meta"><span class="loc">רחובות</span><h3>פארק הורוביץ, רחובות</h3><p>אזור תעסוקה ומסחר מתפתח במערב רחובות. השיווק באמצעות קבוצת מיתר הושלם בהצלחה.</p><span class="more">לעמוד הפרויקט ←</span></div>
-      </a>
+${completedTiles()}
     </div>
     <div class="note mt-40">הפרויקטים מוצגים לצורך היכרות ראשונית. הקרקעות אינן זמינות לבנייה במצבן הנוכחי, והתקדמות התכנון תלויה במוסדות התכנון. לפני כל החלטה מומלץ להיוועץ בעורך דין ובשמאי מטעמכם. רוצים להבין את המונחים? קראו את <a href="/articles/land-investment-guide/">המדריך להשקעה בקרקע</a>.</div>
   </div>
@@ -323,22 +360,38 @@ ${PROJECTS.map(
 ${ctaBand()}`;
 }
 
+function completedNote(d) {
+  return `<section class="section section-dark" id="lead">
+  <div class="container center reveal" style="max-width:760px">
+    <span class="eyebrow both">Completed</span>
+    <h2>השיווק הושלם בהצלחה</h2>
+    <p>קבוצת מיתר השלימה בהצלחה את שיווק ${esc(d.name)}, והפרויקט אינו משווק עוד באמצעותנו. תודה לכל המשקיעים שבחרו להצטרף.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:28px">
+      <a class="btn btn-gold" href="/projects/">לפרויקטים בשיווק ${arrow}</a>
+      <a class="btn btn-ghost" href="/contact/">לתיאום שיחה</a>
+    </div>
+  </div>
+</section>`;
+}
+
 export function projectBody(p, body, related) {
   const d = p.data;
+  const done = p.status === "completed";
+  const pills = done ? ["השיווק הושלם בהצלחה", ...d.pills] : d.pills;
   return `<section class="hero page-hero" style="background-image:url('${d.image}')">
   <div class="container">
     ${breadcrumbHtml([["/", "דף הבית"], ["/projects/", "פרויקטים"], [`/projects/${p.slug}/`, d.name]])}
     <span class="eyebrow">${esc(p.city)}</span>
     <h1>${esc(d.name)}</h1>
     <p>${esc(d.sub)}</p>
-    <div class="pills">${d.pills.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}</div>
+    <div class="pills">${pills.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}</div>
   </div>
 </section>
 <div class="project-ref"><div class="container">${esc(d.ref)}</div></div>
 <div class="legacy project-body">
 ${body}
 </div>
-<section class="section section-dark" id="lead">
+${done ? completedNote(d) : `<section class="section section-dark" id="lead">
   <div class="container split" style="align-items:start">
     <div class="reveal">
       <span class="eyebrow">Request Details</span>
@@ -351,7 +404,7 @@ ${body}
     </div>
     <div class="reveal">${leadForm({ project: d.name, source: "אתר — עמוד פרויקט", compact: true })}</div>
   </div>
-</section>
+</section>`}
 <section class="section">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">Read More</span><h2>מאמרים רלוונטיים</h2></div>

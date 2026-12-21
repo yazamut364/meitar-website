@@ -39,7 +39,7 @@ write("/about/", page({ path: "/about/", hero: true, title: "אודות קבוצ
 write("/contact/", page({ path: "/contact/", hero: true, title: "צור קשר | קבוצת מיתר", description: "השאירו פרטים לשיחת היכרות עם קבוצת מיתר, התקשרו או שלחו וואטסאפ. משרדינו בגלובל טאוור, דרך רבין 1, פתח תקווה.", body: contactBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/contact/", "צור קשר"]])] }), { priority: "0.7" });
 
 /* ---------- projects ---------- */
-write("/projects/", page({ path: "/projects/", hero: true, title: "פרויקטים להשקעה בקרקע בישראל | קבוצת מיתר", description: "פרויקטים של קרקע פרטית בטאבו באזורי ביקוש: מטרופארק פתח תקווה, בן יהודה צפון כפר סבא, מטרו רעננה ונופי הירקון — עם נתוני תכנון וגילוי נאות.", body: projectsHubBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/projects/", "פרויקטים"]])] }), { priority: "0.9" });
+write("/projects/", page({ path: "/projects/", hero: true, title: "פרויקטים להשקעה בקרקע בישראל | קבוצת מיתר", description: "קרקעות פרטיות בטאבו באזורי ביקוש: מטרופארק פתח תקווה ונופי הירקון בשיווק, ופרויקטים ששיווקם הושלם בכפר סבא, רעננה, נס ציונה, כפר יונה ורחובות — עם נתוני תכנון וגילוי נאות.", body: projectsHubBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/projects/", "פרויקטים"]])] }), { priority: "0.9" });
 const projectRelated = ["reparcellation-ichud-vechaluka", "how-to-check-land-before-buying", "land-investment-risks"];
 const projectExtra = {
   "metropark-petach-tikva": ["tama-70-metro", "transit-oriented-development"],
@@ -52,7 +52,7 @@ for (const p of PROJECTS) {
   const related = [...projectExtra[p.slug], ...projectRelated].map((s) => bySlug[s]).filter(Boolean).slice(0, 3);
   const path = `/projects/${p.slug}/`;
   write(path, page({
-    path, hero: true, image: p.data.image, waText: `שלום, אשמח לקבל פרטים על ${p.data.name}`,
+    path, hero: true, image: p.data.image, waText: p.status === "completed" ? undefined : `שלום, אשמח לקבל פרטים על ${p.data.name}`,
     title: `${p.data.name} | השקעה בקרקע | קבוצת מיתר`,
     description: `${p.data.sub}. ${p.data.ref}. נתוני תכנון, לוחות זמנים, תחשיב לדוגמה וגילוי נאות.`.slice(0, 300),
     body: projectBody(p, body, related),
