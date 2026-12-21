@@ -6,8 +6,7 @@ looking for a marketing partner. Purpose: organic search (SEO) and trust.
 
 About קבוצת מיתר (only these facts may be stated about the company):
 - Markets and advises on real-estate deals (residential and commercial) in Israel and abroad; a one-stop shop
-  for private investors and developers. Markets projects of various developers, some exclusively, in Israel,
-  Cyprus, Greece, Spain, the US (Ohio) and more.
+  for private investors and developers. Markets projects of various developers, some exclusively, in Israel. The site is about private land in Israel only — never mention projects or investments abroad.
 - Team includes project managers, coordinators, sales people and legal advisers. Every project it markets goes
   through a legal due-diligence review.
 - Office: דרך רבין 1, גלובל טאוור, קומה 4, פתח תקווה.
@@ -41,10 +40,10 @@ Accuracy rules (critical — this is a legal/financial domain):
 Images available for `image` (pick the most fitting):
 /assets/img/markets/israel.jpg, /assets/img/markets/metro-station.jpg, /assets/img/markets/residential.jpg,
 /assets/img/markets/investments.jpg, /assets/img/markets/about.jpg, /assets/img/markets/contact.jpg,
-/assets/img/markets/markets-global.jpg, /assets/img/markets/rehovot.jpg, /assets/img/markets/cyprus.jpg,
-/assets/img/markets/limassol.jpg, /assets/img/markets/larnaca.jpg, /assets/img/markets/greece.jpg,
-/assets/img/markets/gazi-athens.jpg, /assets/img/markets/chalkidiki.jpg, /assets/img/markets/spain.jpg,
-/assets/img/markets/ohio.jpg, /assets/img/markets/news-us-housing.jpg, /assets/img/hero-yarkon.webp,
+/assets/img/markets/rehovot.jpg,
+/assets/img/markets/greece.jpg,
+/assets/img/markets/spain.jpg,
+/assets/img/hero-yarkon.webp,
 /assets/img/projects/kfar-saba-tzafon/hero-aerial.jpg,
 /assets/img/projects/metropark-petach-tikva/tod-concept-rendering.jpg,
 /assets/img/projects/metropark-petach-tikva/aerial-view-yarkon-park-complex.png
@@ -68,9 +67,5 @@ expropriation-public-needs — הפקעות לצורכי ציבור: מה המש
 landowners-association-developer — אחרי אישור התכנית: התאגדות בעלי קרקע ובחירת יזם
 exit-liquidity-land — נזילות ויציאה מהשקעה בקרקע
 choosing-real-estate-advisor — איך בוחרים חברת ליווי נדל"ן: שאלות שכדאי לשאול
-cyprus-real-estate-guide — השקעה בנדל"ן בקפריסין: מדריך למשקיע הישראלי
-greece-real-estate-guide — השקעה בנדל"ן ביוון: מה חשוב לדעת
-us-ohio-rental-homes — השקעה בבתים להשכרה בארה"ב (אוהיו)
-spain-costa-del-sol-guide — השקעה בנדל"ן בספרד: קוסטה דל סול
 marketing-new-real-estate-project — שיווק פרויקט נדל"ן חדש: מדריך ליזמים
 real-estate-project-branding — מיתוג פרויקט נדל"ן: מהשם ועד השפה העיצובית

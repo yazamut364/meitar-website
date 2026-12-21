@@ -11,7 +11,6 @@ export const esc = (s = "") =>
 const NAV = [
   ["/about/", "אודות"],
   ["/projects/", "פרויקטים"],
-  ["/markets/", "שווקי פעילות"],
   ["/articles/", "מרכז ידע"],
   ["/faq/", "שאלות ותשובות"],
   ["/contact/", "צור קשר"],
@@ -27,7 +26,7 @@ export const ORG = {
   image: `${SITE}/assets/img/og-share.png`,
   telephone: "+972-54-940-6666",
   address: { "@type": "PostalAddress", streetAddress: "דרך רבין 1, גלובל טאוור, קומה 4", addressLocality: "פתח תקווה", addressCountry: "IL" },
-  areaServed: ["IL", "CY", "GR", "ES", "US"],
+  areaServed: "IL",
 };
 
 export function breadcrumbLd(trail) {
@@ -69,7 +68,7 @@ function footer() {
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="/assets/img/logo-light.png" alt="קבוצת מיתר" width="900" height="269" loading="lazy">
-        <p>קבוצת מיתר משווקת ומלווה עסקאות נדל״ן בישראל ובחו״ל — ללקוחות פרטיים וליזמים. כל פרויקט שאנו משווקים עובר בדיקת נאותות משפטית.</p>
+        <p>קבוצת מיתר משווקת ומלווה השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל. כל פרויקט שאנו משווקים עובר בדיקת נאותות משפטית.</p>
       </div>
       <div>
         <h4>ניווט</h4>
@@ -77,8 +76,8 @@ function footer() {
           <li><a href="/">דף הבית</a></li>
           <li><a href="/about/">אודות</a></li>
           <li><a href="/projects/">פרויקטים</a></li>
-          <li><a href="/markets/">שווקי פעילות</a></li>
-          <li><a href="/investments/">השקעות</a></li>
+          <li><a href="/articles/">מרכז ידע</a></li>
+          <li><a href="/faq/">שאלות ותשובות</a></li>
           <li><a href="/contact/">צור קשר</a></li>
         </ul>
       </div>

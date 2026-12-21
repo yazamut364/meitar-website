@@ -8,7 +8,7 @@ export default {
   title: "…",                               // Hebrew H1, natural search phrasing, <= 70 chars
   seoTitle: "…",                            // <title>, <= 60 chars, ends with " | קבוצת מיתר"
   description: "…",                         // meta description, 140-160 chars, Hebrew
-  category: "השקעה בקרקע",                  // one of: "השקעה בקרקע" | "תכנון ובנייה" | "מיסוי, משפט ושמאות" | "נדל״ן בחו״ל" | "ליזמים"
+  category: "השקעה בקרקע",                  // one of: "השקעה בקרקע" | "תכנון ובנייה" | "מיסוי, משפט ושמאות" | "ליזמים"
   date: "2026-12-21",
   image: "/assets/img/markets/israel.jpg",  // pick from the list in the brief
   imageAlt: "…",

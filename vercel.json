@@ -13,12 +13,12 @@
     },
     {
       "source": "/%D7%A9%D7%95%D7%95%D7%A7%D7%99-%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA/04-spain/",
-      "destination": "/markets/spain/",
+      "destination": "/projects/",
       "permanent": true
     },
     {
       "source": "/costad-del-sol-01/",
-      "destination": "/markets/spain/",
+      "destination": "/projects/",
       "permanent": true
     },
     {
@@ -29,6 +29,36 @@
     {
       "source": "/markets/israel/yarkon-park",
       "destination": "/projects/noff-hayarkon-petach-tikva/",
+      "permanent": true
+    },
+    {
+      "source": "/markets/israel/rehovot",
+      "destination": "/markets/israel/rehovot/",
+      "permanent": true
+    },
+    {
+      "source": "/markets/:path((?!israel/rehovot).*)",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/markets",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/investments/:path*",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/investments",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/:slug(cyprus-real-estate-guide|greece-real-estate-guide|spain-costa-del-sol-guide|us-ohio-rental-homes)/",
+      "destination": "/articles/",
       "permanent": true
     }
   ],

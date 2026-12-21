@@ -26,7 +26,7 @@ for (const f of readdirSync(join(SRC, "content/articles")).filter((f) => f.endsW
   if (!a?.slug || !a.body) throw new Error(`Bad article ${f}`);
   articles.push(a);
 }
-const CATS = ["השקעה בקרקע", "תכנון ובנייה", "מיסוי, משפט ושמאות", "נדל״ן בחו״ל", "ליזמים"];
+const CATS = ["השקעה בקרקע", "תכנון ובנייה", "מיסוי, משפט ושמאות", "ליזמים"];
 articles.sort((a, b) => CATS.indexOf(a.category) - CATS.indexOf(b.category));
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 const faq = (await import(pathToFileURL(join(SRC, "content/faq.mjs")))).default;
@@ -34,8 +34,8 @@ const faq = (await import(pathToFileURL(join(SRC, "content/faq.mjs")))).default;
 for (const p of PROJECTS) p.data = JSON.parse(readFileSync(join(SRC, "projects", `${p.slug}.json`), "utf8"));
 
 /* ---------- home, about, contact ---------- */
-write("/", page({ path: "/", hero: true, title: "קבוצת מיתר | השקעות נדל״ן וקרקעות בישראל ובחו״ל", description: "קבוצת מיתר משווקת ומלווה השקעות נדל״ן וקרקעות פרטיות בטאבו בישראל ובחו״ל, עם בדיקת נאותות משפטית לכל פרויקט, מרכז ידע ושאלות ותשובות למשקיעים.", body: homeBody({ articles, faq }) }), { priority: "1.0" });
-write("/about/", page({ path: "/about/", hero: true, title: "אודות קבוצת מיתר | שיווק וייעוץ נדל״ן", description: "הכירו את קבוצת מיתר: שיווק וייעוץ עסקאות נדל״ן למגורים ולמסחר בישראל ובחו״ל, צוות מקצועי עם ליווי משפטי ובדיקת נאותות לכל פרויקט.", body: aboutBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/about/", "אודות"]])] }), { priority: "0.8" });
+write("/", page({ path: "/", hero: true, title: "קבוצת מיתר | השקעה בקרקעות פרטיות בטאבו בישראל", description: "קבוצת מיתר משווקת ומלווה השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל, עם מסמכי תכנון, גילוי נאות ובדיקת נאותות משפטית לכל פרויקט.", body: homeBody({ articles, faq }) }), { priority: "1.0" });
+write("/about/", page({ path: "/about/", hero: true, title: "אודות קבוצת מיתר | שיווק וייעוץ נדל״ן", description: "הכירו את קבוצת מיתר: שיווק וליווי השקעות בקרקעות פרטיות בטאבו בישראל, צוות מקצועי עם ליווי משפטי ובדיקת נאותות לכל פרויקט.", body: aboutBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/about/", "אודות"]])] }), { priority: "0.8" });
 write("/contact/", page({ path: "/contact/", hero: true, title: "צור קשר | קבוצת מיתר", description: "השאירו פרטים לשיחת היכרות עם קבוצת מיתר, התקשרו או שלחו וואטסאפ. משרדינו בגלובל טאוור, דרך רבין 1, פתח תקווה.", body: contactBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/contact/", "צור קשר"]])] }), { priority: "0.7" });
 
 /* ---------- projects ---------- */
@@ -65,9 +65,9 @@ const catButtons = ["הכל", ...CATS.filter((c) => articles.some((a) => a.categ
 write("/articles/", page({
   path: "/articles/", hero: true,
   title: "מרכז ידע: מדריכים להשקעה בנדל״ן ובקרקע | קבוצת מיתר",
-  description: "מאמרים ומדריכים מקצועיים על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, ותמ״ל, מיסוי ושמאות, נדל״ן בחו״ל ושיווק פרויקטים — מבית קבוצת מיתר.",
+  description: "מאמרים ומדריכים מקצועיים על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, ותמ״ל, מיסוי ושמאות ושיווק פרויקטים — מבית קבוצת מיתר.",
   schema: [breadcrumbLd([["/", "דף הבית"], ["/articles/", "מרכז ידע"]]), { "@type": "CollectionPage", name: "מרכז הידע של קבוצת מיתר", url: `${SITE}/articles/`, hasPart: articles.map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE}/articles/${a.slug}/` })) }],
-  body: `<section class="hero page-hero" style="background-image:url('/assets/img/markets/markets-global.jpg')">
+  body: `<section class="hero page-hero" style="background-image:url('/assets/img/projects/kfar-saba-tzafon/hero-aerial.jpg')">
   <div class="container">
     ${breadcrumbHtml([["/", "דף הבית"], ["/articles/", "מרכז ידע"]])}
     <span class="eyebrow">Knowledge Center</span>
@@ -139,7 +139,7 @@ const allFaq = faq.flatMap((c) => c.items);
 write("/faq/", page({
   path: "/faq/", hero: true,
   title: "שאלות ותשובות על השקעה בקרקע ובנדל״ן | קבוצת מיתר",
-  description: `${allFaq.length} תשובות לשאלות הנפוצות על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, מס רכישה ומס שבח, נדל״ן בחו״ל ושיווק פרויקטים.`,
+  description: `${allFaq.length} תשובות לשאלות הנפוצות על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, מס רכישה ומס שבח ושיווק פרויקטים.`,
   schema: [breadcrumbLd([["/", "דף הבית"], ["/faq/", "שאלות ותשובות"]]), faqLd(allFaq)],
   body: `<section class="hero page-hero" style="background-image:url('/assets/img/markets/israel.jpg')">
   <div class="container">
@@ -166,12 +166,15 @@ ${ctaBand({ title: "לא מצאתם את התשובה?", text: "שלחו לנו 
 
 /* ---------- legacy pages (markets, investments, residential, accessibility) ---------- */
 const legacyMeta = JSON.parse(readFileSync(join(SRC, "legacy/meta.json"), "utf8"));
-const SKIP = new Set(["markets/israel/yarkon-park"]); // replaced by /projects/noff-hayarkon-petach-tikva/
+// Israel land only: the market hub, the country pages abroad and the general investments page are not built
+// (vercel.json redirects their addresses to /projects/). yarkon-park became /projects/noff-hayarkon-petach-tikva/.
+const KEEP = new Set(["accessibility", "residential-real-estate", "markets/israel/rehovot"]);
 for (const [p, meta] of Object.entries(legacyMeta)) {
-  if (SKIP.has(p)) continue;
+  if (!KEEP.has(p)) continue;
   let body = readFileSync(join(SRC, "legacy", `${p.replace(/\//g, "__")}.html`), "utf8");
   const hero = /^\s*<section class="hero"/.test(body);
   body = body.replace('<section class="hero"', '<section class="hero page-hero"');
+  body = body.replace(/<div class="breadcrumb">.*?\/ פארק הורוביץ, רחובות<\/div>/, '<div class="breadcrumb"><a href="/">דף הבית</a> / <a href="/projects/">פרויקטים</a> / פארק הורוביץ, רחובות</div>');
   body = body.replace(/href="\/markets\/israel\/yarkon-park\/"/g, 'href="/projects/noff-hayarkon-petach-tikva/"');
   body = body.replace(/class="btn btn-primary"/g, 'class="btn btn-gold"');
   const path = `/${p}/`;
@@ -185,5 +188,5 @@ ${sitemap.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><
 </urlset>
 `);
 console.log(`Built ${sitemap.length} pages (${articles.length} articles, ${allFaq.length} FAQ answers).`);
-if (articles.length < 24) console.warn(`Only ${articles.length} articles found.`);
+if (articles.length < 20) console.warn(`Only ${articles.length} articles found.`);
 void existsSync;

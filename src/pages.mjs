@@ -109,12 +109,12 @@ export function homeBody({ articles, faq }) {
   </a>`,
   ).join("\n");
 
-  return `<section class="hero hero-full center" style="background-image:url('/assets/img/hero-vision-museum.jpg')">
+  return `<section class="hero hero-full center" style="background-image:url('/assets/img/projects/metropark-petach-tikva/aerial-view-yarkon-park-complex.png')">
   <div class="container hero-anim">
     <span class="eyebrow both">Meitar Real Estate &amp; Investments</span>
     <h1>קבוצת מיתר</h1>
-    <p class="hero-sub">נדל״ן להשקעה, בשקיפות מלאה</p>
-    <p>שיווק, ייעוץ וליווי עסקאות נדל״ן בישראל ובחו״ל — ללקוחות פרטיים וליזמים, עם בדיקת נאותות משפטית לכל פרויקט.</p>
+    <p class="hero-sub">קרקעות להשקעה בישראל, בשקיפות מלאה</p>
+    <p>קרקעות פרטיות בטאבו באזורי ביקוש במרכז הארץ — עם מסמכי תכנון פתוחים, גילוי נאות ובדיקת נאותות משפטית לכל פרויקט.</p>
     <div class="btn-row">
       <a class="btn btn-gold" href="/projects/">לפרויקטים שלנו ${arrow}</a>
       <a class="btn btn-ghost" href="/contact/">לתיאום שיחה</a>
@@ -127,7 +127,7 @@ export function homeBody({ articles, faq }) {
   <div class="container reveal-stagger">
     <div class="trust-item"><div class="k">בדיקת נאותות</div><div class="v">כל פרויקט שאנו משווקים עובר בדיקה משפטית מוקדמת</div></div>
     <div class="trust-item"><div class="k">קרקע פרטית בטאבו</div><div class="v">פרויקטים בישראל על קרקע רשומה, עם מסמכים פתוחים לבדיקה</div></div>
-    <div class="trust-item"><div class="k">ישראל וחו״ל</div><div class="v">ישראל, קפריסין, יוון, ספרד וארה״ב — תחת קורת גג אחת</div></div>
+    <div class="trust-item"><div class="k">אזורי ביקוש</div><div class="v">פתח תקווה, רעננה וכפר סבא — לאורך צירי המטרו והתכנון הארצי</div></div>
     <div class="trust-item"><div class="k">ליווי עד הסוף</div><div class="v">משיחת ההיכרות, דרך החתימה ועד העדכונים השוטפים</div></div>
   </div>
 </section>
@@ -136,8 +136,8 @@ export function homeBody({ articles, faq }) {
   <div class="container split">
     <div class="reveal">
       <span class="eyebrow">Who We Are</span>
-      <h2>בית אחד להשקעת נדל״ן מושכלת</h2>
-      <p class="lead">קבוצת מיתר עוסקת בשיווק ובייעוץ לעסקאות נדל״ן — מגורים ומסחר, בישראל ובעולם. אנו פועלים כ-one-stop-shop למשקיעים פרטיים וליזמים.</p>
+      <h2>השקעה בקרקע, עם התמונה המלאה</h2>
+      <p class="lead">קבוצת מיתר משווקת ומלווה השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל — מהבדיקה הראשונה ועד אחרי החתימה.</p>
       <p>הצוות שלנו כולל מנהלי פרויקטים, מתאמים, אנשי מכירות ויועצים משפטיים. אנחנו מאמינים שהחלטת השקעה טובה נשענת על מידע מלא: מסמכי תכנון, חוות דעת שמאיות, לוחות זמנים מציאותיים והצגה כנה של הסיכונים — לא על הבטחות.</p>
       <hr class="rule">
       <a class="link-arrow" href="/about/">הכירו את הקבוצה ←</a>
@@ -211,29 +211,12 @@ ${projectTiles}
   </div>
 </section>
 
-<section class="section section-stone">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Global Markets</span>
-      <h2>שווקי הפעילות שלנו</h2>
-      <p>לצד הפעילות בישראל, אנו משווקים פרויקטים נבחרים באירופה ובארה״ב.</p>
-    </div>
-    <div class="markets-grid reveal-stagger">
-      <a class="market-tile" href="/markets/israel/" style="background-image:url('/assets/img/markets/israel.jpg')"><span>ישראל</span></a>
-      <a class="market-tile" href="/markets/cyprus/" style="background-image:url('/assets/img/markets/cyprus.jpg')"><span>קפריסין</span></a>
-      <a class="market-tile" href="/markets/greece/" style="background-image:url('/assets/img/markets/greece.jpg')"><span>יוון</span></a>
-      <a class="market-tile" href="/markets/spain/" style="background-image:url('/assets/img/markets/spain.jpg')"><span>ספרד</span></a>
-      <a class="market-tile" href="/markets/ohio/" style="background-image:url('/assets/img/markets/ohio.jpg')"><span>אוהיו, ארה״ב</span></a>
-    </div>
-  </div>
-</section>
-
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Knowledge Center</span>
       <h2>מרכז הידע של מיתר</h2>
-      <p>מדריכים מעמיקים על השקעה בקרקע, תכנון ובנייה, מיסוי ונדל״ן בחו״ל — כדי שתגיעו לכל החלטה עם התמונה המלאה.</p>
+      <p>מדריכים מעמיקים על השקעה בקרקע, תכנון ובנייה, מיסוי ושמאות — כדי שתגיעו לכל החלטה עם התמונה המלאה.</p>
     </div>
     <div class="article-grid reveal-stagger">
 ${featured.map(articleCard).join("\n")}
@@ -253,27 +236,6 @@ ${featured.map(articleCard).join("\n")}
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Press</span>
-      <h2>עיתונות ותקשורת</h2>
-    </div>
-    <div class="news-grid reveal-stagger">
-      <div class="news-item">
-        <img src="/assets/img/markets/news-us-housing.jpg" alt="שכונת מגורים פרטית בארה״ב" loading="lazy">
-        <h3>לראשונה: בתים פרטיים מושכרים לסטודנטים יימכרו ב-100,000 דולר בלבד וייצרו כ-9% תשואה נטו</h3>
-        <p>ענקית הנדל״ן Atlantic Real Estate, אשר נכנסה לאחרונה לארץ, תציע לישראלים בתים פרטיים שמושכרים לסטודנטים בחוזים של שנה עד כ-3 שנים ב-100,000 דולר בלבד. התשואות משכירות יעמדו על כ-13% תשואה ברוטו (כ-9% נטו לאחר ניכויים). החברה הקצתה כ-20 דירות, כחלק ממבצע השקה בארץ.</p>
-      </div>
-      <div class="news-item">
-        <img src="/assets/img/markets/chalkidiki.jpg" alt="חוף בחלקידיקי, יוון" loading="lazy">
-        <h3>״החלום היווני״: וילה עם בריכה פרטית באי חלקידיקי שביוון יימכר מ-300,000 אירו בלבד</h3>
-        <p>באחד מהאיים הפופולריים ביותר ביוון, אליו מגיעים מיליוני תיירים מדי שנה מבריטניה, צרפת, הולנד, ישראל ומדינות נוספות, חברת YAMAS הישראלית תציע וילות עם בריכה פרטית לצד חופי הים של האי ב-300,000 אירו בלבד.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 ${ctaBand()}
 <script>(function(){var m={${PROJECTS.map((p) => `"${p.oldAnchor}":"/projects/${p.slug}/"`).join(",")}};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>`;
 }
@@ -281,7 +243,7 @@ ${ctaBand()}
 /* ---------------- About ---------------- */
 export function aboutBody() {
   const team = [
-    ["א״א", "אברהם אבוטבול", "השקעות נדל״ן בחו״ל", 'בעל ניסיון עשיר של מעל 20 שנה בתחום השקעות נדל"ן בחו"ל, עם התמחות בזיהוי הזדמנויות במיקומים אסטרטגיים ברחבי העולם. במהלך הקריירה שלו, עבד במספר חברות מובילות בישראל, וצבר מוניטין של מומחה מקצועי, המשלב בין הבנה מעמיקה של שוקי הנדל"ן הגלובליים לבין מחויבות ליצירת ערך למשקיעים.'],
+    ["א״א", "אברהם אבוטבול", "השקעות נדל״ן", 'בעל ניסיון עשיר של מעל 20 שנה בתחום השקעות נדל"ן בחו"ל, עם התמחות בזיהוי הזדמנויות במיקומים אסטרטגיים ברחבי העולם. במהלך הקריירה שלו, עבד במספר חברות מובילות בישראל, וצבר מוניטין של מומחה מקצועי, המשלב בין הבנה מעמיקה של שוקי הנדל"ן הגלובליים לבין מחויבות ליצירת ערך למשקיעים.'],
     ["ר״ק", 'עו"ד רומי קאופמן', "ייעוץ משפטי", 'יועצת משפטית ומומחית בליווי פרויקטי נדל"ן. רומי ליוותה עשרות פרויקטים בארץ ובחו"ל ומעניקה לחברה ליווי מקצועי מקיף בכל היבטי הפן המשפטי. כל פרויקט המשווק על ידינו עובר בדיקת נאותות משפטית קפדנית, תוך שמירה על סטנדרטים גבוהים של שקיפות ואמינות.'],
     ["ק״מ", "קרן מילר", "ניהול פרויקטים וקשרי משקיעים", "מנהלת פרויקטים וקשרי משקיעים. קרן מביאה איתה ניסיון רב בניהול ותפעול פרויקטים מורכבים בארץ ובחו\"ל, לצד התמחות בבניית קשרי משקיעים ארוכי טווח. קרן מלווה את המשקיעים לכל אורך תהליך ההשקעה, תוך דגש על מתן שירות אישי, מקצועי ואמין."],
   ];
@@ -290,7 +252,7 @@ export function aboutBody() {
     ${breadcrumbHtml([["/", "דף הבית"], ["/about/", "אודות"]])}
     <span class="eyebrow">About Meitar</span>
     <h1>אודות קבוצת מיתר</h1>
-    <p>שיווק וייעוץ עסקאות נדל״ן בישראל ובחו״ל — למשקיעים פרטיים וליזמים.</p>
+    <p>שיווק וליווי השקעות בקרקעות פרטיות בישראל.</p>
   </div>
 </section>
 
@@ -299,8 +261,8 @@ export function aboutBody() {
     <div class="reveal">
       <span class="eyebrow">Our Story</span>
       <h2>מי אנחנו</h2>
-      <p class="lead">מיתר היא חברה העוסקת בשיווק וייעוץ עסקאות נדל״ן (מסחר ומגורים) בארץ ובחו״ל. החברה היא one-stop-shop לאנשים פרטיים וליזמים המעוניינים להשקיע או לשווק פרויקטים בשוק המקומי ובשוק הבינלאומי.</p>
-      <p>אנו משווקים פרויקטים של יזמים שונים, במדינות שונות ובבלעדיות, בין היתר בישראל, קפריסין, יוון, ספרד, פורטוגל ועוד. כל הפרויקטים בשוק הבינלאומי מנוהלים על ידי חברות ניהול מובילות.</p>
+      <p class="lead">קבוצת מיתר עוסקת בשיווק ובליווי השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל, בשלבי תכנון מוקדמים.</p>
+      <p>אנו מציגים כל פרויקט עם מסמכי התכנון, חוות הדעת השמאיות ולוחות הזמנים המשוערים — לצד גילוי נאות מלא על הסיכונים. חלק מהפרויקטים משווקים על ידינו בבלעדיות.</p>
       <p>צוות החברה כולל מנהלי פרויקטים, מתאמים, אנשי מכירות ויועצים משפטיים, בעלי ניסיון רב בשיווק ובייעוץ השקעות נדל״ן, המעניקים מעטפת עסקית ומשפטית ללקוחות החברה.</p>
     </div>
     <div class="split-media reveal"><img src="/assets/img/markets/investments.jpg" alt="השקעות נדל״ן — קבוצת מיתר" loading="lazy"></div>
@@ -395,8 +357,6 @@ ${PROJECTS.map(
 ).join("\n")}
     </div>
     <div class="note mt-40">הפרויקטים מוצגים לצורך היכרות ראשונית. הקרקעות אינן זמינות לבנייה במצבן הנוכחי, והתקדמות התכנון תלויה במוסדות התכנון. לפני כל החלטה מומלץ להיוועץ בעורך דין ובשמאי מטעמכם. רוצים להבין את המונחים? קראו את <a href="/articles/land-investment-guide/">המדריך להשקעה בקרקע</a>.</div>
-    <h2 class="mt-40">פרויקטים בחו״ל</h2>
-    <p>לפרויקטים בקפריסין, ביוון, בספרד ובארה״ב — עברו אל <a href="/markets/">שווקי הפעילות</a>.</p>
   </div>
 </section>
 ${ctaBand()}`;
