@@ -1,3 +1,9 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+// Version stamp per asset, so browsers fetch the new file after every change (assets are cached for 7 days)
+const ROOT = new URL("../", import.meta.url);
+const v = (f) => createHash("md5").update(readFileSync(new URL(f.slice(1), ROOT))).digest("hex").slice(0, 8);
+const asset = (f) => `${f}?v=${v(f)}`;
 // Shared page shell: <head>, header, footer. Every generated page goes through page().
 export const SITE = "https://www.meitargroup.co.il";
 export const PHONE = "052-235-3744";
@@ -183,7 +189,7 @@ export function page(opts) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="${asset("/assets/css/style.css")}">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('meitar-a11y')||'{}');var c=document.documentElement.classList;var map={contrast:'a11y-high-contrast',grayscale:'a11y-grayscale',links:'a11y-highlight-links',font:'a11y-readable-font',spacing:'a11y-text-spacing',stop:'a11y-stop-animations',cursor:'a11y-big-cursor',guide:'a11y-reading-guide'};for(var k in map){if(s[k])c.add(map[k]);}if(s.size)document.documentElement.style.fontSize=s.size+'%';}catch(e){}})();</script>
 ${extraHead}</head>
@@ -193,8 +199,8 @@ ${header(path)}
 ${body}
 </main>
 ${footer(waText ? waLink(waText) : WHATSAPP)}
-<script src="/assets/js/main.js" defer></script>
-<script src="/assets/js/accessibility.js" defer></script>
+<script src="${asset("/assets/js/main.js")}" defer></script>
+<script src="${asset("/assets/js/accessibility.js")}" defer></script>
 </body>
 </html>
 `;

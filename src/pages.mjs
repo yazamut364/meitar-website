@@ -66,6 +66,33 @@ function completedTiles() {
 const arrow = `<span class="arrow" aria-hidden="true">←</span>`;
 
 const LAW_LINK = `<a href="${LAW_FIRM.url}" target="_blank" rel="noopener">${LAW_FIRM.name}</a>`;
+
+const SCALE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3.5 3.5 0 0 0 6 0L7 7zM17 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/></svg>`;
+
+/* Hero badges: the three commitments, visible at first sight */
+function heroBadges() {
+  return `<div class="hero-badges">
+      <a class="hb hb-legal" href="${LAW_FIRM.url}" target="_blank" rel="noopener">${SCALE_ICON}<span><strong>ליווי משפטי עד המפתח</strong> משרד עורכי הדין ${LAW_FIRM.name}</span></a>
+      <a class="hb" href="/land-review/"><span><strong>המחיר האטרקטיבי ביותר</strong> התחייבות בכל מתחם</span></a>
+      <a class="hb" href="/financing/"><span><strong>מימון עד 30%</strong> ללא ריבית וללא הצמדה</span></a>
+    </div>`;
+}
+
+/* Legal accompaniment band */
+export function legalBand() {
+  return `<section class="legal-band">
+  <div class="container reveal">
+    <div class="legal-icon">${SCALE_ICON}</div>
+    <div class="legal-text">
+      <span class="eyebrow">Legal Accompaniment</span>
+      <h2>ליווי משפטי צמוד — מהבדיקה הראשונה ועד המפתח</h2>
+      <p>כל רוכש דרך קבוצת מיתר מלווה משפטית לאורך כל הדרך על ידי משרד עורכי הדין <strong>${LAW_FIRM.name}</strong>, המתמחה בדיני מקרקעין: בדיקת הקרקע והמסמכים לפני החתימה, ההסכם, הרישום והערת האזהרה — ועד קבלת המפתח.</p>
+    </div>
+    <a class="btn btn-gold" href="${LAW_FIRM.url}" target="_blank" rel="noopener">לאתר ${LAW_FIRM.name} ${arrow}</a>
+  </div>
+</section>`;
+}
+
 const PARTNERSHIP_SHORT = "הסכמי שיתוף מהגדולים במתחם — יתרון בעת ההפשרה";
 
 /* The two commitments, repeated across the site */
@@ -179,7 +206,7 @@ export function homeBody({ articles, faq }) {
       <a class="btn btn-gold" href="/projects/">לפרויקטים שלנו ${arrow}</a>
       <a class="btn btn-ghost" href="/financing/">מימון עד 30% ללא ריבית</a>
     </div>
-    <p class="hero-promise">${PRICE_PROMISE}</p>
+    ${heroBadges()}
   </div>
   <span class="hero-scroll" aria-hidden="true"></span>
 </section>
@@ -192,6 +219,8 @@ export function homeBody({ articles, faq }) {
     <div class="trust-item"><div class="k">קרקע פרטית בטאבו</div><div class="v">קרקע רשומה באזורי ביקוש, עם מסמכים פתוחים לבדיקה</div></div>
   </div>
 </section>
+
+${legalBand()}
 
 <section class="section section-alt" id="projects">
   <div class="container">
@@ -352,6 +381,7 @@ export function aboutBody() {
   </div>
 </section>
 
+${legalBand()}
 ${ctaBand({ title: "נשמח להכיר", text: "שיחה קצרה תבהיר אילו מהפרויקטים שלנו מתאימים ליעדים שלכם." })}`;
 }
 
@@ -395,6 +425,7 @@ export function projectsHubBody() {
   </div>
 </section>
 ${promiseStrip()}
+${legalBand()}
 <section class="section">
   <div class="container">
     <div class="section-head reveal" style="margin:0 0 40px">
@@ -449,11 +480,12 @@ export function projectBody(p, body, related) {
     <h1>${esc(d.name)}</h1>
     <p>${esc(d.sub)}</p>
     <div class="pills">${pills.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}</div>
-    ${done ? "" : `<div class="btn-row hero-actions"><a class="btn btn-gold" href="#lead">לקבלת פרטים ${arrow}</a><a class="btn btn-ghost btn-finance" href="/financing/">צריך מימון?</a></div>`}
+    ${done ? "" : `<div class="btn-row hero-actions"><a class="btn btn-gold" href="#lead">לקבלת פרטים ${arrow}</a><a class="btn btn-ghost btn-finance" href="/financing/">צריך מימון?</a></div>${heroBadges()}`}
   </div>
 </section>
 <div class="project-ref"><div class="container">${esc(d.ref)}</div></div>
 ${done ? "" : promiseStrip()}
+${done ? "" : legalBand()}
 ${!done && p.partnership ? partnershipBox() : ""}
 <div class="legacy project-body">
 ${body}
@@ -501,6 +533,7 @@ export function landReviewBody() {
     <h1>קיבלתם הצעה לקרקע? נבחן אותה בשבילכם</h1>
     <p>התייעצו איתנו על כל קרקע שבחנתם בעבר או שאתם בוחנים עכשיו. ואם היא במתחם שבו אנו פועלים — אנחנו מתחייבים להציע לכם מחיר אטרקטיבי יותר.</p>
     <div class="btn-row hero-actions"><a class="btn btn-gold" href="#review-form">שליחת ההצעה לבחינה ${arrow}</a><a class="btn btn-ghost" href="${mail}">שליחה במייל לדרור</a></div>
+    ${heroBadges()}
   </div>
 </section>
 
@@ -609,6 +642,7 @@ export function financingBody() {
     <h1>עד 30% מימון. 0% ריבית. 0% הצמדה.</h1>
     <p>קבוצת מיתר מעניקה לכל רוכש מימון של עד 30% ממחיר העסקה — מימון עצמאי, ללא בנקים וללא שום גורם נוסף, באישור מיידי ובפריסה נוחה של עד 48 תשלומים.</p>
     <div class="btn-row hero-actions"><a class="btn btn-gold" href="#calc">כמה זה שווה לי? ${arrow}</a><a class="btn btn-ghost" href="#finance-form">אני רוצה מימון</a></div>
+    ${heroBadges()}
   </div>
 </section>
 
