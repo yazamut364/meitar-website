@@ -32,12 +32,17 @@
       "permanent": true
     },
     {
-      "source": "/markets/israel/rehovot",
-      "destination": "/markets/israel/rehovot/",
+      "source": "/markets/israel/rehovot/",
+      "destination": "/projects/horowitz-park-rehovot/",
       "permanent": true
     },
     {
-      "source": "/markets/:path((?!israel/rehovot).*)",
+      "source": "/markets/israel/rehovot",
+      "destination": "/projects/horowitz-park-rehovot/",
+      "permanent": true
+    },
+    {
+      "source": "/markets/:path*",
       "destination": "/projects/",
       "permanent": true
     },

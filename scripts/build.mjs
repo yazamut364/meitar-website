@@ -177,7 +177,7 @@ for (const [p, meta] of Object.entries(legacyMeta)) {
   body = body.replace(/<div class="breadcrumb">.*?\/ פארק הורוביץ, רחובות<\/div>/, '<div class="breadcrumb"><a href="/">דף הבית</a> / <a href="/projects/">פרויקטים</a> / פארק הורוביץ, רחובות</div>');
   body = body.replace(/href="\/markets\/israel\/yarkon-park\/"/g, 'href="/projects/noff-hayarkon-petach-tikva/"');
   body = body.replace(/class="btn btn-primary"/g, 'class="btn btn-gold"');
-  const path = `/${p}/`;
+  const path = p === "markets/israel/rehovot" ? "/projects/horowitz-park-rehovot/" : `/${p}/`;
   write(path, page({ path, hero, title: meta.title.replace(/מיתר השקעות/, "קבוצת מיתר"), description: meta.description, body: `<div class="legacy">${body}</div>\n${p === "accessibility" ? "" : ctaBand()}`, bodyClass: "legacy-page" }), { priority: p === "accessibility" ? "0.3" : "0.7" });
 }
 

@@ -356,6 +356,18 @@ ${PROJECTS.map(
   </a>`,
 ).join("\n")}
     </div>
+    <div class="section-head reveal" style="margin:90px 0 40px">
+      <span class="eyebrow">Completed</span>
+      <h2>פרויקטים שהושלמו</h2>
+      <p>פרויקטים ששיווקם באמצעות קבוצת מיתר הושלם בהצלחה.</p>
+    </div>
+    <div class="project-grid reveal-stagger">
+      <a class="project-tile completed" href="/projects/horowitz-park-rehovot/">
+        <img src="/assets/img/markets/rehovot.jpg" alt="פארק הורוביץ, רחובות" loading="lazy">
+        <span class="sold-badge">השיווק הושלם בהצלחה</span>
+        <div class="meta"><span class="loc">רחובות</span><h3>פארק הורוביץ, רחובות</h3><p>אזור תעסוקה ומסחר מתפתח במערב רחובות. השיווק באמצעות קבוצת מיתר הושלם בהצלחה.</p><span class="more">לעמוד הפרויקט ←</span></div>
+      </a>
+    </div>
     <div class="note mt-40">הפרויקטים מוצגים לצורך היכרות ראשונית. הקרקעות אינן זמינות לבנייה במצבן הנוכחי, והתקדמות התכנון תלויה במוסדות התכנון. לפני כל החלטה מומלץ להיוועץ בעורך דין ובשמאי מטעמכם. רוצים להבין את המונחים? קראו את <a href="/articles/land-investment-guide/">המדריך להשקעה בקרקע</a>.</div>
   </div>
 </section>

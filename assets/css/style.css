@@ -711,3 +711,5 @@ html.a11y-big-cursor * {
   .hero-scroll { display: none; }
 }
 .legacy .markets-grid { margin-bottom: 56px; }
+.sold-badge { position: absolute; z-index: 2; top: 24px; right: 24px; background: var(--gold); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 8px 16px; }
+.project-tile.completed img { filter: saturate(.75); }
