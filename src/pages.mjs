@@ -1,5 +1,5 @@
 // Page bodies for the hand-designed pages: home, about, contact, projects.
-import { esc, breadcrumbHtml, PHONE, PHONE_INTL, WHATSAPP, WHATSAPP_NUMBER, waLink, ADDRESS, EMAIL, PRICE_PROMISE, IMAGE_CREDITS, creditHtml } from "./layout.mjs";
+import { esc, breadcrumbHtml, PHONE, PHONE_INTL, WHATSAPP, WHATSAPP_NUMBER, waLink, ADDRESS, EMAIL, PRICE_PROMISE, IMAGE_CREDITS, creditHtml, LAW_FIRM } from "./layout.mjs";
 
 export const PROJECTS = [
   {
@@ -65,6 +65,7 @@ function completedTiles() {
 
 const arrow = `<span class="arrow" aria-hidden="true">←</span>`;
 
+const LAW_LINK = `<a href="${LAW_FIRM.url}" target="_blank" rel="noopener">${LAW_FIRM.name}</a>`;
 const PARTNERSHIP_SHORT = "הסכמי שיתוף מהגדולים במתחם — יתרון בעת ההפשרה";
 
 /* The two commitments, repeated across the site */
@@ -72,6 +73,7 @@ export function promiseStrip() {
   return `<div class="promise-strip"><div class="container">
   <a href="/land-review/"><strong>${PRICE_PROMISE}</strong><span>קיבלתם הצעה על קרקע אחרת? שלחו לנו ונציע מחיר אטרקטיבי יותר ←</span></a>
   <a href="/financing/"><strong>צריך מימון?</strong><span>עד 30% ממחיר העסקה, 0% ריבית, ללא הצמדה, עד 48 תשלומים ←</span></a>
+  <a href="${LAW_FIRM.url}" target="_blank" rel="noopener"><strong>ליווי משפטי עד המפתח</strong><span>משרד עורכי הדין ${LAW_FIRM.name}, מומחים בדיני מקרקעין ←</span></a>
 </div></div>`;
 }
 
@@ -105,7 +107,7 @@ export function faqItems(items) {
     .map(
       (f) => `<details class="faq-item">
   <summary>${esc(f.q)}</summary>
-  <div class="answer"><p>${esc(f.a)}</p>${f.link ? `<p><a href="${f.link}">להרחבה ←</a></p>` : ""}</div>
+  <div class="answer"><p>${esc(f.a)}</p>${f.link ? (/^https?:/.test(f.link) ? `<p><a href="${f.link}" target="_blank" rel="noopener">לאתר המשרד ←</a></p>` : `<p><a href="${f.link}">להרחבה ←</a></p>`) : ""}</div>
 </details>`,
     )
     .join("\n")}</div>`;
@@ -186,7 +188,7 @@ export function homeBody({ articles, faq }) {
   <div class="container reveal-stagger">
     <a class="trust-item" href="/land-review/"><div class="k">המחיר האטרקטיבי ביותר</div><div class="v">התחייבות למחיר האטרקטיבי ביותר בכל מתחם</div></a>
     <a class="trust-item" href="/financing/"><div class="k">מימון עד 30%</div><div class="v">ללא ריבית, ללא הצמדה, עד 48 תשלומים</div></a>
-    <div class="trust-item"><div class="k">בדיקת נאותות</div><div class="v">כל פרויקט שאנו משווקים עובר בדיקה משפטית מוקדמת</div></div>
+    <a class="trust-item" href="${LAW_FIRM.url}" target="_blank" rel="noopener"><div class="k">ליווי משפטי עד המפתח</div><div class="v">משרד עורכי הדין ${LAW_FIRM.name}</div></a>
     <div class="trust-item"><div class="k">קרקע פרטית בטאבו</div><div class="v">קרקע רשומה באזורי ביקוש, עם מסמכים פתוחים לבדיקה</div></div>
   </div>
 </section>
@@ -231,7 +233,7 @@ ${completedTiles()}
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow both">Only at Meitar</span>
-      <h2>שתי התחייבויות שלא תמצאו במקום אחר</h2>
+      <h2>שלוש התחייבויות שלא תמצאו במקום אחר</h2>
     </div>
     <div class="benefit-grid reveal-stagger">
       <a class="benefit" href="/land-review/">
@@ -245,6 +247,12 @@ ${completedTiles()}
         <h3>0% ריבית · ללא הצמדה · עד 48 תשלומים</h3>
         <p>קבוצת מיתר מעניקה לכל רוכש מימון של עד 30% ממחיר העסקה — מימון עצמאי, ללא בנקים וללא גורם נוסף, ובאישור מיידי.</p>
         <span class="more">כמה שווה ההטבה? ←</span>
+      </a>
+      <a class="benefit" href="${LAW_FIRM.url}" target="_blank" rel="noopener">
+        <span class="big">ליווי משפטי<br>עד המפתח</span>
+        <h3>משרד עורכי הדין ${LAW_FIRM.name}</h3>
+        <p>כל רוכש מלווה משפטית — מהבדיקות שלפני החתימה ועד קבלת המפתח — על ידי משרד עורכי הדין ${LAW_FIRM.name}, המתמחה בדיני מקרקעין.</p>
+        <span class="more">לאתר ${LAW_FIRM.name} ←</span>
       </a>
     </div>
   </div>
@@ -279,7 +287,7 @@ ${completedTiles()}
       <div class="step"><span class="dot">1</span><h3>שיחת היכרות</h3><p>מבינים את היעדים, את טווח ההשקעה ואת הצרכים שלכם.</p></div>
       <div class="step"><span class="dot">2</span><h3>הצגת אפשרויות</h3><p>פרויקטים מתאימים, עם מסמכי תכנון, נתונים והסיכונים הרלוונטיים.</p></div>
       <div class="step"><span class="dot">3</span><h3>בדיקה ועיון</h3><p>זמן לבדוק את המסמכים, גם עם עורך דין ושמאי מטעמכם.</p></div>
-      <div class="step"><span class="dot">4</span><h3>חתימה וליווי</h3><p>רישום, הערת אזהרה ועדכונים שוטפים על התקדמות התכנון.</p></div>
+      <div class="step"><span class="dot">4</span><h3>חתימה וליווי</h3><p>ליווי משפטי עד המפתח על ידי ${LAW_LINK}, רישום, הערת אזהרה ועדכונים שוטפים.</p></div>
     </div>
   </div>
 </section>
@@ -458,6 +466,7 @@ ${done ? completedNote(d) : `<section class="section section-dark" id="lead">
       <h2>לקבלת מסמכי הפרויקט ופרטים נוספים</h2>
       <p>השאירו פרטים ונציג מטעמנו יחזור אליכם עם מסמכי התכנון, חוות הדעת והמחירים העדכניים של ${esc(d.name)}.</p>
       <p class="gold-note">${PRICE_PROMISE}. קיבלתם הצעה אחרת במתחם? <a href="/land-review/">שלחו לנו ←</a></p>
+      <p class="gold-note">ליווי משפטי עד המפתח: משרד עורכי הדין ${LAW_LINK}.</p>
       <div class="btn-row" style="margin-top:28px">
         <a class="btn btn-whatsapp" href="${waLink(`שלום, אשמח לקבל פרטים על ${d.name}`)}" target="_blank" rel="noopener">וואטסאפ: <span dir="ltr">${WHATSAPP_NUMBER}</span></a>
         <a class="btn btn-ghost" href="tel:${PHONE_INTL}">התקשרו: <span dir="ltr">${PHONE}</span></a>

@@ -9,6 +9,7 @@ export const waLink = (text = "שלום, הגעתי מהאתר של קבוצת �
 export const WHATSAPP = waLink();
 export const ADDRESS = "דרך רבין 1, גלובל טאוור, קומה 4, פתח תקווה";
 
+export const LAW_FIRM = { name: "שובלי ושות׳", url: "https://shovalilaw.co.il/" };
 export const PRICE_PROMISE = "מתחייבים למחיר האטרקטיבי ביותר בכל מתחם";
 
 // Freely licensed photos (Wikimedia Commons). CC BY-SA requires this credit.
@@ -96,7 +97,7 @@ function footer(wa) {
       <div class="footer-brand">
         <img src="/assets/img/logo-light.png" alt="קבוצת מיתר" width="900" height="269" loading="lazy">
         <p>קבוצת מיתר משווקת ומלווה השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל. כל פרויקט שאנו משווקים עובר בדיקת נאותות משפטית.</p>
-        <p class="footer-promise"><a href="/land-review/">${PRICE_PROMISE} ←</a><br><a href="/financing/">מימון עד 30% ממחיר העסקה, ללא ריבית וללא הצמדה ←</a></p>
+        <p class="footer-promise"><a href="/land-review/">${PRICE_PROMISE} ←</a><br><a href="/financing/">מימון עד 30% ממחיר העסקה, ללא ריבית וללא הצמדה ←</a><br><a href="${LAW_FIRM.url}" target="_blank" rel="noopener">ליווי משפטי עד המפתח — ${LAW_FIRM.name} ←</a></p>
       </div>
       <div>
         <h4>ניווט</h4>
