@@ -44,7 +44,7 @@ logged-in Chrome — no credentials are entered by the agent).
   content: 6 investment-reason cards, recent updates, plan stats) and
   `/yartkonim/` is the earlier draft (which additionally has a 3-stage
   process timeline, a כלכליסט news blurb, and a contact block with phone
-  054-940-6666 that aren't in the "Sample Home Page" version). Per the
+  [מספר הוסר] that aren't in the "Sample Home Page" version). Per the
   user, **this project's content (from both pages, "Sample Home Page" as
   primary) is one of the "new projects" to add to the new site** — this is
   not old-site migration content, it's new content the user wants folded
@@ -674,8 +674,8 @@ pages' styling):
    `נמסר מהעירייה כי התכנית מוגשת בשבועות הקרובים לוועדה המחוזית כתכנית
    מפורטת.`
 8. Contact block (confirmed exact hrefs from `/yartkonim/`'s markup): a
-   "התקשר" button linking to `tel:0549406666`, and a "שלח וואצ׳אפ" button
-   linking to `https://api.whatsapp.com/send?phone=0549406666` (this is a
+   "התקשר" button linking to `tel:[removed]`, and a "שלח וואצ׳אפ" button
+   linking to `https://api.whatsapp.com/send?phone=[removed]` (this is a
    different WhatsApp number than the site-wide
    `https://wa.link/fh7lgw` used elsewhere — keep it as this project's own
    contact number, don't substitute the general one).

@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
           if (window.dataLayer) window.dataLayer.push({ event: 'lead_submit' });
         })
         .catch(function () {
-          status.innerHTML = 'השליחה לא הצליחה. אפשר להתקשר ל-<a href="tel:+972549406666" dir="ltr">054-940-6666</a> או <a href="https://wa.me/972522353744" target="_blank" rel="noopener">לשלוח וואטסאפ</a>.';
+          status.innerHTML = 'השליחה לא הצליחה. אפשר להתקשר ל-<a href="tel:+972522353744" dir="ltr">052-235-3744</a> או <a href="https://wa.me/972522353744" target="_blank" rel="noopener">לשלוח וואטסאפ</a>.';
           status.classList.add('err');
         })
         .then(function () { btn.disabled = false; });

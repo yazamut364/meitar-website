@@ -1,5 +1,5 @@
 // Page bodies for the hand-designed pages: home, about, contact, projects.
-import { esc, breadcrumbHtml, PHONE, PHONE_INTL, WHATSAPP, WHATSAPP_NUMBER, waLink, ADDRESS } from "./layout.mjs";
+import { esc, breadcrumbHtml, PHONE, PHONE_INTL, WHATSAPP, WHATSAPP_NUMBER, waLink, ADDRESS, EMAIL } from "./layout.mjs";
 
 export const PROJECTS = [
   {
@@ -313,8 +313,9 @@ export function contactBody() {
       <h2>פרטי התקשרות</h2>
       <p>אפשר גם להתקשר, לשלוח וואטסאפ או לקבוע פגישה במשרדנו.</p>
       <ul class="contact-list" style="margin-top:34px">
-        <li><span class="ic" aria-hidden="true">☏</span><div><div class="k">טלפון</div><a class="v" href="tel:${PHONE_INTL}" dir="ltr">${PHONE}</a></div></li>
-        <li><span class="ic" aria-hidden="true">✉</span><div><div class="k">וואטסאפ</div><a class="v" href="${WHATSAPP}" target="_blank" rel="noopener" dir="ltr">${WHATSAPP_NUMBER}</a></div></li>
+        <li><span class="ic" aria-hidden="true">☏</span><div><div class="k">טלפון ווואטסאפ</div><a class="v" href="tel:${PHONE_INTL}" dir="ltr">${PHONE}</a></div></li>
+        <li><span class="ic" aria-hidden="true">✆</span><div><div class="k">וואטסאפ</div><a class="v" href="${WHATSAPP}" target="_blank" rel="noopener">שליחת הודעה</a></div></li>
+        <li><span class="ic" aria-hidden="true">✉</span><div><div class="k">דוא״ל</div><a class="v" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></div></li>
         <li><span class="ic" aria-hidden="true">⌖</span><div><div class="k">משרדים</div><span class="v">${ADDRESS}</span></div></li>
       </ul>
     </div>

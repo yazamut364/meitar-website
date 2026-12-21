@@ -1,7 +1,8 @@
 // Shared page shell: <head>, header, footer. Every generated page goes through page().
 export const SITE = "https://www.meitargroup.co.il";
-export const PHONE = "054-940-6666";
-export const PHONE_INTL = "+972549406666";
+export const PHONE = "052-235-3744";
+export const PHONE_INTL = "+972522353744";
+export const EMAIL = "dror@meitargroup.co.il";
 export const WHATSAPP_NUMBER = "052-235-3744";
 export const WHATSAPP_INTL = "972522353744";
 export const waLink = (text = "שלום, הגעתי מהאתר של קבוצת מיתר ואשמח לקבל פרטים") => `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(text)}`;
@@ -27,7 +28,8 @@ export const ORG = {
   url: `${SITE}/`,
   logo: `${SITE}/assets/img/logo-dark.png`,
   image: `${SITE}/assets/img/og-share.png`,
-  telephone: "+972-54-940-6666",
+  telephone: "+972-52-235-3744",
+  email: "dror@meitargroup.co.il",
   contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: "+972-52-235-3744", availableLanguage: "Hebrew", contactOption: "WhatsApp" }],
   address: { "@type": "PostalAddress", streetAddress: "דרך רבין 1, גלובל טאוור, קומה 4", addressLocality: "פתח תקווה", addressCountry: "IL" },
   areaServed: "IL",
@@ -100,7 +102,8 @@ function footer(wa) {
         <h4>יצירת קשר</h4>
         <ul>
           <li><a href="tel:${PHONE_INTL}" dir="ltr">${PHONE}</a></li>
-          <li><a href="${WHATSAPP}" target="_blank" rel="noopener">וואטסאפ: <span dir="ltr">${WHATSAPP_NUMBER}</span></a></li>
+          <li><a href="${WHATSAPP}" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a></li>
+          <li><a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></li>
           <li>${ADDRESS}</li>
         </ul>
       </div>
