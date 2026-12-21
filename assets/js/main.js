@@ -91,6 +91,13 @@ document.addEventListener('DOMContentLoaded', function () {
       status.textContent = 'שולח…';
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
+      // Extra fields (e.g. the land-review form) are folded into the message
+      var extra = [];
+      form.querySelectorAll('[data-label]').forEach(function (el) {
+        if (el.value.trim()) extra.push(el.dataset.label + ': ' + el.value.trim());
+        delete data[el.name];
+      });
+      if (extra.length) data.message = extra.join('\n') + (data.message ? '\n\n' + data.message : '');
       var params = new URLSearchParams(location.search);
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (params.get(k)) data[k] = params.get(k); });
       fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
@@ -103,10 +110,40 @@ document.addEventListener('DOMContentLoaded', function () {
           if (window.dataLayer) window.dataLayer.push({ event: 'lead_submit' });
         })
         .catch(function () {
+          if (form.dataset.mailto) {
+            var body = 'שם: ' + (data.name || '') + '\nטלפון: ' + (data.phone || '') + '\nדוא״ל: ' + (data.email || '') + '\n\n' + (data.message || '');
+            var href = 'mailto:' + form.dataset.mailto + '?subject=' + encodeURIComponent(form.dataset.mailSubject || 'פנייה מהאתר') + '&body=' + encodeURIComponent(body);
+            status.innerHTML = 'השליחה לא הצליחה. <a href="' + href + '">לחצו כאן לשליחת הפרטים במייל לדרור</a>, או התקשרו ל-<a href="tel:+972522353744" dir="ltr">052-235-3744</a>.';
+            status.classList.add('err');
+            return;
+          }
           status.innerHTML = 'השליחה לא הצליחה. אפשר להתקשר ל-<a href="tel:+972522353744" dir="ltr">052-235-3744</a> או <a href="https://wa.me/972522353744" target="_blank" rel="noopener">לשלוח וואטסאפ</a>.';
           status.classList.add('err');
         })
         .then(function () { btn.disabled = false; });
     });
+  });
+
+  // Financing benefit calculator
+  document.querySelectorAll('[data-finance-calc]').forEach(function (box) {
+    var f = function (n) { return box.querySelector('[name=' + n + ']'); };
+    var fmt = function (x) { return Math.round(x).toLocaleString('he-IL') + ' ש״ח'; };
+    var out = function (k, v) { box.querySelector('[data-out=' + k + ']').textContent = v; };
+    function calc() {
+      var price = parseFloat(f('price').value.replace(/[^\d.]/g, '')) || 0;
+      var pct = +f('pct').value, months = +f('months').value;
+      var rate = (+f('rate').value || 0) / 100, cpi = (+f('cpi').value || 0) / 100;
+      f('pctOut').value = pct + '%'; f('monthsOut').value = months;
+      var loan = price * pct / 100;
+      var i = ((1 + rate) * (1 + cpi) - 1) / 12;
+      var alt = i > 0 ? loan * i / (1 - Math.pow(1 + i, -months)) : loan / months;
+      out('loan', fmt(loan)); out('monthly', fmt(loan / months));
+      out('altMonthly', fmt(alt)); out('saving', fmt(alt * months - loan));
+    }
+    box.addEventListener('input', calc);
+    f('price').addEventListener('blur', function () {
+      var v = parseFloat(this.value.replace(/[^\d.]/g, '')) || 0; this.value = v.toLocaleString('he-IL');
+    });
+    calc();
   });
 });

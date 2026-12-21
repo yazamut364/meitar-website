@@ -4,7 +4,8 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { page, esc, breadcrumbHtml, breadcrumbLd, SITE } from "../src/layout.mjs";
+import { page, esc, breadcrumbHtml, breadcrumbLd, SITE, creditHtml } from "../src/layout.mjs";
+import { landReviewBody, financingBody, creditsBody, LAND_REVIEW_FAQ, FINANCING_FAQ } from "../src/pages.mjs";
 import { PROJECTS, homeBody, aboutBody, contactBody, projectsHubBody, projectBody, articleCard, faqItems, faqLd, ctaBand } from "../src/pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,6 +37,9 @@ for (const p of PROJECTS) p.data = JSON.parse(readFileSync(join(SRC, "projects",
 /* ---------- home, about, contact ---------- */
 write("/", page({ path: "/", hero: true, title: "קבוצת מיתר | השקעה בקרקעות פרטיות בטאבו בישראל", description: "קבוצת מיתר משווקת ומלווה השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל, עם מסמכי תכנון, גילוי נאות ובדיקת נאותות משפטית לכל פרויקט.", body: homeBody({ articles, faq }) }), { priority: "1.0" });
 write("/about/", page({ path: "/about/", hero: true, title: "אודות קבוצת מיתר | שיווק וייעוץ נדל״ן", description: "הכירו את קבוצת מיתר: שיווק וליווי השקעות בקרקעות פרטיות בטאבו בישראל, צוות מקצועי עם ליווי משפטי ובדיקת נאותות לכל פרויקט.", body: aboutBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/about/", "אודות"]])] }), { priority: "0.8" });
+write("/land-review/", page({ path: "/land-review/", hero: true, title: "בחינת קרקע והתחייבות למחיר האטרקטיבי ביותר במתחם | קבוצת מיתר", description: "קיבלתם הצעה לקרקע? התייעצו עם קבוצת מיתר על כל קרקע שבחנתם. מיתר מתחייבת למחיר האטרקטיבי ביותר בכל מתחם — שלחו את ההצעה ונציע מחיר אטרקטיבי יותר.", body: landReviewBody(), waText: "שלום, קיבלתי הצעה לקרקע ואשמח שתבחנו אותה", schema: [breadcrumbLd([["/", "דף הבית"], ["/land-review/", "בחינת קרקע"]]), faqLd(LAND_REVIEW_FAQ)] }), { priority: "0.9" });
+write("/financing/", page({ path: "/financing/", hero: true, title: "מימון עד 30% ללא ריבית וללא הצמדה | קבוצת מיתר", description: "קבוצת מיתר מעניקה לכל רוכש מימון של עד 30% ממחיר העסקה: ללא ריבית, ללא הצמדה, ללא בנקים, באישור מיידי ובפריסה של עד 48 תשלומים. בדקו כמה שווה ההטבה.", body: financingBody(), waText: "שלום, אשמח לשמוע על המימון של קבוצת מיתר", schema: [breadcrumbLd([["/", "דף הבית"], ["/financing/", "מימון"]]), faqLd(FINANCING_FAQ)] }), { priority: "0.9" });
+write("/photo-credits/", page({ path: "/photo-credits/", title: "קרדיט צילומים | קבוצת מיתר", description: "קרדיט לצילומים מוויקישיתוף שבהם נעשה שימוש באתר קבוצת מיתר.", body: creditsBody() }), { priority: "0.2" });
 write("/contact/", page({ path: "/contact/", hero: true, title: "צור קשר | קבוצת מיתר", description: "השאירו פרטים לשיחת היכרות עם קבוצת מיתר, התקשרו או שלחו וואטסאפ. משרדינו בגלובל טאוור, דרך רבין 1, פתח תקווה.", body: contactBody(), schema: [breadcrumbLd([["/", "דף הבית"], ["/contact/", "צור קשר"]])] }), { priority: "0.7" });
 
 /* ---------- projects ---------- */
@@ -67,7 +71,7 @@ write("/articles/", page({
   title: "מרכז ידע: מדריכים להשקעה בנדל״ן ובקרקע | קבוצת מיתר",
   description: "מאמרים ומדריכים מקצועיים על השקעה בקרקע, איחוד וחלוקה, תמ״א 70, ותמ״ל, מיסוי ושמאות — מבית קבוצת מיתר.",
   schema: [breadcrumbLd([["/", "דף הבית"], ["/articles/", "מרכז ידע"]]), { "@type": "CollectionPage", name: "מרכז הידע של קבוצת מיתר", url: `${SITE}/articles/`, hasPart: articles.map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE}/articles/${a.slug}/` })) }],
-  body: `<section class="hero page-hero" style="background-image:url('/assets/img/projects/kfar-saba-tzafon/hero-aerial.jpg')">
+  body: `<section class="hero page-hero" style="background-image:url('/assets/img/projects/metro-raanana/raanana-kfar-saba-aerial.jpg')">
   <div class="container">
     ${breadcrumbHtml([["/", "דף הבית"], ["/articles/", "מרכז ידע"]])}
     <span class="eyebrow">Knowledge Center</span>
@@ -111,7 +115,7 @@ for (const a of articles) {
     <h1 style="margin-top:14px">${esc(a.title)}</h1>
   </div>
 </header>
-<div class="article-cover"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}"></div>
+<div class="article-cover"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}">${creditHtml(a.image)}</div>
 <section class="section">
   <div class="container article-layout">
     <article class="prose">

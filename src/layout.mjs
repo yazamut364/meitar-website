@@ -9,12 +9,33 @@ export const waLink = (text = "שלום, הגעתי מהאתר של קבוצת �
 export const WHATSAPP = waLink();
 export const ADDRESS = "דרך רבין 1, גלובל טאוור, קומה 4, פתח תקווה";
 
+export const PRICE_PROMISE = "מתחייבים למחיר האטרקטיבי ביותר בכל מתחם";
+
+// Freely licensed photos (Wikimedia Commons). CC BY-SA requires this credit.
+const C = (author, file, lic) => ({ author, url: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`, lic, licUrl: `https://creativecommons.org/licenses/by-sa/${lic.split(" ").pop()}/` });
+export const IMAGE_CREDITS = {
+  "/assets/img/projects/ness-ziona/ness-ziona-aerial.jpg": { place: "מרכז נס ציונה", ...C("Amos Meron", "Ness Ziona Center Aerial View.jpg", "CC BY-SA 3.0") },
+  "/assets/img/israel/ness-ziona-hills.jpg": { place: "נס ציונה", ...C("Amos Meron", "Ness Ziona Aerial View.jpg", "CC BY-SA 3.0") },
+  "/assets/img/projects/kfar-yona/kfar-yona-aerial.jpg": { place: "כפר יונה", ...C("Eyalasaf", "\"כל הכפר\" - כפר יונה ממבט הרחפן.jpg", "CC BY-SA 4.0") },
+  "/assets/img/projects/kfar-saba-tzafon/kfar-saba-aerial.jpg": { place: "כפר סבא", ...C("deror_avi", "Aerial photographs of Kefar Saba IMG 2017.JPG", "CC BY-SA 3.0") },
+  "/assets/img/projects/metro-raanana/raanana-kfar-saba-aerial.jpg": { place: "רעננה וכפר סבא", ...C("deror_avi", "Aerial photographs of Raanana and kefar Saba IMG 2014.JPG", "CC BY-SA 3.0") },
+  "/assets/img/israel/route-57-kfar-yona.jpg": { place: "כביש 57 וכפר יונה", ...C("אסף שגיא", "WikiAir Flight IL-13-09 016.jpg", "CC BY-SA 3.0") },
+  "/assets/img/israel/pardesiya-fields.jpg": { place: "פרדסיה", ...C("אסף שגיא", "WikiAir Flight IL-13-09 014.jpg", "CC BY-SA 3.0") },
+  "/assets/img/israel/pardesiya-edge.jpg": { place: "פרדסיה", ...C("Oyoyoy", "WikiAir IL-13-02 017.JPG", "CC BY-SA 3.0") },
+};
+export const creditHtml = (img) => {
+  const c = IMAGE_CREDITS[img];
+  return c ? `<p class="photo-credits">צילום: ${c.author}, <a href="${c.url}" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="${c.licUrl}" target="_blank" rel="noopener">${c.lic}</a> (נחתך ועובד).</p>` : "";
+};
+
 export const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const NAV = [
-  ["/about/", "אודות"],
   ["/projects/", "פרויקטים"],
+  ["/about/", "אודות"],
+  ["/land-review/", "בחינת קרקע"],
+  ["/financing/", "מימון"],
   ["/articles/", "מרכז ידע"],
   ["/faq/", "שאלות ותשובות"],
   ["/contact/", "צור קשר"],
@@ -75,13 +96,16 @@ function footer(wa) {
       <div class="footer-brand">
         <img src="/assets/img/logo-light.png" alt="קבוצת מיתר" width="900" height="269" loading="lazy">
         <p>קבוצת מיתר משווקת ומלווה השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל. כל פרויקט שאנו משווקים עובר בדיקת נאותות משפטית.</p>
+        <p class="footer-promise"><a href="/land-review/">${PRICE_PROMISE} ←</a><br><a href="/financing/">מימון עד 30% ממחיר העסקה, ללא ריבית וללא הצמדה ←</a></p>
       </div>
       <div>
         <h4>ניווט</h4>
         <ul>
           <li><a href="/">דף הבית</a></li>
-          <li><a href="/about/">אודות</a></li>
           <li><a href="/projects/">פרויקטים</a></li>
+          <li><a href="/about/">אודות</a></li>
+          <li><a href="/land-review/">בחינת קרקע</a></li>
+          <li><a href="/financing/">מימון</a></li>
           <li><a href="/articles/">מרכז ידע</a></li>
           <li><a href="/faq/">שאלות ותשובות</a></li>
           <li><a href="/contact/">צור קשר</a></li>
@@ -111,7 +135,7 @@ function footer(wa) {
     <p class="footer-disclaimer">המידע באתר הוא מידע כללי בלבד ואינו מהווה הצעה, ייעוץ השקעות, ייעוץ משפטי, ייעוץ מס או חוות דעת שמאית. השקעה בנדל״ן, ובפרט בקרקע בשלבי תכנון, כרוכה בסיכונים; ביצועי עבר ותחזיות אינם מבטיחים תוצאות עתידיות.</p>
     <div class="footer-bottom">
       <span>© קבוצת מיתר ${new Date().getFullYear()}. כל הזכויות שמורות.</span>
-      <nav aria-label="קישורים משפטיים"><a href="/accessibility/">הצהרת נגישות</a><a href="/sitemap.xml">מפת אתר</a></nav>
+      <nav aria-label="קישורים משפטיים"><a href="/accessibility/">הצהרת נגישות</a><a href="/photo-credits/">קרדיט צילומים</a><a href="/sitemap.xml">מפת אתר</a></nav>
     </div>
   </div>
 </footer>

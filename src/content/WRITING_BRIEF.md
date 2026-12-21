@@ -41,7 +41,7 @@ Images available for `image` (pick the most fitting):
 /assets/img/markets/greece.jpg,
 /assets/img/markets/spain.jpg,
 /assets/img/hero-yarkon.webp,
-/assets/img/projects/kfar-saba-tzafon/hero-aerial.jpg,
+/assets/img/israel/route-57-kfar-yona.jpg,
 /assets/img/projects/metropark-petach-tikva/tod-concept-rendering.jpg,
 /assets/img/projects/metropark-petach-tikva/aerial-view-yarkon-park-complex.png
 
