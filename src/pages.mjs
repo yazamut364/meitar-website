@@ -37,10 +37,13 @@ export const ACTIVE_PROJECTS = PROJECTS.filter((p) => p.status !== "completed");
 export const COMPLETED = [
   { slug: "kfar-saba-ben-yehuda-north", city: "כפר סבא" },
   { slug: "metro-raanana", city: "רעננה", name: "מטרו רעננה — תדהר" },
-  { name: "מתחם המייסדים, נס ציונה", city: "נס ציונה", image: "/assets/img/markets/residential.jpg", text: "פרויקט קרקע במתחם המייסדים בנס ציונה." },
-  { name: "כפר יונה", city: "כפר יונה", image: "/assets/img/markets/israel.jpg", text: "פרויקט קרקע בכפר יונה." },
+  { name: "מתחם המייסדים, נס ציונה", city: "נס ציונה", image: "/assets/img/projects/ness-ziona/ness-ziona-aerial.jpg", alt: "מבט אווירי על נס ציונה", text: "פרויקט קרקע במתחם המייסדים בנס ציונה." },
+  { name: "כפר יונה", city: "כפר יונה", image: "/assets/img/projects/kfar-yona/kfar-yona-aerial.jpg", alt: "מבט אווירי על כפר יונה", text: "פרויקט קרקע בכפר יונה." },
   { href: "/projects/horowitz-park-rehovot/", name: "פארק הורוביץ, רחובות", city: "רחובות", image: "/assets/img/markets/rehovot.jpg", text: "אזור תעסוקה ומסחר מתפתח במערב רחובות." },
 ];
+
+// Freely licensed photos (Wikimedia Commons, CC BY-SA): the licence requires this credit.
+const PHOTO_CREDITS = `<p class="photo-credits">קרדיט צילום: נס ציונה — Amos Meron, <a href="https://commons.wikimedia.org/wiki/File:Ness_Ziona_Center_Aerial_View.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; כפר יונה — Eyalasaf, <a href="https://commons.wikimedia.org/wiki/File:%22%D7%9B%D7%9C_%D7%94%D7%9B%D7%A4%D7%A8%22_-_%D7%9B%D7%A4%D7%A8_%D7%99%D7%95%D7%A0%D7%94_%D7%9E%D7%9E%D7%91%D7%98_%D7%94%D7%A8%D7%97%D7%A4%D7%9F.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; כפר סבא ורעננה — deror_avi, <a href="https://commons.wikimedia.org/wiki/Category:Aerial_photographs_of_Kfar_Saba" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. התמונות נחתכו ועובדו.</p>`;
 
 function completedTiles() {
   return COMPLETED.map((c) => {
@@ -51,7 +54,7 @@ function completedTiles() {
     const text = (c.text || p.short) + " השיווק באמצעות קבוצת מיתר הושלם בהצלחה.";
     const tag = href ? "a" : "div";
     return `<${tag} class="project-tile completed"${href ? ` href="${href}"` : ""}>
-    <img src="${image}" alt="${esc(name)}" loading="lazy">
+    <img src="${image}" alt="${esc(c.alt || name)}" loading="lazy">
     <span class="sold-badge">השיווק הושלם בהצלחה</span>
     <div class="meta"><span class="loc">${esc(c.city)}</span><h3>${esc(name)}</h3><p>${esc(text)}</p>${href ? `<span class="more">לעמוד הפרויקט ←</span>` : ""}</div>
   </${tag}>`;
@@ -193,6 +196,7 @@ ${projectTiles}
     <div class="project-grid reveal-stagger">
 ${completedTiles()}
     </div>
+    ${PHOTO_CREDITS}
     <p class="center mt-40"><a class="btn btn-outline" href="/projects/">לכל הפרויקטים ${arrow}</a></p>
   </div>
 </section>
@@ -355,6 +359,7 @@ ${ACTIVE_PROJECTS.map(
     <div class="project-grid reveal-stagger">
 ${completedTiles()}
     </div>
+    ${PHOTO_CREDITS}
     <div class="note mt-40">הפרויקטים מוצגים לצורך היכרות ראשונית. הקרקעות אינן זמינות לבנייה במצבן הנוכחי, והתקדמות התכנון תלויה במוסדות התכנון. לפני כל החלטה מומלץ להיוועץ בעורך דין ובשמאי מטעמכם. רוצים להבין את המונחים? קראו את <a href="/articles/land-investment-guide/">המדריך להשקעה בקרקע</a>.</div>
   </div>
 </section>
@@ -392,6 +397,7 @@ export function projectBody(p, body, related) {
 <div class="legacy project-body">
 ${body}
 </div>
+${d.credit ? `<div class="container"><p class="photo-credits">${d.credit}</p></div>` : ""}
 ${done ? completedNote(d) : `<section class="section section-dark" id="lead">
   <div class="container split" style="align-items:start">
     <div class="reveal">
