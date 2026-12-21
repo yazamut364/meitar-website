@@ -31,3 +31,12 @@ Forms post to `/api/lead` (`api/lead.js`, a Vercel function), which forwards the
 - `CRM_API_KEY` — an intake key (`mk_...`) from the CRM's /intake screen
 
 Until they are set, a form shows the phone number and WhatsApp link instead of confirming.
+
+
+## Lead emails
+
+Every form lead is also emailed to Dror (`LEAD_EMAIL_TO`, default dror@meitargroup.co.il) by `api/lead.js`.
+By default this goes through FormSubmit (formsubmit.co), which needs no key: the first lead sends the
+recipient a one-time "Activate Form" email that must be clicked. To send through Resend instead, set
+`RESEND_API_KEY` and `LEAD_EMAIL_FROM` (an address on a domain verified in Resend) in Vercel.
+A form succeeds when the lead reached the CRM or the email.
