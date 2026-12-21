@@ -74,8 +74,37 @@ function heroBadges() {
   return `<div class="hero-badges">
       <a class="hb hb-legal" href="${LAW_FIRM.url}" target="_blank" rel="noopener">${SCALE_ICON}<span><strong>ליווי משפטי עד המפתח</strong> משרד עורכי הדין ${LAW_FIRM.name}</span></a>
       <a class="hb" href="/land-review/"><span><strong>המחיר האטרקטיבי ביותר</strong> התחייבות בכל מתחם</span></a>
-      <a class="hb" href="/financing/"><span><strong>מימון עד 30%</strong> ללא ריבית וללא הצמדה</span></a>
+      <a class="hb" href="/payment-plan/"><span><strong>פריסה נוחה ל-48 תשלומים</strong> עד 30% מהמחיר, ללא ריבית</span></a>
     </div>`;
+}
+
+/* Mandatory disclosure (consumer protection regulations, land not available for building) */
+export const NOT_BUILDABLE = "הקרקע אינה זמינה לבנייה";
+function disclosureBar() {
+  return `<div class="disclosure-bar" role="note"><div class="container">
+  <strong>${NOT_BUILDABLE}</strong>
+  <span>בהתאם לתקנות הגנת הצרכן, שומה לפי תקן 22 תימסר לעיונכם לפני החתימה.</span>
+</div></div>`;
+}
+
+/* Short lead form for the home page */
+function quickForm() {
+  const opts = ACTIVE_PROJECTS.map((p) => `<option value="${esc(p.data.name)}">${esc(p.data.name)}</option>`).join("");
+  return `<section class="quick-form-band">
+  <div class="container">
+    <div class="qf-text"><span class="eyebrow">Get Details</span><h2>רוצים לשמוע על הפרויקטים?</h2><p>השאירו שם וטלפון, ונחזור אליכם בהקדם.</p></div>
+    <form class="lead-form quick-form" action="/api/lead" method="post" novalidate>
+      <input type="hidden" name="source" value="אתר — טופס מהיר בעמוד הבית">
+      <input type="hidden" name="page" value="">
+      <div class="visually-hidden" aria-hidden="true"><label>אל תמלאו שדה זה<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="visually-hidden" for="qf-name">שם מלא</label><input id="qf-name" type="text" name="name" placeholder="שם מלא" autocomplete="name" required>
+      <label class="visually-hidden" for="qf-phone">טלפון</label><input id="qf-phone" type="tel" name="phone" placeholder="טלפון" autocomplete="tel" inputmode="tel" required>
+      <label class="visually-hidden" for="qf-project">נושא</label><select id="qf-project" name="project"><option value="">במה אתם מתעניינים?</option>${opts}<option value="בחינת קרקע / הצעה מגורם אחר">בחינת הצעה שקיבלתי</option><option value="פריסת תשלומים">פריסת תשלומים נוחה</option></select>
+      <button class="btn btn-gold" type="submit">שליחה</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>`;
 }
 
 /* Legal accompaniment band */
@@ -99,7 +128,7 @@ const PARTNERSHIP_SHORT = "הסכמי שיתוף מהגדולים במתחם —
 export function promiseStrip() {
   return `<div class="promise-strip"><div class="container">
   <a href="/land-review/"><strong>${PRICE_PROMISE}</strong><span>קיבלתם הצעה על קרקע אחרת? שלחו לנו ונציע מחיר אטרקטיבי יותר ←</span></a>
-  <a href="/financing/"><strong>צריך מימון?</strong><span>עד 30% ממחיר העסקה, 0% ריבית, ללא הצמדה, עד 48 תשלומים ←</span></a>
+  <a href="/payment-plan/"><strong>פריסה נוחה?</strong><span>עד 30% ממחיר העסקה ב-48 תשלומים, ללא ריבית וללא הצמדה ←</span></a>
   <a href="${LAW_FIRM.url}" target="_blank" rel="noopener"><strong>ליווי משפטי עד המפתח</strong><span>משרד עורכי הדין ${LAW_FIRM.name}, מומחים בדיני מקרקעין ←</span></a>
 </div></div>`;
 }
@@ -111,7 +140,7 @@ function partnershipBox() {
       <span class="eyebrow">Our Advantage</span>
       <h2>הסכמי שיתוף מהגדולים במתחם — יתרון בעת ההפשרה</h2>
       <p class="lead">לקבוצת מיתר הסכמי שיתוף מהגדולים במתחם. בשלב ההפשרה, כשבעלי הקרקע מתארגנים מול מוסדות התכנון והיזמים, היקף הזכויות המאוגדות הוא יתרון של ממש — והרוכשים דרכנו נהנים ממנו.</p>
-      <div class="btn-row"><a class="btn btn-gold" href="#lead">לפרטים על המתחם ${arrow}</a><a class="btn btn-outline" href="/financing/">צריך מימון?</a></div>
+      <div class="btn-row"><a class="btn btn-gold" href="#lead">לפרטים על המתחם ${arrow}</a><a class="btn btn-outline" href="/payment-plan/">פריסת תשלומים נוחה</a></div>
     </div>
   </div>
 </section>`;
@@ -191,6 +220,7 @@ export function homeBody({ articles, faq }) {
       <span class="loc">${esc(p.city)}</span>
       <h3>${esc(p.data.name)}</h3>
       <p>${esc(p.short)}</p>${p.partnership ? `\n      <p class="tile-flag">${PARTNERSHIP_SHORT}</p>` : ""}
+      <p class="tile-disclosure">${NOT_BUILDABLE}</p>
       <span class="more">לעמוד הפרויקט ←</span>
     </div>
   </a>`,
@@ -204,9 +234,10 @@ export function homeBody({ articles, faq }) {
     <p>קרקעות פרטיות בטאבו באזורי ביקוש במרכז הארץ — עם מסמכי תכנון פתוחים, גילוי נאות ובדיקת נאותות משפטית לכל פרויקט.</p>
     <div class="btn-row">
       <a class="btn btn-gold" href="/projects/">לפרויקטים שלנו ${arrow}</a>
-      <a class="btn btn-ghost" href="/financing/">מימון עד 30% ללא ריבית</a>
+      <a class="btn btn-ghost" href="/payment-plan/">פריסה נוחה ללא ריבית</a>
     </div>
     ${heroBadges()}
+    <p class="hero-disclosure">הקרקעות המשווקות אינן זמינות לבנייה</p>
   </div>
   <span class="hero-scroll" aria-hidden="true"></span>
 </section>
@@ -214,11 +245,13 @@ export function homeBody({ articles, faq }) {
 <section class="trust-strip" aria-label="למה קבוצת מיתר">
   <div class="container reveal-stagger">
     <a class="trust-item" href="/land-review/"><div class="k">המחיר האטרקטיבי ביותר</div><div class="v">התחייבות למחיר האטרקטיבי ביותר בכל מתחם</div></a>
-    <a class="trust-item" href="/financing/"><div class="k">מימון עד 30%</div><div class="v">ללא ריבית, ללא הצמדה, עד 48 תשלומים</div></a>
+    <a class="trust-item" href="/payment-plan/"><div class="k">פריסה נוחה</div><div class="v">עד 30% מהמחיר ב-48 תשלומים, ללא ריבית וללא הצמדה</div></a>
     <a class="trust-item" href="${LAW_FIRM.url}" target="_blank" rel="noopener"><div class="k">ליווי משפטי עד המפתח</div><div class="v">משרד עורכי הדין ${LAW_FIRM.name}</div></a>
     <div class="trust-item"><div class="k">קרקע פרטית בטאבו</div><div class="v">קרקע רשומה באזורי ביקוש, עם מסמכים פתוחים לבדיקה</div></div>
   </div>
 </section>
+
+${quickForm()}
 
 ${legalBand()}
 
@@ -271,10 +304,10 @@ ${completedTiles()}
         <p>קיבלתם הצעה על קרקע במתחם שבו אנו פועלים? שלחו אותה לדרור — ונציע לכם מחיר אטרקטיבי יותר. אפשר גם להתייעץ איתנו על כל קרקע שבחנתם בעבר או שאתם בוחנים עכשיו.</p>
         <span class="more">לבחינת קרקע ←</span>
       </a>
-      <a class="benefit" href="/financing/">
-        <span class="big">30%<small> מימון</small></span>
-        <h3>0% ריבית · ללא הצמדה · עד 48 תשלומים</h3>
-        <p>קבוצת מיתר מעניקה לכל רוכש מימון של עד 30% ממחיר העסקה — מימון עצמאי, ללא בנקים וללא גורם נוסף, ובאישור מיידי.</p>
+      <a class="benefit" href="/payment-plan/">
+        <span class="big">48<small> תשלומים</small></span>
+        <h3>עד 30% מהמחיר · 0% ריבית · ללא הצמדה</h3>
+        <p>קבוצת מיתר מאפשרת לכל רוכש לפרוס עד 30% ממחיר העסקה ל-48 תשלומים נוחים — ישירות מול מיתר, ללא בנקים וללא גורם נוסף, ובאישור מיידי.</p>
         <span class="more">כמה שווה ההטבה? ←</span>
       </a>
       <a class="benefit" href="${LAW_FIRM.url}" target="_blank" rel="noopener">
@@ -436,7 +469,7 @@ ${legalBand()}
 ${ACTIVE_PROJECTS.map(
   (p) => `<a class="project-tile" href="/projects/${p.slug}/">
     <img src="${p.data.image}" alt="${esc(p.data.imageAlt)}" loading="lazy">
-    <div class="meta"><span class="loc">${esc(p.city)}</span><h3>${esc(p.data.name)}</h3><p>${esc(p.short)}</p>${p.partnership ? `<p class="tile-flag">${PARTNERSHIP_SHORT}</p>` : ""}<span class="more">לעמוד הפרויקט ←</span></div>
+    <div class="meta"><span class="loc">${esc(p.city)}</span><h3>${esc(p.data.name)}</h3><p>${esc(p.short)}</p>${p.partnership ? `<p class="tile-flag">${PARTNERSHIP_SHORT}</p>` : ""}<p class="tile-disclosure">${NOT_BUILDABLE}</p><span class="more">לעמוד הפרויקט ←</span></div>
   </a>`,
 ).join("\n")}
     </div>
@@ -480,9 +513,10 @@ export function projectBody(p, body, related) {
     <h1>${esc(d.name)}</h1>
     <p>${esc(d.sub)}</p>
     <div class="pills">${pills.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}</div>
-    ${done ? "" : `<div class="btn-row hero-actions"><a class="btn btn-gold" href="#lead">לקבלת פרטים ${arrow}</a><a class="btn btn-ghost btn-finance" href="/financing/">צריך מימון?</a></div>${heroBadges()}`}
+    ${done ? "" : `<div class="btn-row hero-actions"><a class="btn btn-gold" href="#lead">לקבלת פרטים ${arrow}</a><a class="btn btn-ghost btn-finance" href="/payment-plan/">פריסת תשלומים נוחה</a></div>${heroBadges()}`}
   </div>
 </section>
+${disclosureBar()}
 <div class="project-ref"><div class="container">${esc(d.ref)}</div></div>
 ${done ? "" : promiseStrip()}
 ${done ? "" : legalBand()}
@@ -503,7 +537,7 @@ ${done ? completedNote(d) : `<section class="section section-dark" id="lead">
         <a class="btn btn-whatsapp" href="${waLink(`שלום, אשמח לקבל פרטים על ${d.name}`)}" target="_blank" rel="noopener">וואטסאפ: <span dir="ltr">${WHATSAPP_NUMBER}</span></a>
         <a class="btn btn-ghost" href="tel:${PHONE_INTL}">התקשרו: <span dir="ltr">${PHONE}</span></a>
       </div>
-      <a class="finance-cta" href="/financing/"><strong>צריך מימון?</strong> עד 30% ממחיר העסקה, ללא ריבית וללא הצמדה ←</a>
+      <a class="finance-cta" href="/payment-plan/"><strong>רוצים פריסה נוחה?</strong> עד 30% ממחיר העסקה ב-48 תשלומים, ללא ריבית וללא הצמדה ←</a>
     </div>
     <div class="reveal">${leadForm({ project: d.name, source: "אתר — עמוד פרויקט", compact: true })}</div>
   </div>
@@ -543,7 +577,7 @@ export function landReviewBody() {
       <span class="eyebrow both">Our Commitment</span>
       <h2>${PRICE_PROMISE}</h2>
       <p class="lead">זו לא סיסמה. קיבלתם הצעה על קרקע במתחם שבו קבוצת מיתר פועלת? שלחו אותה לדרור — ואנחנו מתחייבים להציע לכם מחיר אטרקטיבי יותר.</p>
-      <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#review-form">שלחו את ההצעה ${arrow}</a><a class="btn btn-outline" href="/financing/">ומה עם מימון?</a></div>
+      <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#review-form">שלחו את ההצעה ${arrow}</a><a class="btn btn-outline" href="/payment-plan/">ומה עם פריסת תשלומים?</a></div>
     </div>
   </div>
 </section>
@@ -625,30 +659,30 @@ export function landReviewBody() {
 ${ctaBand({ title: "יש לכם הצעה ביד? בואו נדבר", text: `${PRICE_PROMISE}. שלחו לנו את ההצעה — ונחזור אליכם עם התמונה המלאה.` })}`;
 }
 
-/* ---------------- Financing (מימון) ---------------- */
+/* ---------------- Payment plan (פריסת תשלומים) ---------------- */
 export const FINANCING_FAQ = [
-  { q: "מה גובה המימון שקבוצת מיתר מעניקה?", a: "קבוצת מיתר מעניקה לכל רוכש מימון של עד 30% ממחיר העסקה. את יתרת המחיר משלמים במועדים שנקבעים בהסכם הרכישה." },
-  { q: "האם יש ריבית או הצמדה על המימון?", a: "לא. המימון ניתן ללא ריבית וללא הצמדה למדד — אתם מחזירים בדיוק את הסכום שקיבלתם, בפריסה של עד 48 תשלומים." },
-  { q: "האם צריך אישור מהבנק?", a: "לא. זהו מימון עצמאי של קבוצת מיתר, ללא מעורבות בנקים או כל גורם אחר, ובאישור מיידי." },
-  { q: "כמה שווה ההטבה בפועל?", a: "שווי ההטבה הוא הריבית וההצמדה שהייתם משלמים על הלוואה רגילה באותו סכום ולאותה תקופה. למשל, בקרקע של 250,000 ש״ח, מיתר מממנת 75,000 ש״ח שמוחזרים ב-48 תשלומים של כ-1,563 ש״ח — בדיוק 75,000 ש״ח. אותה הלוואה בבנק, בריבית שנתית של 6% ובהצמדה של 2.5% לשנה, הייתה עולה כ-89,000 ש״ח. כלומר כ-14,000 ש״ח שנשארים אצלכם בכיס. המספרים להמחשה בלבד; את החישוב לעסקה שלכם אפשר לעשות במחשבון בעמוד המימון." },
-  { q: "האם המימון ניתן בכל הפרויקטים?", a: "המימון ניתן לרוכשים בפרויקטים שקבוצת מיתר משווקת, בכפוף להסכם הרכישה ולתנאיו. נשמח לפרט בשיחה." },
+  { q: "איזה חלק מהמחיר אפשר לפרוס?", a: "קבוצת מיתר מאפשרת לכל רוכש לפרוס עד 30% ממחיר העסקה ל-48 תשלומים. את יתרת המחיר משלמים במועדים שנקבעים בהסכם הרכישה." },
+  { q: "האם יש ריבית או הצמדה על הפריסה?", a: "לא. הפריסה היא ללא ריבית וללא הצמדה למדד — אתם משלמים בדיוק את הסכום שנפרס, בעד 48 תשלומים." },
+  { q: "האם צריך אישור מהבנק?", a: "לא. הפריסה נעשית ישירות מול קבוצת מיתר, ללא מעורבות בנקים או כל גורם אחר, ובאישור מיידי." },
+  { q: "כמה שווה ההטבה בפועל?", a: "שווי ההטבה הוא הריבית וההצמדה שהייתם משלמים על הלוואה רגילה באותו סכום ולאותה תקופה. למשל, בקרקע של 250,000 ש״ח אפשר לפרוס 75,000 ש״ח ל-48 תשלומים של כ-1,563 ש״ח — בדיוק 75,000 ש״ח. אותה הלוואה בבנק, בריבית שנתית של 6% ובהצמדה של 2.5% לשנה, הייתה עולה כ-89,000 ש״ח. כלומר כ-14,000 ש״ח שנשארים אצלכם בכיס. המספרים להמחשה בלבד; את החישוב לעסקה שלכם אפשר לעשות במחשבון בעמוד פריסת התשלומים." },
+  { q: "האם הפריסה אפשרית בכל הפרויקטים?", a: "הפריסה ניתנת לרוכשים בפרויקטים שקבוצת מיתר משווקת, בכפוף להסכם הרכישה ולתנאיו. נשמח לפרט בשיחה." },
 ];
 
 export function financingBody() {
   return `<section class="hero page-hero finance-hero" style="background-image:url('/assets/img/projects/metropark-petach-tikva/aerial-view-yarkon-park-complex.png')">
   <div class="container">
-    ${breadcrumbHtml([["/", "דף הבית"], ["/financing/", "מימון"]])}
-    <span class="eyebrow">Meitar Financing</span>
-    <h1>עד 30% מימון. 0% ריבית. 0% הצמדה.</h1>
-    <p>קבוצת מיתר מעניקה לכל רוכש מימון של עד 30% ממחיר העסקה — מימון עצמאי, ללא בנקים וללא שום גורם נוסף, באישור מיידי ובפריסה נוחה של עד 48 תשלומים.</p>
-    <div class="btn-row hero-actions"><a class="btn btn-gold" href="#calc">כמה זה שווה לי? ${arrow}</a><a class="btn btn-ghost" href="#finance-form">אני רוצה מימון</a></div>
+    ${breadcrumbHtml([["/", "דף הבית"], ["/payment-plan/", "פריסת תשלומים"]])}
+    <span class="eyebrow">Payment Plan</span>
+    <h1>פריסה נוחה ל-48 תשלומים. 0% ריבית. 0% הצמדה.</h1>
+    <p>קבוצת מיתר מאפשרת לכל רוכש לפרוס עד 30% ממחיר העסקה ל-48 תשלומים נוחים — ישירות מול מיתר, ללא בנקים וללא שום גורם נוסף, ובאישור מיידי.</p>
+    <div class="btn-row hero-actions"><a class="btn btn-gold" href="#calc">כמה זה שווה לי? ${arrow}</a><a class="btn btn-ghost" href="#finance-form">אני רוצה פריסה נוחה</a></div>
     ${heroBadges()}
   </div>
 </section>
 
 <section class="finance-figures">
   <div class="container reveal-stagger">
-    <div class="fig"><span class="n">30%</span><span class="l">ממחיר העסקה במימון</span></div>
+    <div class="fig"><span class="n">30%</span><span class="l">מהמחיר בפריסה</span></div>
     <div class="fig"><span class="n">0%</span><span class="l">ריבית</span></div>
     <div class="fig"><span class="n">0%</span><span class="l">הצמדה למדד</span></div>
     <div class="fig"><span class="n">48</span><span class="l">תשלומים נוחים</span></div>
@@ -665,7 +699,7 @@ export function financingBody() {
       <ul class="check-list">
         <li><strong>ללא ריבית</strong> — מחזירים בדיוק את מה שקיבלתם.</li>
         <li><strong>ללא הצמדה</strong> — גם אם המדד עולה, התשלום שלכם לא משתנה.</li>
-        <li><strong>ללא בנקים וללא אף גורם</strong> — מימון עצמאי של קבוצת מיתר.</li>
+        <li><strong>ללא בנקים וללא אף גורם</strong> — ישירות מול קבוצת מיתר.</li>
         <li><strong>אישור מיידי</strong> — בלי תהליך חיתום ובלי המתנה.</li>
         <li><strong>עד 48 תשלומים</strong> — פריסה נוחה שמשאירה לכם נזילות.</li>
       </ul>
@@ -674,9 +708,9 @@ export function financingBody() {
       <span class="eyebrow">Real Example</span>
       <h3>קניתם קרקע ב-250,000 ש״ח</h3>
       <dl>
-        <div><dt>מיתר מממנת (30%)</dt><dd>75,000 ש״ח</dd></div>
-        <div><dt>אתם מחזירים לנו בחודש (48 תשלומים)</dt><dd>כ-1,563 ש״ח</dd></div>
-        <div><dt>סה״כ תחזירו לנו</dt><dd>75,000 ש״ח בדיוק</dd></div>
+        <div><dt>בפריסה (30%)</dt><dd>75,000 ש״ח</dd></div>
+        <div><dt>תשלום חודשי (48 תשלומים)</dt><dd>כ-1,563 ש״ח</dd></div>
+        <div><dt>סה״כ תשלמו</dt><dd>75,000 ש״ח בדיוק</dd></div>
         <div><dt>אותה הלוואה בבנק — תשלום חודשי*</dt><dd>כ-1,854 ש״ח</dd></div>
         <div><dt>אותה הלוואה בבנק — סה״כ החזר*</dt><dd>כ-89,000 ש״ח</dd></div>
         <div class="total"><dt>נשאר אצלכם בכיס</dt><dd>כ-14,000 ש״ח</dd></div>
@@ -691,12 +725,12 @@ export function financingBody() {
     <div class="section-head center reveal">
       <span class="eyebrow both">Benefit Calculator</span>
       <h2>כמה שווה ההטבה בעסקה שלכם?</h2>
-      <p>הזינו את מחיר העסקה וראו כמה הייתם משלמים על אותו מימון במקום אחר.</p>
+      <p>הזינו את מחיר העסקה וראו כמה הייתם משלמים על אותו סכום בהלוואה רגילה.</p>
     </div>
     <div class="calc reveal" data-finance-calc>
       <div class="calc-inputs">
         <label>מחיר העסקה (ש״ח)<input type="text" inputmode="numeric" name="price" value="250,000"></label>
-        <label>שיעור המימון: <output name="pctOut">30%</output><input type="range" name="pct" min="5" max="30" step="1" value="30"></label>
+        <label>החלק בפריסה: <output name="pctOut">30%</output><input type="range" name="pct" min="5" max="30" step="1" value="30"></label>
         <label>מספר תשלומים: <output name="monthsOut">48</output><input type="range" name="months" min="6" max="48" step="6" value="48"></label>
         <details class="calc-adv"><summary>הנחות להשוואה</summary>
           <label>ריבית שנתית בהלוואה רגילה (%)<input type="number" name="rate" value="6" min="0" max="20" step="0.25"></label>
@@ -704,7 +738,7 @@ export function financingBody() {
         </details>
       </div>
       <div class="calc-results" aria-live="polite">
-        <div><span class="k">סכום המימון</span><span class="v" data-out="loan">75,000 ש״ח</span></div>
+        <div><span class="k">הסכום בפריסה</span><span class="v" data-out="loan">75,000 ש״ח</span></div>
         <div><span class="k">תשלום חודשי אצלנו</span><span class="v" data-out="monthly">1,563 ש״ח</span></div>
         <div><span class="k">תשלום חודשי בהלוואה רגילה</span><span class="v" data-out="altMonthly">—</span></div>
         <div class="save"><span class="k">שווי ההטבה — החיסכון שלכם</span><span class="v" data-out="saving">—</span></div>
@@ -718,7 +752,7 @@ export function financingBody() {
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow both">How It Works</span>
-      <h2>מימון בשלושה צעדים</h2>
+      <h2>פריסה נוחה בשלושה צעדים</h2>
     </div>
     <div class="steps three reveal-stagger">
       <div class="step"><span class="dot">1</span><h3>בוחרים קרקע</h3><p>באחד הפרויקטים שקבוצת מיתר משווקת — במחיר האטרקטיבי ביותר במתחם.</p></div>
@@ -732,20 +766,20 @@ export function financingBody() {
 <section class="section section-alt" id="finance-form">
   <div class="container split" style="align-items:start">
     <div class="reveal">
-      <span class="eyebrow">Get Financing</span>
-      <h2>רוצים לשמוע על המימון?</h2>
+      <span class="eyebrow">Payment Plan</span>
+      <h2>רוצים לשמוע על הפריסה?</h2>
       <p>השאירו פרטים ונחזור אליכם עם כל התנאים — ועם הפרויקטים שבהם תוכלו ליהנות מההטבה.</p>
-      <div class="btn-row" style="margin-top:20px"><a class="btn btn-whatsapp" href="${waLink("שלום, אשמח לשמוע על המימון של קבוצת מיתר (עד 30% ללא ריבית)")}" target="_blank" rel="noopener">וואטסאפ: <span dir="ltr">${WHATSAPP_NUMBER}</span></a></div>
+      <div class="btn-row" style="margin-top:20px"><a class="btn btn-whatsapp" href="${waLink("שלום, אשמח לשמוע על פריסת התשלומים של קבוצת מיתר (48 תשלומים ללא ריבית)")}" target="_blank" rel="noopener">וואטסאפ: <span dir="ltr">${WHATSAPP_NUMBER}</span></a></div>
     </div>
-    <div class="reveal">${leadForm({ source: "אתר — מימון", project: "מימון עד 30%", idp: "-fin", message: "באיזה פרויקט אתם מתעניינים?" })}</div>
+    <div class="reveal">${leadForm({ source: "אתר — פריסת תשלומים", project: "פריסת תשלומים", idp: "-fin", message: "באיזה פרויקט אתם מתעניינים?" })}</div>
   </div>
 </section>
 
 <section class="section">
   <div class="container narrow">
-    <div class="section-head center reveal"><span class="eyebrow both">FAQ</span><h2>שאלות על המימון</h2></div>
+    <div class="section-head center reveal"><span class="eyebrow both">FAQ</span><h2>שאלות על פריסת התשלומים</h2></div>
     <div class="reveal">${faqItems(FINANCING_FAQ)}</div>
-    <div class="note mt-40">המימון ניתן על ידי קבוצת מיתר לרוכשים בפרויקטים שהיא משווקת, בכפוף להסכם הרכישה ולתנאיו. הדוגמאות והחישובים בעמוד זה הם להמחשה בלבד ואינם מהווים הצעה, ייעוץ פיננסי או ייעוץ השקעות.</div>
+    <div class="note mt-40">פריסת התשלומים ניתנת על ידי קבוצת מיתר לרוכשים בפרויקטים שהיא משווקת, בכפוף להסכם הרכישה ולתנאיו. הדוגמאות והחישובים בעמוד זה הם להמחשה בלבד ואינם מהווים הצעה, ייעוץ פיננסי או ייעוץ השקעות.</div>
   </div>
 </section>`;
 }

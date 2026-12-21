@@ -1,3 +1,25 @@
+// Measurement helper: pushes to dataLayer (GTM), GA4 and the Meta Pixel when present.
+function track(name, params) {
+  params = params || {};
+  try {
+    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params));
+    if (window.gtag && !window.google_tag_manager) window.gtag('event', name, params);
+    if (window.fbq) {
+      if (name === 'lead_submit') window.fbq('track', 'Lead', params);
+      else if (name === 'whatsapp_click' || name === 'phone_click') window.fbq('track', 'Contact', params);
+      else window.fbq('trackCustom', name, params);
+    }
+  } catch (e) {}
+}
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var h = a.getAttribute('href');
+  if (/wa\.me|whatsapp/.test(h)) track('whatsapp_click', { page: location.pathname });
+  else if (h.indexOf('tel:') === 0) track('phone_click', { page: location.pathname });
+  else if (h.indexOf('mailto:') === 0) track('email_click', { page: location.pathname });
+});
+
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.body;
 
@@ -107,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
           if (pageField) pageField.value = location.pathname;
           status.textContent = 'תודה, הפרטים התקבלו. נחזור אליכם בהקדם.';
           status.classList.add('ok');
-          if (window.dataLayer) window.dataLayer.push({ event: 'lead_submit' });
+          track('lead_submit', { form_source: data.source || '', page: location.pathname });
         })
         .catch(function () {
           if (form.dataset.mailto) {
@@ -140,7 +162,8 @@ document.addEventListener('DOMContentLoaded', function () {
       out('loan', fmt(loan)); out('monthly', fmt(loan / months));
       out('altMonthly', fmt(alt)); out('saving', fmt(alt * months - loan));
     }
-    box.addEventListener('input', calc);
+    var used = false;
+    box.addEventListener('input', function () { calc(); if (!used) { used = true; track('calculator_use', { page: location.pathname }); } });
     f('price').addEventListener('blur', function () {
       var v = parseFloat(this.value.replace(/[^\d.]/g, '')) || 0; this.value = v.toLocaleString('he-IL');
     });

@@ -6,6 +6,21 @@ const v = (f) => createHash("md5").update(readFileSync(new URL(f.slice(1), ROOT)
 const asset = (f) => `${f}?v=${v(f)}`;
 // Shared page shell: <head>, header, footer. Every generated page goes through page().
 export const SITE = "https://www.meitargroup.co.il";
+// Measurement: fill an ID (or set the env var at build time) to switch the tag on. Empty = no tracking code on the site.
+export const ANALYTICS = {
+  gtm: process.env.GTM_ID || "",        // e.g. GTM-XXXXXXX
+  ga4: process.env.GA4_ID || "",        // e.g. G-XXXXXXXXXX
+  metaPixel: process.env.META_PIXEL_ID || "", // e.g. 1234567890
+};
+function analyticsHead() {
+  const { gtm, ga4, metaPixel } = ANALYTICS;
+  let h = "<script>window.dataLayer=window.dataLayer||[];</script>\n";
+  if (gtm) h += `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>\n`;
+  if (ga4) h += `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga4}"></script>\n<script>function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4}');</script>\n`;
+  if (metaPixel) h += `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixel}');fbq('track','PageView');</script>\n`;
+  return h;
+}
+
 export const PHONE = "052-235-3744";
 export const PHONE_INTL = "+972522353744";
 export const EMAIL = "dror@meitargroup.co.il";
@@ -42,7 +57,7 @@ const NAV = [
   ["/projects/", "פרויקטים"],
   ["/about/", "אודות"],
   ["/land-review/", "בחינת קרקע"],
-  ["/financing/", "מימון"],
+  ["/payment-plan/", "פריסת תשלומים"],
   ["/articles/", "מרכז ידע"],
   ["/faq/", "שאלות ותשובות"],
   ["/contact/", "צור קשר"],
@@ -103,7 +118,7 @@ function footer(wa) {
       <div class="footer-brand">
         <img src="/assets/img/logo-light.png" alt="קבוצת מיתר" width="900" height="269" loading="lazy">
         <p>קבוצת מיתר משווקת ומלווה השקעות בקרקעות פרטיות בטאבו באזורי ביקוש בישראל. כל פרויקט שאנו משווקים עובר בדיקת נאותות משפטית.</p>
-        <p class="footer-promise"><a href="/land-review/">${PRICE_PROMISE} ←</a><br><a href="/financing/">מימון עד 30% ממחיר העסקה, ללא ריבית וללא הצמדה ←</a><br><a href="${LAW_FIRM.url}" target="_blank" rel="noopener">ליווי משפטי עד המפתח — ${LAW_FIRM.name} ←</a></p>
+        <p class="footer-promise"><a href="/land-review/">${PRICE_PROMISE} ←</a><br><a href="/payment-plan/">פריסה נוחה ל-48 תשלומים, ללא ריבית וללא הצמדה ←</a><br><a href="${LAW_FIRM.url}" target="_blank" rel="noopener">ליווי משפטי עד המפתח — ${LAW_FIRM.name} ←</a></p>
       </div>
       <div>
         <h4>ניווט</h4>
@@ -112,7 +127,7 @@ function footer(wa) {
           <li><a href="/projects/">פרויקטים</a></li>
           <li><a href="/about/">אודות</a></li>
           <li><a href="/land-review/">בחינת קרקע</a></li>
-          <li><a href="/financing/">מימון</a></li>
+          <li><a href="/payment-plan/">פריסת תשלומים</a></li>
           <li><a href="/articles/">מרכז ידע</a></li>
           <li><a href="/faq/">שאלות ותשובות</a></li>
           <li><a href="/contact/">צור קשר</a></li>
@@ -192,7 +207,7 @@ export function page(opts) {
 <link rel="stylesheet" href="${asset("/assets/css/style.css")}">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('meitar-a11y')||'{}');var c=document.documentElement.classList;var map={contrast:'a11y-high-contrast',grayscale:'a11y-grayscale',links:'a11y-highlight-links',font:'a11y-readable-font',spacing:'a11y-text-spacing',stop:'a11y-stop-animations',cursor:'a11y-big-cursor',guide:'a11y-reading-guide'};for(var k in map){if(s[k])c.add(map[k]);}if(s.size)document.documentElement.style.fontSize=s.size+'%';}catch(e){}})();</script>
-${extraHead}</head>
+${analyticsHead()}${extraHead}</head>
 <body${classes ? ` class="${classes}"` : ""}>
 ${header(path)}
 <main id="main">

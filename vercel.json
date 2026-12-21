@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/financing/",
+      "destination": "/payment-plan/",
+      "permanent": true
+    },
+    {
+      "source": "/financing",
+      "destination": "/payment-plan/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

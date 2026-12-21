@@ -882,3 +882,26 @@ a.trust-item .k::after { content: " ←"; font-size: 16px; opacity: .7; }
 .project-body .timeline-step h3, .project-body .listing-card h3 { margin: 4px 0 6px; font-size: 21px; }
 .project-body .timeline-step p { margin: 0; font-size: 16px; }
 .project-body .timeline-step .status { font-size: 13px; }
+
+/* Mandatory disclosure */
+.disclosure-bar { background: #fff; border-bottom: 2px solid var(--gold); }
+.disclosure-bar .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-top: 20px; padding-bottom: 20px; }
+.disclosure-bar strong { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; color: var(--ink); }
+.disclosure-bar span { font-size: 16px; color: var(--text-muted); }
+.hero-disclosure { margin-top: 18px !important; font-size: 18px !important; font-weight: 700; color: #fff !important; }
+.project-tile .tile-disclosure { display: block; margin-top: 8px !important; font-size: 15px !important; font-weight: 700; color: #fff !important; }
+
+/* Quick form on home page */
+.quick-form-band { background: #FBF8F1; border-bottom: 1px solid var(--gold-soft); }
+.quick-form-band .container { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 30px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+.qf-text .eyebrow { margin-bottom: 6px; }
+.qf-text h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 4px; }
+.qf-text p { margin: 0; color: var(--text-muted); }
+.quick-form { display: grid; grid-template-columns: 1fr 1fr 1.2fr auto; gap: 12px; align-items: center; }
+.quick-form input, .quick-form select { width: 100%; padding: 15px 16px; font-size: 16px; font-family: var(--sans); border: 1px solid var(--gold-soft); background: #fff; color: var(--ink); }
+.quick-form .form-status { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 960px) {
+  .quick-form-band .container { grid-template-columns: 1fr; }
+  .quick-form { grid-template-columns: 1fr 1fr; }
+  .quick-form select, .quick-form button { grid-column: span 2; }
+}
