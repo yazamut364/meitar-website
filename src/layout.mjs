@@ -121,7 +121,7 @@ function footer(wa) {
         <p class="footer-promise"><a href="/land-review/">${PRICE_PROMISE} ←</a><br><a href="/payment-plan/">פריסה נוחה ל-48 תשלומים, ללא ריבית וללא הצמדה ←</a><br><a href="${LAW_FIRM.url}" target="_blank" rel="noopener">ליווי משפטי עד המפתח — ${LAW_FIRM.name} ←</a></p>
       </div>
       <div>
-        <h4>ניווט</h4>
+        <h2 class="footer-h">ניווט</h2>
         <ul>
           <li><a href="/">דף הבית</a></li>
           <li><a href="/projects/">פרויקטים</a></li>
@@ -134,7 +134,7 @@ function footer(wa) {
         </ul>
       </div>
       <div>
-        <h4>מרכז ידע</h4>
+        <h2 class="footer-h">מרכז ידע</h2>
         <ul>
           <li><a href="/articles/land-investment-guide/">מדריך להשקעה בקרקע</a></li>
           <li><a href="/articles/reparcellation-ichud-vechaluka/">מהו איחוד וחלוקה</a></li>
@@ -145,7 +145,7 @@ function footer(wa) {
         </ul>
       </div>
       <div>
-        <h4>יצירת קשר</h4>
+        <h2 class="footer-h">יצירת קשר</h2>
         <ul>
           <li><a href="tel:${PHONE_INTL}" dir="ltr">${PHONE}</a></li>
           <li><a href="${WHATSAPP}" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a></li>
@@ -203,7 +203,8 @@ export function page(opts) {
 <meta name="twitter:image" content="${ogImage}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="${asset("/assets/css/style.css")}">
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('meitar-a11y')||'{}');var c=document.documentElement.classList;var map={contrast:'a11y-high-contrast',grayscale:'a11y-grayscale',links:'a11y-highlight-links',font:'a11y-readable-font',spacing:'a11y-text-spacing',stop:'a11y-stop-animations',cursor:'a11y-big-cursor',guide:'a11y-reading-guide'};for(var k in map){if(s[k])c.add(map[k]);}if(s.size)document.documentElement.style.fontSize=s.size+'%';}catch(e){}})();</script>

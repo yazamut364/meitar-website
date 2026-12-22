@@ -88,17 +88,16 @@
   }
 
   function buildWidget() {
-    // Skip-to-content link
-    var skip = document.createElement('a');
-    skip.href = '#main-content';
-    skip.className = 'skip-link';
-    skip.textContent = 'דלג לתוכן הראשי';
-    document.body.insertBefore(skip, document.body.firstChild);
-
-    if (!document.getElementById('main-content')) {
-      var firstSection = document.querySelector('header + section');
-      if (firstSection) {
-        firstSection.id = 'main-content';
+    // Skip-to-content link: the layout already renders one (to #main); add one only on pages without it
+    if (!document.querySelector('.skip-link')) {
+      var target = document.getElementById('main') || document.querySelector('main') || document.querySelector('header + section');
+      if (target) {
+        if (!target.id) target.id = 'main';
+        var skip = document.createElement('a');
+        skip.href = '#' + target.id;
+        skip.className = 'skip-link';
+        skip.textContent = 'דלג לתוכן הראשי';
+        document.body.insertBefore(skip, document.body.firstChild);
       }
     }
 

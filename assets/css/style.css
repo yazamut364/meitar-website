@@ -368,7 +368,7 @@ textarea { min-height: 130px; resize: vertical; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 50px; padding-bottom: 70px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .footer-brand img { height: 50px; width: auto; margin-bottom: 24px; }
 .footer-brand p { font-size: 15.5px; line-height: 1.8; max-width: 340px; color: #A9B3C2; }
-.site-footer h4 { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--gold-2); margin-bottom: 22px; }
+.site-footer h4, .site-footer .footer-h { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--gold-2); margin-bottom: 22px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 26px 0 30px; font-size: 14px; color: #7D889A; }
 .footer-bottom nav { display: flex; gap: 22px; flex-wrap: wrap; }
@@ -817,7 +817,7 @@ a.trust-item .k::after { content: " ←"; font-size: 16px; opacity: .7; }
 
 /* Hebrew labels: no letter-spacing (it splits Hebrew words apart) */
 .project-tile .loc, .project-tile .more, .pill, .listing-card .status, .timeline-step .status, .article-meta .cat,
-.article-card .cat, .team-card .role, .contact-list .k, .site-footer h4, .disclosure-title, .sold-badge { letter-spacing: 0; }
+.article-card .cat, .team-card .role, .contact-list .k, .site-footer h4, .site-footer .footer-h, .disclosure-title, .sold-badge { letter-spacing: 0; }
 @media (max-width: 640px) { .eyebrow { letter-spacing: .05em; } }
 
 .promise-strip .container { grid-template-columns: repeat(3, 1fr); }
@@ -956,3 +956,12 @@ a.trust-item .k::after { content: " ←"; font-size: 16px; opacity: .7; }
   .site-header, .has-hero.scrolled .site-header { background: #fff; }
   html:has(.main-nav.open) .site-header { background: var(--ink); }
 }
+
+/* Contrast (WCAG AA) for small gold text on light backgrounds */
+.breadcrumb a, .article-meta .cat, .article-card .cat, .quick-form-band .eyebrow { color: #85662F; }
+.hero .breadcrumb a { color: rgba(255,255,255,.85); }
+.breadcrumb a { text-decoration: underline; text-decoration-color: rgba(133,102,47,.35); text-underline-offset: 3px; }
+.photo-credits { color: #6B655A; }
+
+/* Show the hero headline immediately (it is the largest element on the home page) */
+.hero-full .hero-anim > h1 { animation: none; opacity: 1; transform: none; }

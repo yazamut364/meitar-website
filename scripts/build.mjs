@@ -14,10 +14,37 @@ const SRC = join(ROOT, "src");
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = [];
 
+/* ---------- image delivery: WebP copies made by scripts/optimize-images.py, served with srcset ---------- */
+const variants = (src) => {
+  const base = src.replace(/\.(jpe?g|png)$/i, "");
+  return [640, 1280, 1920, 600].map((w) => ({ w, url: `${base}.w${w}.webp` })).filter((v) => existsSync(join(ROOT, v.url)));
+};
+function optimizeHtml(html) {
+  let lcp = null;
+  html = html.replace(/<img\b([^>]*?)\ssrc="(\/assets\/img\/[^"]+\.(?:jpe?g|png))"([^>]*)>/gi, (m, pre, src, post) => {
+    const v = variants(src); if (!v.length) return m;
+    const attrs = pre + post;
+    if (/class="logo-(dark|light)"/.test(attrs)) return `<img${pre} src="${v[0].url}"${post}>`;
+    const best = v.find((x) => x.w === 1280) || v[v.length - 1];
+    const srcset = v.filter((x) => x.w !== 600).map((x) => `${x.url} ${x.w}w`).join(", ");
+    const sizes = /sizes=/.test(attrs) ? "" : ` sizes="(max-width: 760px) 100vw, 60vw"`;
+    return `<img${pre} src="${best.url}" srcset="${srcset}"${sizes}${post}>`;
+  });
+  // the article cover is the largest element above the fold
+  html = html.replace(/(<div class="article-cover"><img )/, '$1fetchpriority="high" ');
+  html = html.replace(/url\((['"]?)(\/assets\/img\/[^'")]+\.(?:jpe?g|png))\1\)/gi, (m, q, src) => {
+    const v = variants(src).find((x) => x.w === 1280); if (!v) return m;
+    if (!lcp && /background-image/.test(html.slice(Math.max(0, html.indexOf(m) - 40), html.indexOf(m)))) lcp = v.url;
+    return `url(${q}${v.url}${q})`;
+  });
+  if (lcp) html = html.replace("</title>", `</title>\n<link rel="preload" as="image" href="${lcp}" fetchpriority="high">`);
+  return html;
+}
+
 function write(path, html, { priority = "0.6", lastmod = today } = {}) {
   const dir = join(ROOT, path);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), html);
+  writeFileSync(join(dir, "index.html"), optimizeHtml(html));
   sitemap.push({ loc: SITE + path, lastmod, priority });
 }
 

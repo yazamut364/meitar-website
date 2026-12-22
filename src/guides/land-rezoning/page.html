@@ -7,7 +7,8 @@
 <meta name="claude:search" content="Cinematic interactive Hebrew explainer of how agricultural land in Israel becomes a built neighbourhood in nine stages: realistic aerial renderings from one drone position, planning-colour overlays, a film mode with captions, an example value per stage with an editable model, official timing data and sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap"></noscript>
 <style>
 :root{--ink:#06122A;--ink2:#0B1C3A;--ink3:#12284D;--gold:#C9A96E;--gold2:#E3C995;--gold3:#9C7A45;--soft:#EADFC8;--txt:#E9EEF6;--mut:#9DAAC0;--line:rgba(201,169,110,.28);--glass:rgba(6,18,42,.62);
 --res:#F2CF5B;--opn:#63C174;--pub:#B98455;--road:#D9675A}
@@ -230,12 +231,12 @@ footer.disc strong{color:#fff;font-size:17px}
 <section class="theatre" id="th" aria-label="המחשה אינטראקטיבית של מסלול הפשרת קרקע">
   <div class="stagebox">
     <div class="cam" id="cam">
-      <img src="img/a.webp" alt="הדמיה: שדות חקלאיים ופרדס בשולי עיר" decoding="async">
-      <img src="img/b.webp" alt="הדמיה: מודד ויתדות סימון בשדה" decoding="async">
-      <img src="img/g.webp" alt="הדמיה: קרקע מיושרת עם סימון מגרשים חדשים" decoding="async">
-      <img src="img/d.webp" alt="הדמיה: סלילת כבישים והנחת תשתיות" decoding="async">
-      <img src="img/e.webp" alt="הדמיה: בנייה של בנייני מגורים ועגורנים" decoding="async">
-      <img src="img/f.webp" alt="הדמיה: שכונה מאוכלסת בשעת ערב" decoding="async">
+      <img src="img/a.webp" srcset="img/a.webp ebpw, img/a.webp 1536w" sizes="(max-width: 980px) 62vw, 100vw" alt="הדמיה: שדות חקלאיים ופרדס בשולי עיר" decoding="async">
+      <img data-src="img/b.webp" data-srcset="img/b.webp ebpw, img/b.webp 1536w" sizes="(max-width: 980px) 62vw, 100vw" alt="הדמיה: מודד ויתדות סימון בשדה" decoding="async">
+      <img data-src="img/g.webp" data-srcset="img/g.webp ebpw, img/g.webp 1536w" sizes="(max-width: 980px) 62vw, 100vw" alt="הדמיה: קרקע מיושרת עם סימון מגרשים חדשים" decoding="async">
+      <img data-src="img/d.webp" data-srcset="img/d.webp ebpw, img/d.webp 1536w" sizes="(max-width: 980px) 62vw, 100vw" alt="הדמיה: סלילת כבישים והנחת תשתיות" decoding="async">
+      <img data-src="img/e.webp" data-srcset="img/e.webp ebpw, img/e.webp 1536w" sizes="(max-width: 980px) 62vw, 100vw" alt="הדמיה: בנייה של בנייני מגורים ועגורנים" decoding="async">
+      <img data-src="img/f.webp" data-srcset="img/f.webp ebpw, img/f.webp 1536w" sizes="(max-width: 980px) 62vw, 100vw" alt="הדמיה: שכונה מאוכלסת בשעת ערב" decoding="async">
       <svg class="ov" id="ov" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     </div>
     <div class="vign"></div><div class="grain"></div>
@@ -308,11 +309,11 @@ footer.disc strong{color:#fff;font-size:17px}
     <h2 class="h">איחוד וחלוקה: הקצאה אקוויוולנטית</h2>
     <p class="lede">זה השלב שבו החלקות החקלאיות הופכות לזכויות במגרשים — מגורים, ולעיתים גם מסחר ומשרדים. שלושה עקרונות שכדאי להכיר:</p>
 <div class="eqv">
-<figure><i style="background:#F2CF5B"></i><img src="img/lot-res.webp" alt="מגרש מגורים מלמעלה"><figcaption>מגרש מגורים<small>בנייני דירות</small></figcaption></figure>
+<figure><i style="background:#F2CF5B"></i><img src="img/lot-res.webp" srcset="img/lot-res.webp ebpw, img/lot-res.webp 512w" sizes="(max-width: 980px) 62vw, 100vw" alt="מגרש מגורים מלמעלה"><figcaption>מגרש מגורים<small>בנייני דירות</small></figcaption></figure>
 <div class="op">=</div>
-<figure><i style="background:#E38BCB"></i><img src="img/lot-com.webp" alt="מגרש מסחר מלמעלה"><figcaption>מגרש מסחר<small>חנויות ומרכז שכונתי</small></figcaption></figure>
+<figure><i style="background:#E38BCB"></i><img src="img/lot-com.webp" srcset="img/lot-com.webp ebpw, img/lot-com.webp 488w" sizes="(max-width: 980px) 62vw, 100vw" alt="מגרש מסחר מלמעלה"><figcaption>מגרש מסחר<small>חנויות ומרכז שכונתי</small></figcaption></figure>
 <div class="op">=</div>
-<figure><i style="background:#8FA8FF"></i><img src="img/lot-off.webp" alt="מגרש משרדים מלמעלה"><figcaption>מגרש משרדים<small>תעסוקה</small></figcaption></figure>
+<figure><i style="background:#8FA8FF"></i><img src="img/lot-off.webp" srcset="img/lot-off.webp ebpw, img/lot-off.webp 512w" sizes="(max-width: 980px) 62vw, 100vw" alt="מגרש משרדים מלמעלה"><figcaption>מגרש משרדים<small>תעסוקה</small></figcaption></figure>
 </div>
 <div class="eqcap">כל יחידת זכויות שווה ערך — בכל סוג מגרש</div>
 
@@ -670,10 +671,11 @@ function setStage(k) {
 
 /* ---------- film + narration ---------- */
 const DWELL = 5200; let film = false, fT = 0, last = performance.now(), muted = false, aCur = null;
-const VO = S.map((s, k) => { const a = new Audio('audio/' + (k + 1) + '.mp3'); a.preload = 'auto'; return a; });
+const VO = S.map((s, k) => { const a = new Audio('audio/' + (k + 1) + '.mp3'); a.preload = 'none'; return a; });
 function stopClip() { if (aCur) { aCur.onended = null; aCur.pause(); } aCur = null; }
 function playClip(k) {
   stopClip(); fT = 0; if (muted) return;
+  if (VO[k + 1]) VO[k + 1].preload = 'auto';
   const a = VO[k]; a.currentTime = 0; a.playbackRate = 1.15; aCur = a;
   a.onended = () => { aCur = null; fT = DWELL - 450; };
   a.play().catch(() => { if (aCur === a) aCur = null; });
@@ -735,5 +737,6 @@ if (new URLSearchParams(location.search).has('play')) startFilm();
 }
 </script>
 
+<script>addEventListener("load",()=>setTimeout(()=>document.querySelectorAll("img[data-src]").forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src}),200));</script>
 </body>
 </html>

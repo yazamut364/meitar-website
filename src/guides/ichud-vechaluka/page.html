@@ -7,7 +7,8 @@
 <meta name="claude:search" content="Interactive Hebrew explainer of reparcellation (ichud vechaluka) in Israel, filmed as five steps over realistic top-down renderings: eight farm strips, pooling, planning roads, school and park, equivalent allocation of rights by original area (a school on your plot does not matter), residential, commercial and employment lots, and balancing payments with registration. Includes a film mode with captions and a clickable owner table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap"></noscript>
 <style>
 :root{--ink:#06122A;--ink2:#0B1C3A;--ink3:#12284D;--gold:#C9A96E;--gold2:#E3C995;--gold3:#9C7A45;--soft:#EADFC8;--txt:#E9EEF6;--mut:#9DAAC0;--line:rgba(201,169,110,.28);
 --res:#F2CF5B;--opn:#63C174;--pub:#B98455;--road:#D9675A}
@@ -162,8 +163,8 @@ footer.disc strong{color:#fff;font-size:17px}
     </div>
     <div class="view" id="view">
       <div class="cam" id="cam">
-        <img src="img/t1.webp" alt="מבט מלמעלה על שמונה רצועות חקלאיות" id="i1">
-        <img src="img/t4.webp" alt="מבט מלמעלה על שכונה חדשה: בנייני מגורים, מרכז מסחרי, בניין משרדים, דרכים, בית ספר ופארק" id="i3" style="opacity:0">
+        <img src="img/t1.webp" srcset="img/t1.webp ebpw, img/t1.webp 1024w" sizes="(max-width: 980px) 62vw, 100vw" alt="מבט מלמעלה על שמונה רצועות חקלאיות" id="i1">
+        <img data-src="img/t4.webp" data-srcset="img/t4.webp ebpw, img/t4.webp 1024w" sizes="(max-width: 980px) 62vw, 100vw" alt="מבט מלמעלה על שכונה חדשה: בנייני מגורים, מרכז מסחרי, בניין משרדים, דרכים, בית ספר ופארק" id="i3" style="opacity:0">
         <svg id="ov" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
       </div>
       <div class="tag">הדמיה להמחשה</div>
@@ -187,11 +188,11 @@ footer.disc strong{color:#fff;font-size:17px}
 <div class="eyebrow">העיקרון החשוב ביותר</div>
 <h2>הקצאה אקוויוולנטית</h2>
 <div class="eqv">
-<figure><i style="background:#F2CF5B"></i><img src="img/lot-res.webp" alt="מגרש מגורים מלמעלה"><figcaption>מגרש מגורים<small>בנייני דירות</small></figcaption></figure>
+<figure><i style="background:#F2CF5B"></i><img src="img/lot-res.webp" srcset="img/lot-res.webp ebpw, img/lot-res.webp 512w" sizes="(max-width: 980px) 62vw, 100vw" alt="מגרש מגורים מלמעלה"><figcaption>מגרש מגורים<small>בנייני דירות</small></figcaption></figure>
 <div class="op">=</div>
-<figure><i style="background:#E38BCB"></i><img src="img/lot-com.webp" alt="מגרש מסחר מלמעלה"><figcaption>מגרש מסחר<small>חנויות ומרכז שכונתי</small></figcaption></figure>
+<figure><i style="background:#E38BCB"></i><img src="img/lot-com.webp" srcset="img/lot-com.webp ebpw, img/lot-com.webp 488w" sizes="(max-width: 980px) 62vw, 100vw" alt="מגרש מסחר מלמעלה"><figcaption>מגרש מסחר<small>חנויות ומרכז שכונתי</small></figcaption></figure>
 <div class="op">=</div>
-<figure><i style="background:#8FA8FF"></i><img src="img/lot-off.webp" alt="מגרש משרדים מלמעלה"><figcaption>מגרש משרדים<small>תעסוקה</small></figcaption></figure>
+<figure><i style="background:#8FA8FF"></i><img src="img/lot-off.webp" srcset="img/lot-off.webp ebpw, img/lot-off.webp 512w" sizes="(max-width: 980px) 62vw, 100vw" alt="מגרש משרדים מלמעלה"><figcaption>מגרש משרדים<small>תעסוקה</small></figcaption></figure>
 </div>
 <div class="eqcap">כל יחידת זכויות שווה ערך — בכל סוג מגרש</div>
 <div class="eqg">
@@ -365,10 +366,11 @@ document.addEventListener('keydown', e => { if (e.target.closest?.('input')) ret
 
 /* ---------- film + narration ---------- */
 const dw = () => Math.max(6000, STEPS[cur].sub.length * 62); let film = false, fT = 0, last = 0, raf = 0, muted = false, aCur = null;
-const VO = STEPS.map((x, k) => { const a = new Audio('audio/' + (k + 1) + '.mp3'); a.preload = 'auto'; return a; });
+const VO = STEPS.map((x, k) => { const a = new Audio('audio/' + (k + 1) + '.mp3'); a.preload = 'none'; return a; });
 function stopClip() { if (aCur) { aCur.onended = null; aCur.pause(); } aCur = null; }
 function playClip(k) {
   stopClip(); fT = 0; if (muted) return;
+  if (VO[k + 1]) VO[k + 1].preload = 'auto';
   const a = VO[k]; a.currentTime = 0; a.playbackRate = 1.15; aCur = a;
   a.onended = () => { aCur = null; fT = dw() - 500; };
   a.play().catch(() => { if (aCur === a) aCur = null; });
@@ -411,5 +413,6 @@ go(0);
 if (new URLSearchParams(location.search).has('play')) startFilm();
 }
 </script>
+<script>addEventListener("load",()=>setTimeout(()=>document.querySelectorAll("img[data-src]").forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src}),200));</script>
 </body>
 </html>

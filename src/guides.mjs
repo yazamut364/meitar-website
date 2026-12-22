@@ -28,6 +28,7 @@ export function buildGuides(ROOT, write) {
     const src = join(ROOT, "src/guides", g.slug), out = join(ROOT, "guides", g.slug);
     mkdirSync(out, { recursive: true });
     cpSync(join(src, "img"), join(out, "img"), { recursive: true });
+    cpSync(join(src, "img"), join(out, "img"), { recursive: true, force: true });
     cpSync(join(src, "audio"), join(out, "audio"), { recursive: true });
     const url = `${SITE}/guides/${g.slug}/`, other = GUIDES.find((x) => x.slug === CROSS[g.slug]);
     const head = `<meta name="description" content="${esc(g.description)}">
@@ -43,8 +44,8 @@ ${analyticsHead()}
 <style>.mg-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:28px 16px;background:#06122A;border-top:1px solid rgba(201,169,110,.25);font:600 15px Assistant,sans-serif}.mg-nav a{color:#E3C995;border:1px solid rgba(201,169,110,.5);padding:10px 18px;text-decoration:none}.mg-nav a:hover{background:#C9A96E;color:#06122A}a.brand{color:inherit;text-decoration:none}</style>`;
     const nav = `<nav class="mg-nav" aria-label="ניווט באתר"><a href="/guides/${other.slug}/">המדריך הבא: ${esc(other.title.split(":")[0])}</a><a href="/articles/">מרכז הידע</a><a href="/">לאתר קבוצת מיתר</a></nav>`;
     let html = readFileSync(join(src, "page.html"), "utf8")
-      .replace(/<title>[^<]*<\/title>/, `<title>${esc(g.title)} | קבוצת מיתר</title>\n${head}`)
       .replace(/https:\/\/www\.meitargroup\.co\.il\//g, "/")
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(g.title)} | קבוצת מיתר</title>\n${head}`)
       .replace(/<div class="brand">([\s\S]*?)<\/div>/, '<a class="brand" href="/articles/" aria-label="קבוצת מיתר · מרכז הידע">$1</a>')
       .replace("</body>", `${nav}\n</body>`);
     write(`/guides/${g.slug}/`, html, { priority: "0.8" });
