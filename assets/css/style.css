@@ -932,3 +932,23 @@ a.trust-item .k::after { content: " ←"; font-size: 16px; opacity: .7; }
 .header-actions .btn { padding-inline: 22px; }
 @media (max-width: 1440px) { .header-phone { display: none; } .main-nav { gap: 26px; } }
 @media (max-width: 1240px) { .main-nav { gap: 18px; } .main-nav a { font-size: 15px; } .site-header .container { gap: 18px; } .logo img { height: 40px; } }
+
+/* Mobile menu: full-height panel (backdrop-filter on the header would otherwise clip the fixed menu to the header box) */
+@media (max-width: 1100px) {
+  .site-header, .has-hero.scrolled .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .main-nav { bottom: auto; height: calc(100vh - var(--header-height)); height: calc(100dvh - var(--header-height)); }
+  html:has(.main-nav.open) .site-header { background: var(--ink); }
+}
+@media (max-width: 1100px) {
+  html:has(.main-nav.open) .site-header .logo .logo-dark { display: none; }
+  html:has(.main-nav.open) .site-header .logo .logo-light { display: block; }
+  html:has(.main-nav.open) .site-header .nav-toggle { color: #fff; border-color: rgba(255,255,255,.45); }
+  html:has(.main-nav.open) .floating-whatsapp { display: none; }
+  .main-nav { padding-bottom: 110px; }
+}
+
+/* Mobile: never let wide content (tables, long words) widen the page */
+.prose, .article-aside, [class*="layout"] > * { min-width: 0; }
+.prose { overflow-wrap: anywhere; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 700px) { .prose table { font-size: 14px; } .prose th, .prose td { white-space: normal; min-width: 110px; } }
