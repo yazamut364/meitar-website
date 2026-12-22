@@ -28,7 +28,7 @@ for (const f of readdirSync(join(SRC, "content/articles")).filter((f) => f.endsW
   if (!a?.slug || !a.body) throw new Error(`Bad article ${f}`);
   articles.push(a);
 }
-const CATS = ["השקעה בקרקע", "תכנון ובנייה", "מיסוי, משפט ושמאות"];
+const CATS = ["השקעה בקרקע", "תכנון ובנייה", "מיסוי, משפט ושמאות", "קרקעות לפי אזור"];
 articles.sort((a, b) => CATS.indexOf(a.category) - CATS.indexOf(b.category));
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 const faq = (await import(pathToFileURL(join(SRC, "content/faq.mjs")))).default;
