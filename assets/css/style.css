@@ -905,3 +905,23 @@ a.trust-item .k::after { content: " ←"; font-size: 16px; opacity: .7; }
   .quick-form { grid-template-columns: 1fr 1fr; }
   .quick-form select, .quick-form button { grid-column: span 2; }
 }
+
+/* ---------- visual guides ---------- */
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 10px; }
+.guide-card { display: flex; flex-direction: column; background: rgba(255,255,255,.04); border: 1px solid rgba(201,169,110,.35); color: inherit; text-decoration: none; transition: transform .35s, border-color .35s; }
+.guide-card:hover { transform: translateY(-4px); border-color: var(--gold-2); }
+.guide-media { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; }
+.guide-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.guide-card:hover .guide-media img { transform: scale(1.04); }
+.guide-play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: rgba(201,169,110,.92); color: #07152B; display: grid; place-items: center; font-size: 22px; padding-inline-start: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.guide-body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 26px; }
+.guide-body strong { font-family: var(--serif, "Frank Ruhl Libre", serif); font-size: 24px; line-height: 1.25; }
+.guide-body span { opacity: .82; line-height: 1.6; }
+.guide-body em { font-style: normal; font-weight: 700; color: var(--gold-2); margin-top: 6px; }
+.guides-band:not(.section-dark) .guide-card { background: #fff; }
+.guides-note { text-align: center; font-size: 13.5px; opacity: .7; margin-top: 26px; }
+@media (max-width: 860px) { .guide-grid { grid-template-columns: 1fr; } }
+.guide-callout { display: flex; align-items: center; gap: 14px; margin: 0 0 32px; padding: 16px 20px; background: #07152B; color: #fff !important; text-decoration: none !important; border-inline-start: 4px solid var(--gold-2); }
+.guide-callout > span:first-child { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--gold-2); color: #07152B; display: grid; place-items: center; font-size: 15px; }
+.guide-callout strong { color: var(--gold-soft); }
+.guide-callout:hover { background: #0d2142; }

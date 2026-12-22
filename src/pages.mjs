@@ -1,4 +1,5 @@
 // Page bodies for the hand-designed pages: home, about, contact, projects.
+import { guidesBand } from "./guides.mjs";
 import { esc, breadcrumbHtml, PHONE, PHONE_INTL, WHATSAPP, WHATSAPP_NUMBER, waLink, ADDRESS, EMAIL, PRICE_PROMISE, IMAGE_CREDITS, creditHtml, LAW_FIRM } from "./layout.mjs";
 
 export const PROJECTS = [
@@ -276,6 +277,8 @@ ${completedTiles()}
     <p class="center mt-40"><a class="btn btn-outline" href="/projects/">לכל הפרויקטים ${arrow}</a></p>
   </div>
 </section>
+
+${guidesBand()}
 
 <section class="section">
   <div class="container split">

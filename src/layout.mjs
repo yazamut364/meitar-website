@@ -12,7 +12,7 @@ export const ANALYTICS = {
   ga4: process.env.GA4_ID || "",        // e.g. G-XXXXXXXXXX
   metaPixel: process.env.META_PIXEL_ID || "", // e.g. 1234567890
 };
-function analyticsHead() {
+export function analyticsHead() {
   const { gtm, ga4, metaPixel } = ANALYTICS;
   let h = "<script>window.dataLayer=window.dataLayer||[];</script>\n";
   if (gtm) h += `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>\n`;
@@ -70,7 +70,7 @@ export const ORG = {
   alternateName: ["מיתר השקעות", "Meitar Real Estate & Investments"],
   url: `${SITE}/`,
   logo: `${SITE}/assets/img/logo-dark.png`,
-  image: `${SITE}/assets/img/og-share.png`,
+  image: `${SITE}/assets/img/og-share.jpg`,
   telephone: "+972-52-235-3744",
   email: "dror@meitargroup.co.il",
   contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: "+972-52-235-3744", availableLanguage: "Hebrew", contactOption: "WhatsApp" }],
@@ -170,7 +170,7 @@ function footer(wa) {
  * schema (array of extra JSON-LD nodes), extraHead, bodyClass, noindex
  */
 export function page(opts) {
-  const { path, title, description, body, waText, hero = false, image = "/assets/img/og-share.png", type = "website", schema = [], extraHead = "", bodyClass = "", noindex = false } = opts;
+  const { path, title, description, body, waText, hero = false, image = "/assets/img/og-share.jpg", type = "website", schema = [], extraHead = "", bodyClass = "", noindex = false } = opts;
   const url = SITE + path;
   const ogImage = image.startsWith("http") ? image : SITE + image;
   const graph = { "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "קבוצת מיתר", inLanguage: "he-IL", publisher: { "@id": `${SITE}/#organization` } }, ...schema] };

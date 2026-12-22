@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { page, esc, breadcrumbHtml, breadcrumbLd, SITE, creditHtml } from "../src/layout.mjs";
 import { landReviewBody, financingBody, creditsBody, LAND_REVIEW_FAQ, FINANCING_FAQ } from "../src/pages.mjs";
+import { buildGuides, guidesBand, GUIDES } from "../src/guides.mjs";
 import { PROJECTS, homeBody, aboutBody, contactBody, projectsHubBody, projectBody, articleCard, faqItems, faqLd, ctaBand } from "../src/pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,6 +80,7 @@ write("/articles/", page({
     <p>${articles.length} מדריכים מעמיקים — כדי שתגיעו לכל החלטת השקעה עם התמונה המלאה.</p>
   </div>
 </section>
+${guidesBand({ dark: false })}
 <section class="section">
   <div class="container">
     <div class="filter-bar" role="group" aria-label="סינון לפי נושא">${catButtons.map((c, i) => `<button type="button" data-filter="${i ? esc(c) : ""}" aria-pressed="${i ? "false" : "true"}">${esc(c)}</button>`).join("")}</div>
@@ -95,7 +97,9 @@ for (const a of articles) {
   const related = (a.related || []).map((s) => bySlug[s]).filter(Boolean).slice(0, 3);
   const toc = [...a.body.matchAll(/<h2>(.*?)<\/h2>/g)].map((m, i) => ({ id: `s${i + 1}`, text: m[1].replace(/<[^>]+>/g, "") }));
   let n = 0;
-  const body = a.body.replace(/<h2>/g, () => `<h2 id="s${++n}">`);
+  let body = a.body.replace(/<h2>/g, () => `<h2 id="s${++n}">`);
+  const GUIDE_FOR = { "reparcellation-ichud-vechaluka": "ichud-vechaluka", "allocation-balance-tables": "ichud-vechaluka", "planning-stages-to-building-permit": "land-rezoning", "land-investment-guide": "land-rezoning", "vatmal-fast-track": "land-rezoning" };
+  if (GUIDE_FOR[a.slug]) { const g = GUIDES.find((x) => x.slug === GUIDE_FOR[a.slug]); body = `<a class="guide-callout" href="/guides/${g.slug}/"><span aria-hidden="true">▶</span><span><strong>${esc(g.title)}</strong> — מדריך אינטראקטיבי עם הדמיות וקריינות</span></a>\n` + body; }
   const crumbs = [["/", "דף הבית"], ["/articles/", "מרכז ידע"], [path, a.title]];
   const words = a.body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(3, Math.round(words / 200));
@@ -184,6 +188,8 @@ for (const [p, meta] of Object.entries(legacyMeta)) {
   const path = p === "markets/israel/rehovot" ? "/projects/horowitz-park-rehovot/" : `/${p}/`;
   write(path, page({ path, hero, title: meta.title.replace(/מיתר השקעות/, "קבוצת מיתר"), description: meta.description, body: `<div class="legacy">${body}</div>\n${p === "accessibility" ? "" : ctaBand()}`, bodyClass: "legacy-page" }), { priority: p === "accessibility" ? "0.3" : "0.7" });
 }
+
+buildGuides(ROOT, write);
 
 /* ---------- sitemap ---------- */
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
