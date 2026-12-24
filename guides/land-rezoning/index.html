@@ -751,5 +751,6 @@ if (new URLSearchParams(location.search).has('play')) startFilm();
 
 <script>addEventListener("load",()=>setTimeout(()=>document.querySelectorAll("img[data-src]").forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src}),200));</script>
 <nav class="mg-nav" aria-label="ניווט באתר"><a href="/guides/ichud-vechaluka/">המדריך הבא: איחוד וחלוקה בהמחשה</a><a href="/articles/">מרכז הידע</a><a href="/">לאתר קבוצת מיתר</a></nav>
+<script>(function(){var G="land-rezoning";function t(n,p){p=Object.assign({guide:G,page:location.pathname},p||{});try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},p));if(window.gtag&&!window.google_tag_manager)gtag('event',n,p);if(window.fbq)fbq('trackCustom',n,p)}catch(e){}}var seen={};document.addEventListener('click',function(e){var el=e.target.closest('a,button');if(!el)return;if(el.id==='play'){if(!seen.play){seen.play=1;t('guide_play')}return}var h=el.getAttribute('href')||'';if(/land-review/.test(h))t('guide_cta_click',{target:'land-review'});else if(/^\/guides\//.test(h))t('guide_next_click',{target:h});else if(el.closest('#nodes,#dnav,#steps')){var k=[].indexOf.call(el.parentNode.children,el)+1;if(!seen['s'+k]){seen['s'+k]=1;t('guide_stage',{stage:k})}}});})();</script>
 </body>
 </html>

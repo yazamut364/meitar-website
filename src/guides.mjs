@@ -42,12 +42,13 @@ export function buildGuides(ROOT, write) {
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "LearningResource", name: g.title, description: g.description, url, inLanguage: "he-IL", learningResourceType: "interactive explainer", publisher: { "@type": "Organization", name: "קבוצת מיתר", url: `${SITE}/` } })}</script>
 ${analyticsHead()}
 <style>.mg-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:28px 16px;background:#06122A;border-top:1px solid rgba(201,169,110,.25);font:600 15px Assistant,sans-serif}.mg-nav a{color:#E3C995;border:1px solid rgba(201,169,110,.5);padding:10px 18px;text-decoration:none}.mg-nav a:hover{background:#C9A96E;color:#06122A}a.brand{color:inherit;text-decoration:none}</style>`;
+    const tracking = `<script>(function(){var G=${JSON.stringify(g.slug)};function t(n,p){p=Object.assign({guide:G,page:location.pathname},p||{});try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},p));if(window.gtag&&!window.google_tag_manager)gtag('event',n,p);if(window.fbq)fbq('trackCustom',n,p)}catch(e){}}var seen={};document.addEventListener('click',function(e){var el=e.target.closest('a,button');if(!el)return;if(el.id==='play'){if(!seen.play){seen.play=1;t('guide_play')}return}var h=el.getAttribute('href')||'';if(/land-review/.test(h))t('guide_cta_click',{target:'land-review'});else if(/^\\/guides\\//.test(h))t('guide_next_click',{target:h});else if(el.closest('#nodes,#dnav,#steps')){var k=[].indexOf.call(el.parentNode.children,el)+1;if(!seen['s'+k]){seen['s'+k]=1;t('guide_stage',{stage:k})}}});})();</script>`;
     const nav = `<nav class="mg-nav" aria-label="ניווט באתר"><a href="/guides/${other.slug}/">המדריך הבא: ${esc(other.title.split(":")[0])}</a><a href="/articles/">מרכז הידע</a><a href="/">לאתר קבוצת מיתר</a></nav>`;
     let html = readFileSync(join(src, "page.html"), "utf8")
       .replace(/https:\/\/www\.meitargroup\.co\.il\//g, "/")
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(g.title)} | קבוצת מיתר</title>\n${head}`)
       .replace(/<div class="brand">([\s\S]*?)<\/div>/, '<a class="brand" href="/articles/" aria-label="קבוצת מיתר · מרכז הידע">$1</a>')
-      .replace("</body>", `${nav}\n</body>`);
+      .replace("</body>", `${nav}\n${tracking}\n</body>`);
     write(`/guides/${g.slug}/`, html, { priority: "0.8" });
   }
 }
