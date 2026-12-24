@@ -132,15 +132,16 @@ document.addEventListener('DOMContentLoaded', function () {
           track('lead_submit', { form_source: data.source || '', page: location.pathname });
         })
         .catch(function () {
-          if (form.dataset.mailto) {
-            var body = 'שם: ' + (data.name || '') + '\nטלפון: ' + (data.phone || '') + '\nדוא״ל: ' + (data.email || '') + '\n\n' + (data.message || '');
-            var href = 'mailto:' + form.dataset.mailto + '?subject=' + encodeURIComponent(form.dataset.mailSubject || 'פנייה מהאתר') + '&body=' + encodeURIComponent(body);
-            status.innerHTML = 'השליחה לא הצליחה. <a href="' + href + '">לחצו כאן לשליחת הפרטים במייל לדרור</a>, או התקשרו ל-<a href="tel:+972522353744" dir="ltr">052-235-3744</a>.';
-            status.classList.add('err');
-            return;
-          }
-          status.innerHTML = 'השליחה לא הצליחה. אפשר להתקשר ל-<a href="tel:+972522353744" dir="ltr">052-235-3744</a> או <a href="https://wa.me/972522353744" target="_blank" rel="noopener">לשלוח וואטסאפ</a>.';
+          // Delivery failed: never lose the lead. Offer a one-tap WhatsApp message with the details already filled in.
+          var lines = ['שלום, השארתי פרטים באתר:', 'שם: ' + (data.name || ''), 'טלפון: ' + (data.phone || '')];
+          if (data.email) lines.push('דוא״ל: ' + data.email);
+          if (data.project) lines.push('נושא: ' + data.project);
+          if (data.message) lines.push('', data.message);
+          var wa = 'https://wa.me/972522353744?text=' + encodeURIComponent(lines.join('\n'));
+          var mail = 'mailto:' + (form.dataset.mailto || 'dror@meitargroup.co.il') + '?subject=' + encodeURIComponent(form.dataset.mailSubject || 'פנייה מהאתר') + '&body=' + encodeURIComponent(lines.join('\n'));
+          status.innerHTML = 'לא הצלחנו לשלוח את הטופס. כדי שהפרטים יגיעו אלינו מיד: <a class="btn btn-gold form-wa" href="' + wa + '" target="_blank" rel="noopener">שליחת הפרטים בוואטסאפ</a> <span class="form-alt">או <a href="' + mail + '">במייל</a>, או בטלפון <a href="tel:+972522353744" dir="ltr">052-235-3744</a>.</span>';
           status.classList.add('err');
+          track('lead_failed', { form_source: data.source || '', page: location.pathname });
         })
         .then(function () { btn.disabled = false; });
     });

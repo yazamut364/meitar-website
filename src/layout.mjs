@@ -10,15 +10,27 @@ export const SITE = "https://www.meitargroup.co.il";
 export const ANALYTICS = {
   gtm: process.env.GTM_ID || "",        // e.g. GTM-XXXXXXX
   ga4: process.env.GA4_ID || "",        // e.g. G-XXXXXXXXXX
-  metaPixel: process.env.META_PIXEL_ID || "", // e.g. 1234567890
+  metaPixel: process.env.META_PIXEL_ID || "2183123245647831", // Meta pixel "אתר קבוצת מיתר" (ad account המרכז להשקעות בקרקע)
 };
+/* Measurement loads only after the visitor accepts the cookie notice (Privacy Protection Law, amendment 13).
+   The choice is kept in localStorage "mg-consent" ("yes" / "no"); the notice can be reopened from the footer
+   link with data-cookie-settings. Self-contained, so it also runs on the standalone guide pages. */
 export function analyticsHead() {
   const { gtm, ga4, metaPixel } = ANALYTICS;
-  let h = "<script>window.dataLayer=window.dataLayer||[];</script>\n";
-  if (gtm) h += `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>\n`;
-  if (ga4) h += `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga4}"></script>\n<script>function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4}');</script>\n`;
-  if (metaPixel) h += `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixel}');fbq('track','PageView');</script>\n`;
-  return h;
+  if (!gtm && !ga4 && !metaPixel) return "<script>window.dataLayer=window.dataLayer||[];</script>\n";
+  let load = "";
+  if (gtm) load += `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`;
+  if (ga4) load += `(function(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=${ga4}';document.head.appendChild(s);})();window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${ga4}');`;
+  if (metaPixel) load += `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixel}');fbq('track','PageView');`;
+  return `<script>window.dataLayer=window.dataLayer||[];(function(){var K='mg-consent',done=false;function load(){if(done)return;done=true;${load}}
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function banner(){if(document.getElementById('mg-cookie'))return;var d=document.createElement('div');d.id='mg-cookie';d.setAttribute('role','dialog');d.setAttribute('aria-label','הודעת עוגיות');d.setAttribute('dir','rtl');
+d.innerHTML='<p>אנחנו משתמשים בעוגיות ובכלי מדידה (Google ו-Meta) כדי להבין איך משתמשים באתר ולשפר את הפרסום. אפשר לאשר או לדחות, ולשנות את הבחירה בכל עת מתחתית העמוד.</p><div><button type="button" data-c="yes">אישור</button><button type="button" data-c="no">דחייה</button></div>';
+d.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;set(b.dataset.c);d.remove();if(b.dataset.c==='yes')load();});document.body.appendChild(d);}
+document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-settings]')){e.preventDefault();banner();}});
+if(get()==='yes')load();else if(get()!=='no'){if(document.body)banner();else document.addEventListener('DOMContentLoaded',banner);}})();</script>
+<style>#mg-cookie{position:fixed;z-index:9999;inset-inline:16px;bottom:16px;max-width:560px;margin-inline-start:auto;background:#07152B;color:#fff;border:1px solid rgba(201,169,110,.5);padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);font:15px/1.6 Assistant,Arial,sans-serif}#mg-cookie p{margin:0 0 12px;color:#E8ECF3}#mg-cookie div{display:flex;gap:10px}#mg-cookie button{font:700 15px Assistant,Arial,sans-serif;padding:9px 22px;border:1px solid #C9A96E;cursor:pointer}#mg-cookie [data-c=yes]{background:#C9A96E;color:#07152B}#mg-cookie [data-c=no]{background:transparent;color:#E3C995}@media(max-width:600px){#mg-cookie{inset-inline:10px;bottom:84px}}</style>
+`;
 }
 
 export const PHONE = "052-235-3744";
@@ -157,7 +169,7 @@ function footer(wa) {
     <p class="footer-disclaimer">המידע באתר הוא מידע כללי בלבד ואינו מהווה הצעה, ייעוץ השקעות, ייעוץ משפטי, ייעוץ מס או חוות דעת שמאית. השקעה בנדל״ן, ובפרט בקרקע בשלבי תכנון, כרוכה בסיכונים; ביצועי עבר ותחזיות אינם מבטיחים תוצאות עתידיות.</p>
     <div class="footer-bottom">
       <span>© קבוצת מיתר ${new Date().getFullYear()}. כל הזכויות שמורות.</span>
-      <nav aria-label="קישורים משפטיים"><a href="/accessibility/">הצהרת נגישות</a><a href="/photo-credits/">קרדיט צילומים</a><a href="/sitemap.xml">מפת אתר</a></nav>
+      <nav aria-label="קישורים משפטיים"><a href="/accessibility/">הצהרת נגישות</a><a href="#" data-cookie-settings>הגדרות עוגיות</a><a href="/photo-credits/">קרדיט צילומים</a><a href="/sitemap.xml">מפת אתר</a></nav>
     </div>
   </div>
 </footer>

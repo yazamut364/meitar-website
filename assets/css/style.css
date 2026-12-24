@@ -965,3 +965,6 @@ a.trust-item .k::after { content: " ←"; font-size: 16px; opacity: .7; }
 
 /* Show the hero headline immediately (it is the largest element on the home page) */
 .hero-full .hero-anim > h1 { animation: none; opacity: 1; transform: none; }
+
+.form-status .form-wa { display: inline-flex; margin: 10px 0 6px; text-decoration: none; color: #fff; }
+.form-status .form-alt { display: block; font-size: 14px; }
