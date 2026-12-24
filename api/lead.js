@@ -4,11 +4,10 @@
 //   CRM_API_KEY    an intake key (mk_...) created on the CRM's /intake screen
 // The key stays on the server; the browser never sees it.
 //
-// Every lead is also emailed to Dror (LEAD_EMAIL_TO, default dror@meitargroup.co.il):
-//   - through Resend, if RESEND_API_KEY and LEAD_EMAIL_FROM (a sender on a verified domain) are set;
-//   - otherwise through FormSubmit (formsubmit.co), which needs no key: the first lead triggers
-//     a one-time activation email to the recipient, who must click "Activate".
-// The form succeeds if the lead reached the CRM or the email.
+// Email to Dror: the visitor's browser sends it through FormSubmit (formsubmit.co, activated for
+// dror@meitargroup.co.il), because FormSubmit refuses server-side requests. This function also emails
+// through Resend when RESEND_API_KEY and LEAD_EMAIL_FROM are set.
+// It answers ok if the lead reached the CRM or the Resend email.
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -88,14 +87,8 @@ async function sendEmail(lead) {
         body: JSON.stringify({ from: process.env.LEAD_EMAIL_FROM, to: [to], subject, html, reply_to: lead.email || undefined }),
       });
     } else {
-      const data = { _subject: subject, _template: 'table', _captcha: 'false' };
-      for (const [k, v] of rows) data[k] = v;
-      if (lead.email) data._replyto = lead.email;
-      r = await fetch(`https://formsubmit.co/ajax/${to}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', Referer: 'https://www.meitargroup.co.il/', Origin: 'https://www.meitargroup.co.il' },
-        body: JSON.stringify(data),
-      });
+      // FormSubmit refuses server-side requests; the browser sends the email itself (assets/js/main.js).
+      return false;
     }
     const text = await r.text().catch(() => '');
     // FormSubmit answers 200 with success:"false" while activation is pending

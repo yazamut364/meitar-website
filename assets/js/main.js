@@ -122,16 +122,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (extra.length) data.message = extra.join('\n') + (data.message ? '\n\n' + data.message : '');
       var params = new URLSearchParams(location.search);
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (params.get(k)) data[k] = params.get(k); });
-      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function () {
-          form.reset();
-          if (pageField) pageField.value = location.pathname;
-          status.textContent = 'תודה, הפרטים התקבלו. נחזור אליכם בהקדם.';
-          status.classList.add('ok');
-          track('lead_submit', { form_source: data.source || '', page: location.pathname });
-        })
-        .catch(function () {
+      // Two routes, in parallel: the server sends the lead to the CRM (/api/lead), and the browser emails it to
+      // Dror through FormSubmit (it accepts browser submissions only, and can take ~25s to answer).
+      function showFallback() {
           // Delivery failed: never lose the lead. Offer a one-tap WhatsApp message with the details already filled in.
           var lines = ['שלום, השארתי פרטים באתר:', 'שם: ' + (data.name || ''), 'טלפון: ' + (data.phone || '')];
           if (data.email) lines.push('דוא״ל: ' + data.email);
@@ -142,7 +135,33 @@ document.addEventListener('DOMContentLoaded', function () {
           status.innerHTML = 'לא הצלחנו לשלוח את הטופס. כדי שהפרטים יגיעו אלינו מיד: <a class="btn btn-gold form-wa" href="' + wa + '" target="_blank" rel="noopener">שליחת הפרטים בוואטסאפ</a> <span class="form-alt">או <a href="' + mail + '">במייל</a>, או בטלפון <a href="tel:+972522353744" dir="ltr">052-235-3744</a>.</span>';
           status.classList.add('err');
           track('lead_failed', { form_source: data.source || '', page: location.pathname });
+      }
+      var crm = fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return 'crm'; });
+      var L = { name: 'שם', phone: 'טלפון', email: 'דוא״ל', project: 'נושא / פרויקט', message: 'הודעה', source: 'מקור', page: 'עמוד', utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign' };
+      var fs = { _subject: 'ליד חדש מהאתר: ' + data.name + (data.project ? ' — ' + data.project : ''), _template: 'table', _captcha: 'false' };
+      Object.keys(L).forEach(function (k) { if (data[k]) fs[L[k]] = data[k]; });
+      if (data.email) fs._replyto = data.email;
+      var mail = fetch('https://formsubmit.co/ajax/dror@meitargroup.co.il', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(fs) })
+        .then(function (r) { return r.json(); }).then(function (j) { if (String(j.success) !== 'true') throw new Error('formsubmit'); return 'mail'; });
+      var anyOk = function (ps) { return new Promise(function (res, rej) { var n = ps.length; ps.forEach(function (p) { p.then(res, function () { if (--n === 0) rej(new Error('none')); }); }); }); };
+      // The details reach FormSubmit within a couple of seconds; its answer can take a minute. Thank the visitor
+      // once the email request has been in flight for 4s without an error, and correct the message if it fails later.
+      var mailFailed = false; mail.catch(function () { mailFailed = true; });
+      var inFlight = new Promise(function (res, rej) { setTimeout(function () { mailFailed ? rej(new Error('mail')) : res('sent'); }, 4000); });
+      var late = function () {
+        anyOk([crm, mail]).catch(function () { status.className = 'form-status'; showFallback(); });
+      };
+      anyOk([crm, mail, inFlight])
+        .then(function (via) { if (via === 'sent') late(); return via; })
+        .then(function () {
+          form.reset();
+          if (pageField) pageField.value = location.pathname;
+          status.textContent = 'תודה, הפרטים התקבלו. נחזור אליכם בהקדם.';
+          status.classList.add('ok');
+          track('lead_submit', { form_source: data.source || '', page: location.pathname });
         })
+        .catch(function () { showFallback(); })
         .then(function () { btn.disabled = false; });
     });
   });
