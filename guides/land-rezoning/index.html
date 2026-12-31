@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .cam img,.cam svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .cam img{opacity:0;transition:opacity .05s linear}
 .cam img:first-child{opacity:1}
-.ov text{font-family:Assistant,sans-serif}
+.ov text{font-family:Assistant,sans-serif;letter-spacing:0}
 .vign{position:absolute;inset:0;pointer-events:none;background:
  linear-gradient(180deg,rgba(6,18,42,.86) 0%,rgba(6,18,42,.25) 22%,rgba(6,18,42,0) 40%,rgba(6,18,42,0) 52%,rgba(6,18,42,.55) 74%,rgba(6,18,42,.97) 100%),
  radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.45))}
@@ -167,7 +167,7 @@ html[dir=rtl] .rail .fill{background:linear-gradient(270deg,var(--gold3),var(--g
 .vgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:40px;margin-top:44px;align-items:start}
 .chart{background:linear-gradient(180deg,var(--ink2),var(--ink));border:1px solid rgba(255,255,255,.07);padding:22px 18px 8px}
 .chart svg{width:100%;display:block}
-.chart text{font-family:Assistant}
+.chart text{font-family:Assistant;letter-spacing:0}
 .ctl{display:grid;gap:18px}
 .sl label{display:flex;justify-content:space-between;color:#C8D1DF;font-size:14.5px;font-weight:600;margin-bottom:8px}
 .sl label output{color:#fff;font-weight:800}
@@ -243,6 +243,8 @@ footer.disc strong{color:#fff;font-size:17px}
  .sec{padding:64px 0}
 }
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+svg text,svg tspan{letter-spacing:0!important}
 </style>
 </head>
 <body>
@@ -495,7 +497,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = v => '₪' + Math.round(v).toLocaleString('en-US');
 const pad = k => String(k + 1).padStart(2, '0');
 const LAB = ['חקלאית','מתאר','הכנת תב"ע','הפקדה','תוקף','איחוד וחלוקה','תשתיות','בנייה','אכלוס'];
-const SUBS = ["זו נקודת ההתחלה: קרקע פרטית, רשומה בטאבו, בייעוד חקלאי. התוכניות הארציות קובעות אם בכלל יש כאן סיכוי לפיתוח בעתיד.", "תוכנית המתאר של העיר מסמנת את השטח כאזור לפיתוח עתידי. זה תנאי חובה, אבל עדיין אין כאן זכויות בנייה.", "עכשיו מכינים תוכנית מפורטת: ייעודים, זכויות בנייה, דרכים ושטחי ציבור. מודדים את השטח, והתוכנית מוגשת לבדיקה.", "אחרי אישור הוועדה לשמירה על קרקע חקלאית, התוכנית מופקדת. כל מי שרואה את עצמו נפגע רשאי להגיש התנגדות.", "ההתנגדויות הוכרעו, והתוכנית מתפרסמת ברשומות. מהיום הזה, הייעוד החדש חל על הקרקע.", "עכשיו איחוד וחלוקה. כל החלקות נכנסות למעין מערבל אחד, ומחולקות מחדש לפי השטחים המקוריים. גם אם על החלקה שלכם מתוכנן בית ספר או כביש, אתם לא מפסידים. ההקצאה אקווילנטית: כל בעלים מקבל זכויות ששקולות לחלקו, במגורים, ולפעמים גם במסחר ובתעסוקה.", "סוללים כבישים, מניחים תשתיות, ומגישים בקשות להיתרי בנייה.", "הבנייה בעיצומה. מבחינה תכנונית, הדרך הסתיימה.", "והאורות נדלקים: שכונה חדשה. משך הדרך שונה בכל קרקע. הערכת זמנים לקרקע מסוימת מופיעה בשומה לפי תקן 22. חשוב לזכור: הקרקע אינה זמינה לבנייה, והשווי המוצג הוא דוגמה בלבד."];
+const SUBS = ["זו נקודת ההתחלה: קרקע פרטית, רשומה בטאבו, בייעוד חקלאי. התוכניות הארציות קובעות אם בכלל יש כאן סיכוי לפיתוח בעתיד.", "תוכנית המתאר של העיר מסמנת את השטח כאזור לפיתוח עתידי. זה תנאי חובה, אבל עדיין אין כאן זכויות בנייה.", "עכשיו מכינים תוכנית מפורטת: ייעודים, זכויות בנייה, דרכים ושטחי ציבור. מודדים את השטח, והתוכנית מוגשת לבדיקה.", "אחרי אישור הוועדה לשמירה על קרקע חקלאית, התוכנית מופקדת. כל מי שרואה את עצמו נפגע רשאי להגיש התנגדות.", "ההתנגדויות הוכרעו, והתוכנית מתפרסמת ברשומות. מהיום הזה, הייעוד החדש חל על הקרקע.", "עכשיו איחוד וחלוקה. כל החלקות נכנסות למעין מערבל אחד, ומחולקות מחדש לפי השטחים המקוריים. גם אם על חלקה שלכם מתוכנן בית ספר או כביש, אתם לא מפסידים. ההקצאה אקוויוולנטית: כל בעלים מקבל זכויות ששקולות לחלקו, במגורים, ולפעמים גם במסחר ובתעסוקה.", "סוללים כבישים, מניחים תשתיות, ומגישים בקשות להיתרי בנייה.", "הבנייה בעיצומה. מבחינה תכנונית, הדרך הסתיימה.", "והאורות נדלקים: שכונה חדשה. משך הדרך שונה בכל קרקע. הערכת זמנים לקרקע מסוימת מופיעה בשומה לפי תקן 22. חשוב לזכור: הקרקע אינה זמינה לבנייה, והשווי המוצג הוא דוגמה בלבד."];
 
 /* ---------- photo overlays (image space 1536x1024) ---------- */
 const ov = $('ov'), NS = 'http://www.w3.org/2000/svg';
