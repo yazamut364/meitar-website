@@ -19,9 +19,23 @@ export const GUIDES = [
     description: "מדריך אינטראקטיבי של קבוצת מיתר: איך עובד איחוד וחלוקה — כל השטחים נכנסים למערבל, הזכויות מחולקות לפי השטחים המקוריים, והשווי שמתקבל אקוויוולנטי במגורים, במסחר ובמשרדים.",
     image: "img/t4.webp",
   },
+  {
+    slug: "agricultural-land",
+    title: "קרקע חקלאית: מה קונים ואיך מתכננים",
+    short: "הוועדות, תמ״א 35 ותמ״א 70, שכונה שיש בה הכול ודוגמאות מהשנים האחרונות — בקריינות ובהנפשה.",
+    description: "מדריך אינטראקטיבי של קבוצת מיתר: מה המשמעות של רכישת קרקע חקלאית, מי מחליט — ועדות מקומיות, מחוזיות וארציות — מה ההבדל בין תוכניות ארציות, מחוזיות ומפורטות, ואיך קרקע חקלאית צוברת פוטנציאל.",
+    image: "img/g4.webp",
+  },
+  {
+    slug: "tama-70",
+    title: "תמ״א 70 בהמחשה: המטרו, הטבעות והקרקע בסגולה",
+    short: "מה קובעת תוכנית המטרו, מה זה רח״ק, ולמה הזכויות ליד תחנת א.ת סגולה מוגברות.",
+    description: "מדריך אינטראקטיבי של קבוצת מיתר על תמ״א 70: מרחב הליבה, הטבעת הראשונה והשנייה, טבלאות הרח״ק, ותחנת המטרו א.ת סגולה (M2) בפתח תקווה, עם נתוני שומה מבוססת הנחה.",
+    image: "img/m3.webp",
+  },
 ];
 
-const CROSS = { "land-rezoning": "ichud-vechaluka", "ichud-vechaluka": "land-rezoning" };
+const CROSS = { "land-rezoning": "ichud-vechaluka", "ichud-vechaluka": "agricultural-land", "agricultural-land": "tama-70", "tama-70": "land-rezoning" };
 
 export function buildGuides(ROOT, write) {
   for (const g of GUIDES) {
@@ -59,7 +73,7 @@ export function guidesBand({ dark = true } = {}) {
     <div class="section-head center reveal">
       <span class="eyebrow both">Visual Guides</span>
       <h2>להבין את הדרך — בהמחשה</h2>
-      <p>שני מדריכים אינטראקטיביים עם הדמיות וקריינות בעברית. אפשר לצפות כסרט או לעבור שלב אחר שלב.</p>
+      <p>ארבעה מדריכים אינטראקטיביים עם הדמיות וקריינות בעברית. אפשר לצפות כסרט או לעבור שלב אחר שלב.</p>
     </div>
     <div class="guide-grid reveal-stagger">
 ${GUIDES.map((g) => `      <a class="guide-card" href="/guides/${g.slug}/">
